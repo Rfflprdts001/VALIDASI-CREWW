@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validasi Crew GO - Geprekinaja</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Custom Radio Linear Scale */
+        .linear-radio input[type="radio"] {
+            display: none;
+        }
+        .linear-radio label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .linear-radio input[type="radio"]:checked + label {
+            background-color: #dc2626;
+            border-color: #dc2626;
+            color: white;
+            transform: scale(1.08);
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+        }
+        .linear-radio label:hover {
+            border-color: #dc2626;
+            color: #dc2626;
+        }
+        .linear-radio input[type="radio"]:checked + label:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased">
+
+    <div class="flex min-h-screen">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-20 hidden lg:hidden"></div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-72 bg-slate-900 text-white transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col justify-between shadow-xl">
+            <div>
+                <!-- Brand Header -->
+                <div class="p-6 bg-red-600 flex items-center justify-between">
+                    <div>
+                        <h1 class="text-xl font-extrabold tracking-wide">GEPREKINAJA</h1>
+                        <p class="text-xs text-red-100 mt-0.5">Sistem Validasi Crew GO</p>
+                    </div>
+                    <button onclick="toggleSidebar()" class="lg:hidden text-white">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Navigation Menu (Per PDF) -->
+                <div class="p-4">
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-3">Materi Validasi (PDF)</p>
+                    <nav class="space-y-1.5" id="nav-menu">
+                        <!-- Menu items injected via JS -->
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Keterangan Level Footer -->
+            <div class="p-4 bg-slate-800/80 m-3 rounded-xl border border-slate-700 text-xs">
+                <p class="font-bold text-amber-400 mb-2"><i class="fas fa-info-circle mr-1"></i> Panduan Skala Linear</p>
+                <ul class="space-y-1 text-slate-300">
+                    <li><strong class="text-white">1:</strong> Pemula (Pasukan)</li>
+                    <li><strong class="text-white">2:</strong> Dasar (Pejuang)</li>
+                    <li><strong class="text-white">3:</strong> Terampil (Petarung)</li>
+                    <li><strong class="text-white">4:</strong> Mahir (Komandan)</li>
+                    <li><strong class="text-white">5:</strong> Ahli (Panglima)</li>
+                </ul>
+                <button onclick="openLevelModal()" class="mt-3 w-full py-1.5 bg-slate-700 hover:bg-slate-600 rounded text-center text-white font-medium transition">
+                    Lihat Detail Kriteria Level
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Top Header -->
+            <header class="bg-white shadow-sm sticky top-0 z-10 px-4 sm:px-8 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <div>
+                        <span id="badge-category" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-100 text-red-700">MODUL 1</span>
+                        <h2 id="form-title" class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5">VALIDASI SIX STEP KASIR CREW GO</h2>
+                    </div>
+                </div>
+                
+                <!-- Live Score Box -->
+                <div class="bg-slate-900 text-white px-4 py-2 rounded-xl text-right shadow">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400">Rata-rata Skor</div>
+                    <div class="text-lg sm:text-xl font-extrabold text-amber-400"><span id="avg-score">0.00</span> <span class="text-xs text-slate-300 font-normal">/ 5.0</span></div>
+                </div>
+            </header>
+
+            <!-- Form Container -->
+            <main class="flex-1 p-4 sm:p-8 max-w-4xl w-full mx-auto">
+                <form id="validation-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    
+                    <!-- Card 1: Identitas Crew & Validator -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-800 text-white px-6 py-3.5 font-semibold flex items-center gap-2">
+                            <i class="fas fa-id-card text-amber-400"></i> Data Identitas & Lokasi
+                        </div>
+                        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5" id="identity-fields">
+                            <!-- Identity fields injected dynamically based on PDF -->
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Pertanyaan Materi (Skala Linear 1 - 5) -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-red-600 text-white px-6 py-3.5 font-semibold flex items-center justify-between">
+                            <span><i class="fas fa-clipboard-check mr-2"></i> Penilaian Praktik & Pemahaman SOP</span>
+                            <span id="question-count" class="text-xs bg-red-800 px-2.5 py-1 rounded-full">10 Soal</span>
+                        </div>
+                        
+                        <div class="p-6 divide-y divide-slate-200 space-y-6" id="questions-container">
+                            <!-- Questions injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Submit & Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 pb-12">
+                        <button type="button" onclick="resetCurrentForm()" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold hover:bg-slate-50 transition">
+                            <i class="fas fa-rotate-left mr-2"></i> Reset Jawaban
+                        </button>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-red-600 text-white font-bold shadow-lg shadow-red-600/30 hover:bg-red-700 transition">
+                            <i class="fas fa-paper-plane mr-2"></i> Simpan & Rekap Hasil Validasi
+                        </button>
+                    </div>
+
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL KRITERIA LEVEL -->
+    <div id="level-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Keterangan Level Penilaian</h3>
+                <button onclick="closeLevelModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div class="space-y-3 text-sm text-slate-700">
+                <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-red-500">
+                    <strong class="text-slate-900">Level 1 - Pemula (Pasukan)</strong>
+                    <p class="mt-0.5 text-xs">Bisa melakukan pekerjaan namun belum sesuai dengan norma dan masih harus mendapat supervisi yang ketat.</p>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-orange-500">
+                    <strong class="text-slate-900">Level 2 - Dasar (Pejuang)</strong>
+                    <p class="mt-0.5 text-xs">Mampu melakukan tugas, namun belum konsisten dalam memenuhi norma yang ditetapkan.</p>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-amber-500">
+                    <strong class="text-slate-900">Level 3 - Terampil (Petarung)</strong>
+                    <p class="mt-0.5 text-xs">Mampu bekerja sesuai dengan norma yang berlaku dan telah memiliki pengalaman dalam melaksanakan tugas.</p>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-blue-500">
+                    <strong class="text-slate-900">Level 4 - Mahir (Komandan)</strong>
+                    <p class="mt-0.5 text-xs">Konsisten bekerja sesuai norma, memiliki pengalaman yang memadai, mampu bertindak sebagai pemecah masalah, serta dapat mengajarkan pengetahuan kepada orang lain.</p>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-emerald-500">
+                    <strong class="text-slate-900">Level 5 - Ahli (Panglima)</strong>
+                    <p class="mt-0.5 text-xs">Memiliki kemampuan di atas norma, berperan sebagai penasihat, serta mampu membimbing dan menjadi teladan bagi rekan kerja lainnya.</p>
+                </div>
+            </div>
+            <button onclick="closeLevelModal()" class="mt-5 w-full py-2.5 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800">Tutup</button>
+        </div>
+    </div>
+
+    <!-- MODAL HASIL REKAP -->
+    <div id="result-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-lg font-bold text-emerald-700"><i class="fas fa-check-circle mr-2"></i>Validasi Berhasil Direkap</h3>
+                <button onclick="closeResultModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div id="result-summary" class="overflow-y-auto space-y-3 text-sm bg-slate-50 p-4 rounded-xl border font-mono text-xs whitespace-pre-wrap"></div>
+            <div class="mt-5 flex gap-3">
+                <button onclick="copyResultText()" class="flex-1 py-2.5 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700">
+                    <i class="fas fa-copy mr-1"></i> Salin Hasil (WhatsApp/Sheet)
+                </button>
+                <button onclick="closeResultModal()" class="px-5 py-2.5 bg-slate-200 text-slate-800 rounded-xl font-semibold hover:bg-slate-300">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DAFTAR OUTLET LENGKAP DARI PDF
+        const OUTLETS = [
+            "1. G.cibugel, tanggerang", "2. G. Kalisuren, Bogor", "3. G. Raya, Panyileukan, Bandung",
+            "G. Srogo, Kendal", "G. Wedarijaksa, Pati", "G. Kembangarum, Semarang", "G. Bawu Batealit, Jepara",
+            "G. Bandingan, Purbalingga", "G. Sindang Sari, Lampung Selatan", "G. Tanjungtani Prambon, Nganjuk",
+            "G. Karangbinangun, Lamongan", "G. Cicurug Sukabumi", "G. Kabuh, Jombang", "G. Bungkak, Sampang",
+            "G. Raya Purwakarta, Bandung", "G. Sukodono, Kendal", "G. Cipadung, Bandung", "G. Raya Panyileukan, Bandung",
+            "G. Tipar Raya, Tangerang", "G. Binangun, Cilacap", "G. Angsana, Jakarta Barat", "G. Gandasari, Bandung",
+            "G. Parakan, Temanggung", "G. Jl. Kamarung, Cimahi", "G. Kb. Pedes, Bogor", "G. HR Boenyamin, Banyumas",
+            "G. Lebeng, Cilacap", "G. Kedungbanteng, Ponorogo", "G. Dawuhan, Situbondo", "G. Pamoyanan, Bogor",
+            "G. Karangputat, Cilacap", "G. Kalimas, Magelang", "G. Unta Raya, Tangerang Selatan",
+            "G. Banjarsari Trucuk, Bojonegoro", "G. Jl. Bhayangkara Serang", "G. Durajaya, Cirebon",
+            "G. Langensari, Banjar", "G. Kandangan, Temanggung", "G. Sukarendah, Lebak", "G. Kecomberan, Cirebon",
+            "G. Mangaran, Situbondo", "G. Salaman, Magelang", "G. Way Kambas, Lampung Timur", "G. Demangsari, Kebumen",
+            "G. Sultan Hasanudin, Cirebon", "G. Karangwangkal, Banyumas", "G. Mekarbaru, Serang", "G. Ngraji, Grobogan",
+            "G. Labuhan Ratu Dua, Lampung Timur", "G. Sidaresmi, Cirebon", "G. Gegesik Lor, Cirebon",
+            "G. H. Abdul Gani, Tangerang Selatan", "G. Cilebut Barat, Bogor", "G. Cirebon Girang, Cirebon",
+            "G. Raya Samarang, Garut", "G. Mimbaan, Situbondo", "G. Purwanegara, Banjarnegara", "G. Sedong Lor, Cirebon",
+            "G. Babakan Tengah, Bogor", "G. Raya Simpang, Garut", "G. Mlarak, Ponorogo", "G. Ngajum, Malang",
+            "G. Jl. Cikamiri, Garut", "G. Bulukerto, Wonogiri", "G. Cikambuy Hilir, Bandung", "G. Pontang, Jember",
+            "G. Raya Losari Rembang, Purbalingga", "G. Wr. Borong, Bogor", "G. Anyar, Serang",
+            "G. Sribawono, Lampung Timur", "G. Limpung, Batang", "G. Tambak, Banyumas", "G. Pacul, Bojonegoro",
+            "G. Mataram Baru, Lampung Timur", "G. Jatipurno, Wonogiri", "G. Raya Kalirejo, Lampung Tengah",
+            "G. Rajeg Mulya, Tangerang", "G. Bangun Rejo, Lampung Tengah", "G. Karangroto, Semarang",
+            "G. Cibunar, Bogor", "G. Panyuran, Tuban", "G. Pugung Raharjo, Lampung Timur", "G. Panongan, Tangerang",
+            "G. Potrobangsan, Magelang", "G. Raya Blado, Batang", "G. Kepohbaru, Bojonegoro", "G. Sukamaju, Serang",
+            "G. Wringin, Bondowoso", "G. Slogohimo, Wonogiri", "G. Kedungrowo, Trenggalek",
+            "G. Bendoagung Kampak, Trenggalek", "G. Raya Bandar, Batang", "G. Cimangkok, Sukabumi",
+            "G. Gayam, Sukoharjo", "G. Bhayangkara Ciwidey, Bandung", "G. Riyachudu, Metro",
+            "G. Ketapang Andir, Bandung", "G. Sukapura, Tasikmalaya", "G. Hargomulyo, Lampung Timur",
+            "G. Ciater, Tangerang", "G. Lebakanyar, Purwakarta", "G. Gedung Tataan, Pesawaran",
+            "G. Kolpajung, Pamekasan", "G. Keuangan Raya, Tangerang Selatan", "G. Belik, Pemalang",
+            "G. Kapten Halim, Purwakarta", "G. Raya Pakuhaji, Tangerang", "G. Bojong Bar, Purwakarta",
+            "G. Cicalengka, Bandung", "G. Penambangan, Tuban", "G. Warungasem, Batang", "G. Gintung, Tangerang",
+            "G. Merdeka Martapura, Sumsel", "G. Gandamanah, Purwakarta", "G. Raya Gampeng, Bojonegoro",
+            "G. Pinang Tigaraksa, Tangerang", "G. Kepuh, Cirebon", "G. Jl Jayasari, Bogor", "G. Raya Buniseuri, Ciamis",
+            "G. Bangorejo, Banyuwangi", "G. Temuwangi, Klaten", "G. Kademangan, Tangerang Selatan",
+            "G. Wanayasa, Purwakarta", "G. Cariu, Bogor", "G. Ps Sidodadi, Belitang Sumsel", "G. Benculuk, Banyuwangi",
+            "G. Raya Jungklang, Subang", "G. Sempu, Banyuwangi", "G. Raya KH. Umar, Bogor", "G. Kp Pabuaran, Tangerang",
+            "G. Singkil, Tegal", "G. Kol Burian Baturaja, Sumsel", "G. Raya Purwadadi, Subang",
+            "G. Pintu Ledeng Ciomas, Bogor", "G. Nusa Indah, Belitang Sumsel", "G. Nanggulan, Salatiga",
+            "G. Kapten Hanifah, Subang", "G. Raya Ps. Ciomas, Serang", "G. Antasura, Denpasar",
+            "G. Raya Kesambi, Badung Bali", "G. Raya Cipunagara, Subang", "G. Dramaga, Bogor",
+            "G. Jl. Suprapto, Baturaja Sumsel", "G. Jl. Rajapolah, Tasikmalaya",
+            "G. Purnawirawan Langkapura, Bandar Lampung", "G. Raya Purwadadi Belendung, Subang",
+            "G. Kebondalem, Banyuwangi", "G. Karang Anyar, Lampung Selatan", "G. Yos Sudarso, Batang",
+            "G. JL. Raya Lelea, Indramayu", "G. Bandongan, Magelang", "G. Mandiraja, Banjarnegara",
+            "G. Jaya Wijaya, Surakarta", "G. Lingkungan, Jakarta Barat (masuk Nov'26)",
+            "G. Jl. Persatuan, Jakarta Barat", "G. Cipulir, Jakarta Selatan", "GEPREK JOSS LAMONGAN",
+            "2. G. Cikaret, Bogor", "G. Perintis Kemerdekaan, Bandar Lampung", "G. Ciseda Majenang, Cilacap",
+            "G. Kandang Perahu, Cirebon", "G. Cibeber, Cianjur", "G. Kaligandu, Serang",
+            "G. Cisomang, Bandung Barat", "G. Batuan, Sumenep", "G. Cikijing, Majalengka",
+            "G. Sindangmekar, Cirebon", "G. Jl. Talun, Cirebon", "G. Kramatmulya, Kuningan",
+            "G. Jl. Perpau, Lampung Utara", "G. Wanayasa, Banjarnegara", "G. Tabanan, Bali",
+            "G. Abiansemal, Badung", "G. Kadubereum, Serang", "G. Arjawinangun Jagapura, Cirebon",
+            "G. Kadugede, Kuningan", "G. Curahjati, Banyuwangi", "G. Bojong Kulon, Cirebon",
+            "G. Selomerto, Wonosobo", "G. Sambi, Boyolali", "G. Wanadadi, Banjarnegara",
+            "G. Ngemplak Kidul, Pati", "G. Comal, Pemalang", "G. Harapan Jaya, Bogor",
+            "G. Rambigudam, Jember", "G. Gadingmangu, Jombang", "G. Loceret, Nganjuk"
+        ];
+
+        // DATA 5 PDF MATERI VALIDASI
+        const MODULES = [
+            {
+                id: "kasir",
+                shortTitle: "Six Step Kasir",
+                icon: "fa-cash-register",
+                badge: "PDF 1 • KASIR",
+                title: "VALIDASI SIX STEP KASIR CREW GO",
+                hasTrainingFloor: false,
+                pointsPerQuestion: 10,
+                questions: [
+                    "1. Demonstrasikan bagaimana Anda menyapa customer yang datang",
+                    "2. Demonstrasikan cara Anda menawarkan produk promo dan upselling saat customer memesan 1 paket geprek hemat + extra nasi + extra sambal.",
+                    "3. Demonstrasikan cara mengulangi pesanan jika customer membeli : 1 paket geprek hemat, 2 paket geprek jumbo",
+                    "4. Demonstrasikan proses menerima pembayaran senilai Rp 100.000 dari customer, jika pesanan 5 paket gangnam jumbo",
+                    "5. Demonstrasikan cara Anda memberikan pesanan 2 paket geprek jumbo + 1 nasi + extra gangnam kepada customer.",
+                    "6. Demonstrasikan mulai dari greeting hingga penutupan lengkap untuk customer yang memesan 1 paket geprek hemat.",
+                    "7. Demonstrasikan penyajian serta menyebutkan harga paket gangnam hemat dan isi dari paket tersebut.",
+                    "8. Demonstrasikan penyajian serta menyebutkan harga paket geprek hemat dan isi dari paket tersebut.",
+                    "9. Demonstrasikan penyajian serta menyebutkan harga paket geprek jumbo",
+                    "10. Demonstrasikan Greeting penutup yang benar adalah?"
+                ]
+            },
+            {
+                id: "nasi",
+                shortTitle: "SOP Nasi",
+                icon: "fa-bowl-rice",
+                badge: "PDF 2 • STATION NASI",
+                title: "VALIDASI SOP NASI CREW GO",
+                hasTrainingFloor: false,
+                pointsPerQuestion: 10,
+                questions: [
+                    "1. Demonstrasikan proses penimbangan beras, berapa kilo minimal masak dan maksimal masak rice cooker Getra dan Miyako?",
+                    "2. Demonstrasikan proses pencucian beras dan penyaringan pencucian beras",
+                    "3. Demonstrasikan proses pemasakan nasi sampai pemberian Air, berapa liter air yang di butuhkan untuk 1 kg beras",
+                    "4. Demonstrasikan cara menghidupkan rice cooker",
+                    "5. Demonstrasikan cara mengaduk nasi",
+                    "6. Berapa liter air yang dipakai untuk sekali masak pada bowl getra dan miyako",
+                    "7. Demonstrasikan proses wrapping nasi, berapa berat nasi per porsi, dan berapa gram beras tiap porsi nasi",
+                    "8. Apa yang harus dilakukan terhadap nasi sisa penjualan kemarin malam?",
+                    "9. Demonstrasikan cara display nasi atau penyimpanan nasi yang sudah di bungkus",
+                    "10. Demonstrasikan perilaku Clean As You Go saat memasak nasi dan setelah wrapping"
+                ]
+            },
+            {
+                id: "sambal",
+                shortTitle: "SOP Sambal & Gangnam",
+                icon: "fa-pepper-hot",
+                badge: "PDF 3 • SAMBAL, GANGNAM & TIMUN",
+                title: "VALIDASI SOP SAMBAL, GANGNAM & TIMUN CREW GO",
+                hasTrainingFloor: false,
+                pointsPerQuestion: 10,
+                questions: [
+                    "1. Peralatan yang perlu dicek dan disiapkan sebelum memasak sambal",
+                    "2. Demonstrasikan cara thawing sambal",
+                    "3. Demonstrasikan Cara pemasakan sambal geprek dan penyajiannya",
+                    "4. Jelaskan penanganan sambal geprek sisa closing",
+                    "5. Demonstrasikan proses pemasakan sauce gangnam",
+                    "6. Demonstrasikan proses packing sauce gangnam dan berapa berat per packing",
+                    "7. Demonstrasikan cara penyajian paket gangnam",
+                    "8. Demonstrasikan cara penyajian sauce gangnam pembelian ayam alacarte",
+                    "9. Demonstrasikan bagaimana cara thawing sauce gangnam",
+                    "10. Bagaimana Handling Sisa Saus Gangnam Saat Closing Shift 2",
+                    "11. Demonstrasikan bagaimana cara mengelupas timun",
+                    "12. Demonstrasikan cara memotong timun"
+                ]
+            },
+            {
+                id: "ayam",
+                shortTitle: "SOP Ayam",
+                icon: "fa-drumstick-bite",
+                badge: "PDF 4 • STATION AYAM",
+                title: "VALIDASI SOP AYAM CREW GO",
+                hasTrainingFloor: false,
+                pointsPerQuestion: 10,
+                questions: [
+                    "1. Jelaskan ada berapa Jenis Potongan Ayam yang dipakai oleh Geprekinaja? Jika ditemukan potongan ayam tidak sesuai gramasi apa yang harus dilakukan?",
+                    "2. Demonstrasikan Prosedur Thawing yang benar?",
+                    "3. Peralatan apa saja yang harus dicek sebelum melakukan penggorengan ayam?",
+                    "4. Demonstrasikan proses penyaringan minyak",
+                    "5. Demonstrasikan cara menghidupkan Kompor Penggorengan Ayam dan cara mengatur suhu minyak agar tidak melebihi 150°C",
+                    "6. Demonstrasikan cara treatment Paha atas dan Dada Fillet",
+                    "7. Demonstrasikan Cara Breading ayam tahap pertama yang benar",
+                    "8. Demonstrasikan cara proses perendapan dan tanyakan berapa jam air di ganti",
+                    "9. Demonstrasikan Cara breader ayam yang ke 2 dan jelaskan berapa kg tepung baru di tambahkan",
+                    "10. Demonstrasikan proses penggorengan sampai proses display, berapa lama penggorengan dan menit ke berapa di balik"
+                ]
+            },
+            {
+                id: "admin",
+                shortTitle: "Administrasi Outlet",
+                icon: "fa-file-invoice",
+                badge: "PDF 5 • ADMINISTRASI",
+                title: "VALIDASI ADMINISTRASI CREW GO",
+                hasTrainingFloor: true,
+                pointsPerQuestion: 5,
+                questions: [
+                    "1. Demonstrasikan pengisian DSC",
+                    "2. Bagaimanakah seharusnya opening, closing dan update di outlet",
+                    "3. Demonstrasikan Cara Mengerjakan Laporan Sales Harian",
+                    "4. Demonstrasikan Cara Pengisian Inventory",
+                    "5. Demonstrasikan Cara Pengisian Logbook",
+                    "6. Apa yang harus dilakukan ketika ada barang diatas rombong dan sapu didepan outlet?",
+                    "7. Kapankah waktu untuk mencuci tempat thawingan",
+                    "8. Darimanakah sumber uang pembelian gas LPG (Pengeluaran)",
+                    "9. Ketika Update display apakah yang harus diperhatikan",
+                    "10. Demonstrasikan Cara Buka dan Tutup Kasir",
+                    "11. Demonstrasikan Pengisian inventory (Stok Opname / Keluar Masuk)",
+                    "12. Demonstrasikan setoran sales"
+                ]
+            }
+        ];
+
+        let currentModuleIndex = 0;
+
+        // INITIALIZE APP
+        document.addEventListener("DOMContentLoaded", () => {
+            renderSidebar();
+            loadModule(0);
+        });
+
+        // RENDER SIDEBAR MENU
+        function renderSidebar() {
+            const navMenu = document.getElementById("nav-menu");
+            navMenu.innerHTML = MODULES.map((mod, idx) => `
+                <button type="button" onclick="loadModule(${idx})" id="nav-btn-${idx}"
+                    class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all ${idx === currentModuleIndex ? 'bg-red-600 text-white shadow-md' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center ${idx === currentModuleIndex ? 'bg-red-700 text-white' : 'bg-slate-800 text-slate-400'}">
+                        <i class="fas ${mod.icon}"></i>
+                    </div>
+                    <div class="flex-1 truncate">
+                        <div class="truncate font-semibold">${mod.shortTitle}</div>
+                        <div class="text-[11px] opacity-75">${mod.questions.length} Pertanyaan</div>
+                    </div>
+                </button>
+            `).join("");
+        }
+
+        // LOAD SELECTED MODULE
+        function loadModule(index) {
+            currentModuleIndex = index;
+            const mod = MODULES[index];
+
+            // Update active state in sidebar
+            renderSidebar();
+
+            // Update Header
+            document.getElementById("badge-category").textContent = mod.badge;
+            document.getElementById("form-title").textContent = mod.title;
+            document.getElementById("question-count").textContent = `${mod.questions.length} Soal (${mod.pointsPerQuestion} Poin/Soal)`;
+
+            // Render Identity Fields
+            const outletOptions = OUTLETS.map(o => `<option value="${o}">${o}</option>`).join("");
+            
+            let identityHTML = `
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">1. Email Validator <span class="text-red-600">*</span></label>
+                    <input type="email" name="validator_email" required placeholder="email.validator@gmail.com"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">2. Nama Lengkap Crew / Trainee <span class="text-red-600">*</span></label>
+                    <input type="text" name="crew_name" required placeholder="Masukkan nama lengkap crew"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">3. Email Crew / Trainee <span class="text-red-600">*</span></label>
+                    <input type="email" name="crew_email" required placeholder="email.crew@gmail.com"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-sm">
+                    <p class="text-[11px] text-amber-600 mt-1"><i class="fas fa-exclamation-triangle"></i> Pastikan penulisan email benar (patokan rumus)</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">4. Nama Leader Buddy's / Validator <span class="text-red-600">*</span></label>
+                    <input type="text" name="validator_name" required placeholder="Nama validator"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">5. Jabatan Buddy's / Validator <span class="text-red-600">*</span></label>
+                    <select name="validator_role" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 outline-none text-sm bg-white">
+                        <option value="">-- Pilih Jabatan --</option>
+                        <option value="TRAINER">TRAINER</option>
+                        <option value="LEADER">LEADER</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">6. Outlet <span class="text-red-600">*</span></label>
+                    <select name="outlet" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 outline-none text-sm bg-white">
+                        <option value="">-- Pilih Outlet --</option>
+                        ${outletOptions}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">7. Tanggal Training / Validasi <span class="text-red-600">*</span></label>
+                    <input type="date" name="training_date" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">8. Validasi Ke- <span class="text-red-600">*</span></label>
+                    <div class="flex gap-3 mt-1.5">
+                        ${[1, 2, 3].map(num => `
+                            <label class="flex-1 cursor-pointer">
+                                <input type="radio" name="validasi_ke" value="${num}" required class="peer hidden">
+                                <div class="text-center py-2 rounded-xl border border-slate-300 text-sm font-bold peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900 transition">
+                                    Ke-${num}
+                                </div>
+                            </label>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+
+            if (mod.hasTrainingFloor) {
+                identityHTML = `
+                    <div class="md:col-span-2 bg-amber-50 p-4 rounded-xl border border-amber-200">
+                        <label class="block text-xs font-bold text-amber-900 uppercase mb-2">Training Floor <span class="text-red-600">*</span></label>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer text-sm font-medium">
+                                <input type="radio" name="training_floor" value="Validasi SOP" required class="w-4 h-4 text-red-600"> Validasi SOP
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-sm font-medium">
+                                <input type="radio" name="training_floor" value="Uji Praktek" required class="w-4 h-4 text-red-600"> Uji Praktek
+                            </label>
+                        </div>
+                    </div>
+                ` + identityHTML;
+            }
+
+            document.getElementById("identity-fields").innerHTML = identityHTML;
+
+            // Render Questions with Linear Scale 1 - 5
+            const questionsContainer = document.getElementById("questions-container");
+            questionsContainer.innerHTML = mod.questions.map((q, qIdx) => `
+                <div class="${qIdx > 0 ? 'pt-6' : ''}">
+                    <div class="flex justify-between items-start gap-4 mb-4">
+                        <p class="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">
+                            ${q} <span class="text-red-600">*</span>
+                        </p>
+                        <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500">
+                            ${mod.pointsPerQuestion} poin
+                        </span>
+                    </div>
+
+                    <!-- Linear Scale Component -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 max-w-lg mx-auto">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">1 (Pemula)</span>
+                            
+                            <div class="flex items-center justify-center gap-3 sm:gap-5 linear-radio">
+                                ${[1, 2, 3, 4, 5].map(val => `
+                                    <div>
+                                        <input type="radio" id="q_${qIdx}_${val}" name="q_${qIdx}" value="${val}" required onchange="calculateLiveScore()">
+                                        <label for="q_${qIdx}_${val}">${val}</label>
+                                    </div>
+                                `).join("")}
+                            </div>
+
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">5 (Ahli)</span>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+
+            calculateLiveScore();
+
+            // Close mobile sidebar after click
+            if (window.innerWidth < 1024) {
+                document.getElementById("sidebar").classList.add("-translate-x-full");
+                document.getElementById("sidebar-backdrop").classList.add("hidden");
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // CALCULATE LIVE AVERAGE SCORE
+        function calculateLiveScore() {
+            const mod = MODULES[currentModuleIndex];
+            let total = 0;
+            let answered = 0;
+
+            mod.questions.forEach((_, idx) => {
+                const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+                if (selected) {
+                    total += parseInt(selected.value);
+                    answered++;
+                }
+            });
+
+            const avg = answered > 0 ? (total / mod.questions.length).toFixed(2) : "0.00";
+            document.getElementById("avg-score").textContent = avg;
+        }
+
+        // HANDLE FORM SUBMISSION
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const mod = MODULES[currentModuleIndex];
+            const formData = new FormData(e.target);
+
+            let totalScore = 0;
+            let detailLines = [];
+
+            mod.questions.forEach((q, idx) => {
+                const val = parseInt(formData.get(`q_${idx}`));
+                totalScore += val;
+                detailLines.push(`Soal ${idx + 1}: Level ${val}/5`);
+            });
+
+            const avgScore = (totalScore / mod.questions.length).toFixed(2);
+            const predikat = avgScore >= 4.5 ? "Ahli (Panglima)" :
+                             avgScore >= 3.5 ? "Mahir (Komandan)" :
+                             avgScore >= 2.5 ? "Terampil (Petarung)" :
+                             avgScore >= 1.5 ? "Dasar (Pejuang)" : "Pemula (Pasukan)";
+
+            const summaryText = 
+`📋 *HASIL ${mod.title}*
+--------------------------------------
+• Nama Crew     : ${formData.get("crew_name")}
+• Email Crew    : ${formData.get("crew_email")}
+• Outlet        : ${formData.get("outlet")}
+• Validator     : ${formData.get("validator_name")} (${formData.get("validator_role")})
+• Tanggal       : ${formData.get("training_date")}
+• Validasi Ke-  : ${formData.get("validasi_ke")}
+${mod.hasTrainingFloor ? `• Floor         : ${formData.get("training_floor")}\n` : ""}--------------------------------------
+📊 *SKOR RATA-RATA : ${avgScore} / 5.00*
+🏅 *PREDIKAT       : ${predikat}*
+--------------------------------------
+Rincian Nilai:
+${detailLines.join("\n")}`;
+
+            document.getElementById("result-summary").textContent = summaryText;
+            document.getElementById("result-modal").classList.remove("hidden");
+        }
+
+        function resetCurrentForm() {
+            if (confirm("Reset semua jawaban pada modul ini?")) {
+                document.getElementById("validation-form").reset();
+                calculateLiveScore();
+            }
+        }
+
+        // MODAL & SIDEBAR CONTROLS
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("-translate-x-full");
+            document.getElementById("sidebar-backdrop").classList.toggle("hidden");
+        }
+        function openLevelModal() { document.getElementById("level-modal").classList.remove("hidden"); }
+        function closeLevelModal() { document.getElementById("level-modal").classList.add("hidden"); }
+        function closeResultModal() { document.getElementById("result-modal").classList.add("hidden"); }
+
+        function copyResultText() {
+            const text = document.getElementById("result-summary").textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Rekap hasil validasi berhasil disalin ke clipboard!");
+            });
+        }
+    </script>
+</body>
+</html>
