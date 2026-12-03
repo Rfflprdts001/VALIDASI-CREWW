@@ -1,78 +1,527 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Form & Dashboard Validasi Crew GO - Geprekinaja</title>
-<link rel="icon" href="pt-olah-kuliner-nusantara-geprekin.png">
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-html{background:#fff4ea}
-body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
-.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(135deg,#fff4ea,#ffe8e2 50%,#e9fbef)}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 16s ease-in-out infinite}
-@keyframes drift{50%{transform:translate(60px,-40px) scale(1.15)}}
-/* sidebar */
-.side{background:linear-gradient(180deg,rgba(7,8,15,.84),rgba(7,8,15,.97)),url('geprekin_aja_wallpaper_1920x1080.png') center/cover}
-.logo-chip{width:190px;height:84px;overflow:hidden;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;padding:6px;box-shadow:0 0 0 3px rgba(255,106,0,.5),0 10px 24px -8px #000}
-.logo-chip img{width:100%;height:100%;object-fit:contain}
-.nav{display:flex;align-items:center;gap:.75rem;width:100%;padding:.6rem .75rem;border-radius:14px;text-align:left;font-size:.85rem;font-weight:600;color:#cbd5e1;transition:.25s}
-.nav i{width:2rem;height:2rem;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.1);color:#fbbf24;flex-shrink:0;transition:.25s}
-.nav small{display:block;font-size:10.5px;font-weight:400;opacity:.65}
-.nav:hover{background:rgba(255,255,255,.1);transform:translateX(5px);color:#fff}
-.nav.on{background:linear-gradient(135deg,#dc2626,#ff6a00);color:#fff;box-shadow:0 8px 22px -8px #ff6a00}
-.nav.on i{background:rgba(255,255,255,.22);color:#fff}
-.nav-h{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fb923c;padding:.9rem .75rem .3rem}
-/* hero */
-.hero{position:relative;overflow:hidden;border-radius:30px;background:radial-gradient(circle at 80% 30%,#1b1f3a,#07080f 70%);color:#fff;box-shadow:0 24px 50px -22px rgba(220,38,38,.6)}
-.hero::before{content:"";position:absolute;width:420px;height:420px;right:-60px;top:-130px;background:radial-gradient(circle,rgba(255,106,0,.38),transparent 65%);animation:drift 10s ease-in-out infinite}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.09) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 7s ease-in-out infinite}
-@keyframes sheen{40%,100%{transform:translateX(120%)}}
-.hero-img{width:100%;height:100%;object-fit:contain;padding:12px;animation:floaty 6s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.grad-text{background:linear-gradient(90deg,#fff,#ffd9b0 60%,#ffb36b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.badge{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .85rem;border-radius:99px;background:linear-gradient(90deg,#fbbf24,#ff6a00);color:#1a0f00}
-.chip{font-size:.7rem;padding:.25rem .7rem;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
-.vpill{padding:.5rem 1rem;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e2e8f0;text-align:left;transition:.25s;line-height:1.15}
-.vpill b{display:block;font-size:.95rem}.vpill small{font-size:.65rem;opacity:.75}
-.vpill:hover{transform:translateY(-3px);background:rgba(255,255,255,.18)}
-.vpill.on{background:linear-gradient(135deg,#dc2626,#ff6a00);border-color:transparent;color:#fff;box-shadow:0 8px 22px -6px rgba(255,106,0,.8);transform:translateY(-2px)}
-.mchip{font-size:.72rem;font-weight:600;padding:.3rem .75rem;border-radius:99px;color:#cbd5e1;border:1px dashed rgba(255,255,255,.3);transition:.2s}
-.mchip:hover{color:#fff;border-color:#fbbf24}.mchip.on{background:#fff;color:#b91c1c;border:1px solid #fff}
-/* stage transition */
-.stage-out{opacity:0;transform:translateY(14px) scale(.99);transition:.2s ease}
-.stage-in{animation:stageIn .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes stageIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-/* cards & form */
-.card{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:24px;box-shadow:0 10px 30px -14px rgba(120,40,20,.25);overflow:hidden}
-.lift{transition:.25s}.lift:hover{transform:translateY(-4px);box-shadow:0 20px 36px -16px rgba(220,38,38,.4)}
-.card-h{padding:.9rem 1.5rem;font-weight:700;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
-.card-h.dark{background:linear-gradient(90deg,#0f172a,#1e293b)}.card-h.red{background:linear-gradient(90deg,#dc2626,#ff6a00)}
-.pill{font-size:.72rem;background:rgba(0,0,0,.25);padding:.25rem .7rem;border-radius:99px;white-space:nowrap}
-.lbl{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;color:#334155;margin-bottom:.3rem}
-.inp{width:100%;padding:.65rem .9rem;border-radius:14px;border:1.5px solid #e2e8f0;background:#fff;font-size:.875rem;outline:0;transition:.2s}
-.inp:focus{border-color:#ff6a00;box-shadow:0 0 0 4px rgba(255,106,0,.15)}
-.q-card{background:#fff;border:1.5px solid #f1f5f9;border-left:5px solid #e2e8f0;border-radius:18px;padding:1.1rem 1.2rem;transition:.25s;animation:fadeUp .35s both;animation-delay:var(--d)}
-.q-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.25)}
-.q-card.done{border-left-color:#10b981;background:linear-gradient(90deg,#ecfdf5,#fff 45%)}
-.ptag{font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:8px;background:#f1f5f9;color:#64748b;white-space:nowrap}
-.end{font-size:.68rem;font-weight:700;color:#94a3b8;text-transform:uppercase;white-space:nowrap}
-.q-level{text-align:center;font-size:.78rem;font-weight:600;margin-top:.7rem;color:#94a3b8;transition:.25s;min-height:1.2rem}
-.lr input{display:none}
-.lr label{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:2px solid #cbd5e1;font-weight:700;color:#475569;cursor:pointer;transition:.2s;background:#fff}
-.lr label:hover{border-color:var(--c);color:var(--c);transform:translateY(-3px) scale(1.08)}
-.lr input:checked+label{background:var(--c);border-color:var(--c);color:#fff;animation:pop .35s;box-shadow:0 8px 16px -4px var(--c);transform:scale(1.15)}
-@keyframes pop{50%{transform:scale(1.4)}}
-.scorebox{background:#0f172a;color:#fbbf24;border-radius:14px;padding:.35rem .8rem;display:flex;align-items:baseline;gap:.3rem;box-shadow:0 8px 20px -8px #0f172a}
-.scorebox small{font-size:9px;text-transform:uppercase;color:#94a3b8}.scorebox b{font-size:1.3rem;transition:color .3s}
-.prog{background:linear-gradient(90deg,#16a34a,#fbbf24,#ff6a00);transition:width .4s}
-.btn{padding:.8rem 1.8rem;border-radius:16px;font-weight:700;transition:.25s}
-.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.97)}
-.btn-main{background:linear-gradient(135deg,#dc2626,#ff6a00);color:#fff;box-shadow:0 12px 26px -8px rgba(220,38,38,.6)}
-.btn-main:disabled{opacity:.7}
-/* dashboard */
-.sc-1{background:#fee2e2;color:#b91c1c}.sc-2{background:#ffedd5;color:#c2410c}.sc-3{background:#fef3c7;color:#b45309}.sc-4{background:#dbeafe;color:#1d4ed8}.sc-5{background:#d1fae5;color:#047857}
-.cell{display:inline-block;min-width:46px;padding:.2rem .5rem;border-radius:10px;font-weight:700;font-size:.78rem}.cell.big{
+/* rapikan.js - perapian form & dashboard Validasi Crew GO */
+(function () {
+  const STYLE_ID = "rapikan-crew-go-style";
+  if (!document.getElementById(STYLE_ID)) {
+    const st = document.createElement("style");
+    st.id = STYLE_ID;
+    st.textContent = `
+#identity-fields.rpk-grid {
+  display: grid !important;
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  column-gap: 1.25rem !important;
+  row-gap: 1rem !important;
+  align-items: start !important;
+}
+@media (min-width: 768px) {
+  #identity-fields.rpk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+#identity-fields.rpk-grid > .rpk-span-2 {
+  grid-column: 1 / -1 !important;
+}
+
+.rpk-group {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: #9a3412 !important;
+  margin-top: 0.35rem !important;
+}
+.rpk-group:first-child {
+  margin-top: 0 !important;
+}
+.rpk-group i {
+  width: 1.8rem !important;
+  height: 1.8rem !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #dc2626, #ff6a00) !important;
+  color: #fff !important;
+  font-size: 0.75rem !important;
+  flex-shrink: 0 !important;
+}
+.rpk-group::after {
+  content: "" !important;
+  flex: 1 !important;
+  height: 1px !important;
+  background: linear-gradient(90deg, #fdba74, transparent) !important;
+}
+
+/* Input + ikon sejajar di dalam kotak input */
+.rpk-input-box {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+}
+.rpk-input-icon {
+  position: absolute !important;
+  left: 0.95rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #fb923c !important;
+  font-size: 0.85rem !important;
+  line-height: 1 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+.rpk-input-box > .inp,
+.rpk-input-box > input.inp,
+.rpk-input-box > select.inp {
+  padding-left: 2.55rem !important;
+  height: 2.9rem !important;
+  width: 100% !important;
+  line-height: 1.25 !important;
+}
+
+.rpk-hint {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.35rem !important;
+  font-size: 11px !important;
+  color: #b45309 !important;
+  margin-top: 0.35rem !important;
+  line-height: 1.35 !important;
+}
+
+/* Pilihan TRAINER / LEADER */
+.rpk-role-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0.65rem !important;
+  width: 100% !important;
+}
+.rpk-role-card {
+  position: relative !important;
+  display: block !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+}
+.rpk-role-card input[type="radio"] {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  pointer-events: none !important;
+}
+.rpk-role-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  height: 2.9rem !important;
+  padding: 0 0.75rem !important;
+  border-radius: 14px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  background: #fff !important;
+  font-weight: 700 !important;
+  font-size: 0.85rem !important;
+  color: #475569 !important;
+  transition: 0.2s !important;
+}
+.rpk-role-card:hover .rpk-role-btn {
+  transform: translateY(-2px) !important;
+  border-color: #fdba74 !important;
+}
+.rpk-role-card input[type="radio"]:checked + .rpk-role-btn {
+  background: linear-gradient(135deg, #dc2626, #ff6a00) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 18px -6px rgba(220, 38, 38, 0.55) !important;
+}
+
+/* Pilihan Validasi Ke-1..4 */
+.rpk-seg {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0.5rem !important;
+  width: 100% !important;
+}
+.rpk-seg label {
+  cursor: pointer !important;
+  margin: 0 !important;
+}
+.rpk-seg input[type="radio"] {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  pointer-events: none !important;
+}
+.rpk-seg .sg {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 2.9rem !important;
+  border-radius: 14px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  background: #fff !important;
+  font-weight: 700 !important;
+  font-size: 0.85rem !important;
+  color: #475569 !important;
+  transition: 0.2s !important;
+}
+.rpk-seg label:hover .sg {
+  transform: translateY(-2px) !important;
+  border-color: #fdba74 !important;
+}
+.rpk-seg input[type="radio"]:checked + .sg {
+  background: #0f172a !important;
+  color: #fbbf24 !important;
+  border-color: #0f172a !important;
+  box-shadow: 0 8px 18px -8px #0f172a !important;
+}
+
+/* Nomor soal */
+.rpk-qn {
+  display: inline-grid !important;
+  place-items: center !important;
+  min-width: 1.7rem !important;
+  height: 1.7rem !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #dc2626, #ff6a00) !important;
+  color: #fff !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  margin-right: 0.55rem !important;
+  vertical-align: middle !important;
+  transition: 0.25s !important;
+}
+.q-card.done .rpk-qn {
+  background: linear-gradient(135deg, #059669, #34d399) !important;
+}
+
+/* Sticky action bar */
+.rpk-actbar {
+  position: sticky !important;
+  bottom: 0.75rem !important;
+  z-index: 10 !important;
+  padding: 0.75rem !important;
+  border-radius: 22px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid #fff !important;
+  box-shadow: 0 14px 30px -14px rgba(120, 40, 20, 0.35) !important;
+}
+
+/* Dashboard */
+#dashboard-view .stat {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  column-gap: 0.9rem !important;
+  align-items: center !important;
+}
+#dashboard-view .stat i.ic {
+  grid-row: 1 / 3 !important;
+  width: 3rem !important;
+  height: 3rem !important;
+  font-size: 1.2rem !important;
+}
+#dashboard-view .stat > div {
+  grid-column: 2 !important;
+  margin-top: 0 !important;
+}
+#dashboard-view tbody tr:nth-child(even) {
+  background: #fffaf5 !important;
+}
+#outlet-trainer-summary {
+  align-items: start !important;
+  max-height: 26rem !important;
+  overflow-y: auto !important;
+}
+#outlet-trainer-summary > div {
+  border-left: 4px solid #ff6a00 !important;
+  transition: 0.2s !important;
+}
+.rpk-hist {
+  max-height: 30rem !important;
+  overflow: auto !important;
+}
+.rpk-hist thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1 !important;
+}
+.rpk-pred {
+  display: inline-block !important;
+  padding: 0.2rem 0.65rem !important;
+  border-radius: 99px !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+`;
+    document.head.appendChild(st);
+  }
+
+  function wrapInputWithIcon(el, iconClass) {
+    if (!el || el.closest(".rpk-input-box")) return;
+    const box = document.createElement("div");
+    box.className = "rpk-input-box";
+    const ic = document.createElement("i");
+    ic.className = `fas ${iconClass} rpk-input-icon`;
+    el.parentNode.insertBefore(box, el);
+    box.appendChild(ic);
+    box.appendChild(el);
+  }
+
+  function makeGroupHeader(iconClass, text) {
+    const div = document.createElement("div");
+    div.className = "rpk-group";
+    const ic = document.createElement("i");
+    ic.className = `fas ${iconClass}`;
+    const span = document.createElement("span");
+    span.textContent = text;
+    div.appendChild(ic);
+    div.appendChild(span);
+    return div;
+  }
+
+  function rebuildRoleButtons(fieldWrapper) {
+    if (!fieldWrapper || fieldWrapper.dataset.rpkRoleDone === "1") return;
+    const radios = Array.from(fieldWrapper.querySelectorAll('input[type="radio"][name="validator_role"]'));
+    if (radios.length < 2) return;
+
+    const checkedVal = radios.find((r) => r.checked)?.value || "";
+    const grid = document.createElement("div");
+    grid.className = "rpk-role-grid";
+
+    const icons = {
+      TRAINER: "fa-chalkboard-user",
+      LEADER: "fa-user-tie"
+    };
+
+    radios.forEach((r) => {
+      const val = String(r.value || "").toUpperCase();
+      const lbl = document.createElement("label");
+      lbl.className = "rpk-role-card";
+
+      const newInput = document.createElement("input");
+      newInput.type = "radio";
+      newInput.name = "validator_role";
+      newInput.value = r.value;
+      if (r.required) newInput.required = true;
+      if (checkedVal && r.value === checkedVal) newInput.checked = true;
+
+      const btn = document.createElement("div");
+      btn.className = "rpk-role-btn";
+      const ic = document.createElement("i");
+      ic.className = `fas ${icons[val] || "fa-user-check"}`;
+      const txt = document.createElement("span");
+      txt.textContent = r.value;
+
+      btn.appendChild(ic);
+      btn.appendChild(txt);
+      lbl.appendChild(newInput);
+      lbl.appendChild(btn);
+      grid.appendChild(lbl);
+    });
+
+    const oldContainer = radios[0].closest("div.flex, div.space-y-2, div.grid") || radios[0].parentElement;
+    if (oldContainer && oldContainer !== fieldWrapper) {
+      oldContainer.replaceWith(grid);
+    } else {
+      radios.forEach((r) => r.closest("label")?.remove());
+      fieldWrapper.appendChild(grid);
+    }
+    fieldWrapper.dataset.rpkRoleDone = "1";
+  }
+
+  function enhanceSegButtons(fieldWrapper) {
+    if (!fieldWrapper) return;
+    const radios = Array.from(fieldWrapper.querySelectorAll('input[type="radio"][name="validasi_ke"]'));
+    if (!radios.length) return;
+    const holder = radios[0].closest("div");
+    if (holder) holder.className = "rpk-seg";
+    radios.forEach((r) => {
+      const lbl = r.closest("label");
+      if (!lbl) return;
+      lbl.className = "";
+      r.className = "sr-only";
+      let sg = lbl.querySelector(".sg");
+      if (!sg) {
+        const rawText = lbl.textContent.replace(/Ke-/i, "").trim() || r.value;
+        lbl.textContent = "";
+        sg = document.createElement("div");
+        sg.className = "sg";
+        sg.textContent = `Ke-${rawText}`;
+        lbl.appendChild(r);
+        lbl.appendChild(sg);
+      }
+    });
+  }
+
+  function arrangeIdentityFields() {
+    const idf = document.getElementById("identity-fields");
+    if (!idf) return;
+    idf.classList.add("rpk-grid");
+    if (idf.dataset.rpkBuilt === "1") return;
+
+    const children = Array.from(idf.children);
+    if (!children.length) return;
+
+    const findByName = (name) => {
+      const el = idf.querySelector(`[name="${name}"]`);
+      return el ? el.closest("#identity-fields > div") : null;
+    };
+
+    const validatorEmailBox = findByName("validator_email");
+    const validatorNameBox = findByName("validator_name");
+    const roleBox = findByName("validator_role");
+    const crewNameBox = findByName("crew_name");
+    const crewEmailBox = findByName("crew_email");
+    const outletBox = findByName("outlet");
+    const dateBox = findByName("training_date");
+    const valKeBox = findByName("validasi_ke");
+    const floorBox = findByName("training_floor");
+
+    const vEmailInp = idf.querySelector('input[name="validator_email"]');
+    const vNameInp = idf.querySelector('input[name="validator_name"]');
+    const cNameInp = idf.querySelector('input[name="crew_name"]');
+    const cEmailInp = idf.querySelector('input[name="crew_email"]');
+    const outSearchInp = idf.querySelector("#outlet-search");
+    const outSel = idf.querySelector('select[name="outlet"]');
+    const dateInp = idf.querySelector('input[name="training_date"]');
+
+    wrapInputWithIcon(vEmailInp, "fa-envelope");
+    wrapInputWithIcon(vNameInp, "fa-user");
+    wrapInputWithIcon(cNameInp, "fa-user");
+    wrapInputWithIcon(cEmailInp, "fa-envelope");
+    wrapInputWithIcon(outSearchInp, "fa-magnifying-glass");
+    wrapInputWithIcon(outSel, "fa-store");
+    wrapInputWithIcon(dateInp, "fa-calendar-days");
+
+    rebuildRoleButtons(roleBox);
+    enhanceSegButtons(valKeBox);
+
+    if (crewEmailBox) {
+      crewEmailBox.querySelectorAll("p").forEach((p) => {
+        p.className = "rpk-hint";
+      });
+    }
+    if (outletBox) {
+      outletBox.classList.add("rpk-span-2");
+      const outGrid = outletBox.querySelector(".grid, .flex, div > input")?.parentElement;
+      if (outGrid && outGrid !== outletBox && outSearchInp && outSel) {
+        const searchWrap = outSearchInp.closest(".rpk-input-box") || outSearchInp;
+        const selWrap = outSel.closest(".rpk-input-box") || outSel;
+        const twoCol = document.createElement("div");
+        twoCol.className = "grid md:grid-cols-[1fr_1.4fr] gap-3 items-center";
+        twoCol.appendChild(searchWrap);
+        twoCol.appendChild(selWrap);
+        const countEl = outletBox.querySelector("#outlet-search-count");
+        if (countEl) countEl.className = "rpk-hint !text-slate-500";
+        outGrid.replaceWith(twoCol);
+      }
+    }
+
+    const ordered = [];
+    if (floorBox) {
+      floorBox.classList.add("rpk-span-2");
+      ordered.push(makeGroupHeader("fa-layer-group", "Jenis Training"));
+      ordered.push(floorBox);
+    }
+    ordered.push(makeGroupHeader("fa-user-shield", "Data Validator"));
+    if (validatorEmailBox) ordered.push(validatorEmailBox);
+    if (validatorNameBox) ordered.push(validatorNameBox);
+    if (roleBox) {
+      roleBox.classList.add("rpk-span-2");
+      ordered.push(roleBox);
+    }
+    ordered.push(makeGroupHeader("fa-user-graduate", "Data Crew / Trainee"));
+    if (crewNameBox) ordered.push(crewNameBox);
+    if (crewEmailBox) ordered.push(crewEmailBox);
+    ordered.push(makeGroupHeader("fa-location-dot", "Lokasi & Waktu"));
+    if (outletBox) ordered.push(outletBox);
+    if (dateBox) ordered.push(dateBox);
+    if (valKeBox) ordered.push(valKeBox);
+
+    const knownSet = new Set(ordered.filter((el) => !el.classList.contains("rpk-group")));
+    children.forEach((ch) => {
+      if (!knownSet.has(ch) && !ch.classList.contains("rpk-group")) {
+        ordered.push(ch);
+      }
+    });
+
+    idf.innerHTML = "";
+    ordered.forEach((el) => idf.appendChild(el));
+    idf.dataset.rpkBuilt = "1";
+  }
+
+  function enhanceQuestions() {
+    const qContainer = document.getElementById("questions-container");
+    if (!qContainer) return;
+    qContainer.querySelectorAll(".q-card").forEach((card, idx) => {
+      const p = card.querySelector("p");
+      if (!p || p.querySelector(".rpk-qn")) return;
+      const firstNode = p.firstChild;
+      if (firstNode && firstNode.nodeType === Node.TEXT_NODE) {
+        firstNode.textContent = firstNode.textContent.replace(/^\s*\d+\.\s*/, "");
+      }
+      const badge = document.createElement("span");
+      badge.className = "rpk-qn";
+      badge.textContent = String(idx + 1);
+      p.insertBefore(badge, p.firstChild);
+    });
+  }
+
+  function enhanceActionBarAndHistory() {
+    const bar = document.querySelector("#validation-form > div:last-child");
+    if (bar && !bar.classList.contains("rpk-actbar")) {
+      bar.className = "rpk-actbar flex flex-col sm:flex-row items-center justify-between gap-3 mb-10";
+    }
+    const hb = document.getElementById("history-body");
+    if (hb) {
+      const tbl = hb.closest("table");
+      if (tbl && tbl.parentElement) {
+        tbl.parentElement.classList.add("rpk-hist");
+      }
+      hb.querySelectorAll("tr").forEach((tr) => {
+        const lastTd = tr.lastElementChild;
+        if (lastTd && lastTd.textContent.trim() !== "-" && !lastTd.querySelector(".rpk-pred")) {
+          const text = lastTd.textContent.trim();
+          const scoreCell = tr.children[6];
+          const clsMatch = scoreCell?.innerHTML.match(/sc-([1-5])/);
+          const lv = clsMatch ? clsMatch[1] : "3";
+          lastTd.innerHTML = `<span class="rpk-pred sc-${lv}">${text}</span>`;
+        }
+      });
+    }
+  }
+
+  function runAll() {
+    const idf = document.getElementById("identity-fields");
+    if (idf) idf.dataset.rpkBuilt = "0";
+    arrangeIdentityFields();
+    enhanceQuestions();
+    enhanceActionBarAndHistory();
+  }
+
+  if (typeof window.renderModule === "function") {
+    const prevRenderModule = window.renderModule;
+    window.renderModule = function (idx) {
+      prevRenderModule(idx);
+      runAll();
+    };
+  }
+
+  if (typeof window.renderTable === "function") {
+    const prevRenderTable = window.renderTable;
+    window.renderTable = function (rows) {
+      prevRenderTable(rows);
+      enhanceActionBarAndHistory();
+    };
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", runAll);
+  } else {
+    runAll();
+  }
+})();
