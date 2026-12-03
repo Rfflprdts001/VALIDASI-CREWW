@@ -14,6 +14,7 @@ body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
 .scene{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(135deg,#fff4ea,#ffe8e2 50%,#e9fbef)}
 .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 16s ease-in-out infinite}
 @keyframes drift{50%{transform:translate(60px,-40px) scale(1.15)}}
+/* sidebar */
 .side{background:linear-gradient(180deg,rgba(7,8,15,.84),rgba(7,8,15,.97)),url('geprekin_aja_wallpaper_1920x1080.png') center/cover}
 .logo-chip{width:190px;height:84px;overflow:hidden;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;padding:6px;box-shadow:0 0 0 3px rgba(255,106,0,.5),0 10px 24px -8px #000}
 .logo-chip img{width:100%;height:100%;object-fit:contain}
@@ -24,6 +25,7 @@ body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
 .nav.on{background:linear-gradient(135deg,#dc2626,#ff6a00);color:#fff;box-shadow:0 8px 22px -8px #ff6a00}
 .nav.on i{background:rgba(255,255,255,.22);color:#fff}
 .nav-h{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fb923c;padding:.9rem .75rem .3rem}
+/* hero */
 .hero{position:relative;overflow:hidden;border-radius:30px;background:radial-gradient(circle at 80% 30%,#1b1f3a,#07080f 70%);color:#fff;box-shadow:0 24px 50px -22px rgba(220,38,38,.6)}
 .hero::before{content:"";position:absolute;width:420px;height:420px;right:-60px;top:-130px;background:radial-gradient(circle,rgba(255,106,0,.38),transparent 65%);animation:drift 10s ease-in-out infinite}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.09) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 7s ease-in-out infinite}
@@ -39,10 +41,12 @@ body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
 .vpill.on{background:linear-gradient(135deg,#dc2626,#ff6a00);border-color:transparent;color:#fff;box-shadow:0 8px 22px -6px rgba(255,106,0,.8);transform:translateY(-2px)}
 .mchip{font-size:.72rem;font-weight:600;padding:.3rem .75rem;border-radius:99px;color:#cbd5e1;border:1px dashed rgba(255,255,255,.3);transition:.2s}
 .mchip:hover{color:#fff;border-color:#fbbf24}.mchip.on{background:#fff;color:#b91c1c;border:1px solid #fff}
+/* stage transition */
 .stage-out{opacity:0;transform:translateY(14px) scale(.99);transition:.2s ease}
-.stage-in{animation:stageIn .4s cubic-bezier(.2,.8,.2,1)}
-@keyframes stageIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.stage-in{animation:stageIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes stageIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* cards & form */
 .card{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:24px;box-shadow:0 10px 30px -14px rgba(120,40,20,.25);overflow:hidden}
 .lift{transition:.25s}.lift:hover{transform:translateY(-4px);box-shadow:0 20px 36px -16px rgba(220,38,38,.4)}
 .card-h{padding:.9rem 1.5rem;font-weight:700;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
@@ -51,7 +55,7 @@ body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
 .lbl{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;color:#334155;margin-bottom:.3rem}
 .inp{width:100%;padding:.65rem .9rem;border-radius:14px;border:1.5px solid #e2e8f0;background:#fff;font-size:.875rem;outline:0;transition:.2s}
 .inp:focus{border-color:#ff6a00;box-shadow:0 0 0 4px rgba(255,106,0,.15)}
-.q-card{background:#fff;border:1.5px solid #f1f5f9;border-left:5px solid #e2e8f0;border-radius:18px;padding:1.1rem 1.2rem;transition:.25s;animation:fadeUp .3s both;animation-delay:var(--d)}
+.q-card{background:#fff;border:1.5px solid #f1f5f9;border-left:5px solid #e2e8f0;border-radius:18px;padding:1.1rem 1.2rem;transition:.25s;animation:fadeUp .35s both;animation-delay:var(--d)}
 .q-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.25)}
 .q-card.done{border-left-color:#10b981;background:linear-gradient(90deg,#ecfdf5,#fff 45%)}
 .ptag{font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:8px;background:#f1f5f9;color:#64748b;white-space:nowrap}
@@ -69,6 +73,7 @@ body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
 .btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.97)}
 .btn-main{background:linear-gradient(135deg,#dc2626,#ff6a00);color:#fff;box-shadow:0 12px 26px -8px rgba(220,38,38,.6)}
 .btn-main:disabled{opacity:.7}
+/* dashboard */
 .sc-1{background:#fee2e2;color:#b91c1c}.sc-2{background:#ffedd5;color:#c2410c}.sc-3{background:#fef3c7;color:#b45309}.sc-4{background:#dbeafe;color:#1d4ed8}.sc-5{background:#d1fae5;color:#047857}
 .cell{display:inline-block;min-width:46px;padding:.2rem .5rem;border-radius:10px;font-weight:700;font-size:.78rem}.cell.big{font-size:.9rem;padding:.3rem .7rem}
 .bar{height:10px;border-radius:99px;background:#f1f5f9;overflow:hidden}
@@ -83,6 +88,7 @@ body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
 .stat i.ic{width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:14px;color:#fff;font-size:1.1rem}
 .sec-h{font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}
 .sec-h i{color:#ff6a00}
+/* modal */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem}
 .modal.hidden{display:none}
 .modal>div{animation:pop2 .4s cubic-bezier(.2,.9,.3,1.3)}
@@ -419,10 +425,12 @@ function swap(fn){
 function keepId(){
  const f=$("validation-form");
  if(!f)return;
- ["validator_email","crew_name","crew_email","validator_name","validator_role","outlet","training_date"].forEach(n=>{
+ ["validator_email","crew_name","crew_email","validator_name","outlet","training_date"].forEach(n=>{
   const e=f.elements[n];
   if(e&&e.value)idBackup[n]=e.value;
  });
+ const roleEl=f.querySelector('input[name="validator_role"]:checked');
+ if(roleEl)idBackup.validator_role=roleEl.value;
 }
 function goModule(i){
  if(activeView==="form"&&i===cur)return;
@@ -482,37 +490,48 @@ function renderModule(idx){
  $("form-view").classList.remove("hidden");$("dashboard-view").classList.add("hidden");
  $("live-score-box").classList.remove("hidden");$("refresh-btn").classList.add("hidden");
 
- const fld=(l,i)=>`<div><label class="lbl">${l} <span class="text-red-600">*</span></label>${i}</div>`;
+ const fld=(l,i,extra="")=>`<div><label class="lbl">${l} <span class="text-red-600">*</span></label>${i}${extra}</div>`;
+ const fi=(icon,inner)=>`<div class="fi"><i class="fas ${icon}"></i>${inner}</div>`;
+ const grp=(icon,t)=>`<div class="fgroup-t"><i class="fas ${icon}"></i>${t}</div>`;
  const opts=OUTLETS.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join("");
- const outletField=`<div>
+ const outletField=`<div class="md:col-span-2">
   <label class="lbl">6. Outlet <span class="text-red-600">*</span></label>
-  <div class="relative mb-1.5">
-    <i class="fas fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-    <input type="text" id="outlet-search" oninput="filterOutletOptions(this)" placeholder="Ketik nama atau kota outlet untuk menyaring..." class="inp !pl-9 !py-2 text-xs sm:text-sm">
+  <div class="grid md:grid-cols-[1fr_1.4fr] gap-3">
+   ${fi("fa-magnifying-glass",`<input type="text" id="outlet-search" oninput="filterOutletOptions(this)" placeholder="Ketik nama / kota outlet untuk menyaring..." class="inp">`)}
+   ${fi("fa-store",`<select name="outlet" id="outlet-select" required class="inp"><option value="">-- Pilih Outlet (${OUTLETS.length} tersedia) --</option>${opts}</select>`)}
   </div>
-  <select name="outlet" id="outlet-select" required class="inp"><option value="">-- Pilih Outlet (${OUTLETS.length} tersedia) --</option>${opts}</select>
-  <div id="outlet-search-count" class="text-[11px] text-slate-500 mt-1">${OUTLETS.length} outlet terdaftar</div>
+  <div id="outlet-search-count" class="hint !text-slate-500">${OUTLETS.length} outlet terdaftar</div>
  </div>`;
+ const roleField=`<div class="md:col-span-2"><label class="lbl">3. Jabatan Buddy's / Validator <span class="text-red-600">*</span></label>
+  <div class="rc-wrap">${[["TRAINER","fa-chalkboard-user"],["LEADER","fa-user-tie"]].map(([v,ic])=>`<label class="rc"><input type="radio" name="validator_role" value="${v}" required><div class="rc-b"><i class="fas ${ic}"></i> ${v}</div></label>`).join("")}</div></div>`;
 
- let h=fld("1. Email Validator",`<input type="email" name="validator_email" required placeholder="email.validator@gmail.com" class="inp">`)
-  +fld("2. Nama Lengkap Crew / Trainee",`<input type="text" name="crew_name" required placeholder="Masukkan nama lengkap crew" class="inp">`)
-  +`<div><label class="lbl">3. Email Crew / Trainee <span class="text-red-600">*</span></label><input type="email" name="crew_email" required placeholder="email.crew@gmail.com" class="inp"><p class="text-[11px] text-amber-600 mt-1"><i class="fas fa-triangle-exclamation"></i> Pastikan penulisan email benar (patokan rumus)</p></div>`
-  +fld("4. Nama Leader Buddy's / Validator",`<input type="text" name="validator_name" required placeholder="Nama validator" class="inp">`)
-  +fld("5. Jabatan Buddy's / Validator",`<select name="validator_role" required class="inp"><option value="">-- Pilih Jabatan --</option><option value="TRAINER">TRAINER</option><option value="LEADER">LEADER</option></select>`)
+ let h=grp("fa-user-shield","Data Validator")
+  +fld("1. Email Validator",fi("fa-envelope",`<input type="email" name="validator_email" required placeholder="email.validator@gmail.com" class="inp">`))
+  +fld("2. Nama Leader Buddy's / Validator",fi("fa-user",`<input type="text" name="validator_name" required placeholder="Nama validator" class="inp">`))
+  +roleField
+  +grp("fa-user-graduate","Data Crew / Trainee")
+  +fld("4. Nama Lengkap Crew / Trainee",fi("fa-user",`<input type="text" name="crew_name" required placeholder="Masukkan nama lengkap crew" class="inp">`))
+  +fld("5. Email Crew / Trainee",fi("fa-envelope",`<input type="email" name="crew_email" required placeholder="email.crew@gmail.com" class="inp">`),`<p class="hint"><i class="fas fa-triangle-exclamation"></i> Pastikan penulisan email benar (patokan rumus)</p>`)
+  +grp("fa-location-dot","Lokasi & Waktu")
   +outletField
-  +fld("7. Tanggal Training / Validasi",`<input type="date" name="training_date" required class="inp">`)
-  +fld("8. Validasi Ke-",`<div class="flex gap-2 mt-1">${[1,2,3,4].map(n=>`<label class="flex-1 cursor-pointer"><input type="radio" name="validasi_ke" value="${n}" ${n===m.validasi?"checked":""} class="peer hidden" onchange="selectValidasi(${n})"><div class="text-center py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold transition hover:-translate-y-0.5 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900">Ke-${n}</div></label>`).join("")}</div>`);
- if(m.floor)h=`<div class="md:col-span-2 bg-amber-50 p-4 rounded-2xl border border-amber-200"><label class="lbl !text-amber-900">Training Floor <span class="text-red-600">*</span></label><div class="flex flex-wrap gap-5">${["Validasi SOP","Uji Praktek"].map(x=>`<label class="flex items-center gap-2 cursor-pointer text-sm font-medium"><input type="radio" name="training_floor" value="${x}" required class="w-4 h-4"> ${x}</label>`).join("")}</div></div>`+h;
+  +fld("7. Tanggal Training / Validasi",fi("fa-calendar-days",`<input type="date" name="training_date" required class="inp">`))
+  +fld("8. Validasi Ke-",`<div class="seg">${[1,2,3,4].map(n=>`<label><input type="radio" name="validasi_ke" value="${n}" ${n===m.validasi?"checked":""} class="sr-only" onchange="selectValidasi(${n})"><div class="sg">Ke-${n}</div></label>`).join("")}</div>`);
+ if(m.floor)h=grp("fa-layer-group","Jenis Training")+`<div class="md:col-span-2 bg-amber-50 p-4 rounded-2xl border border-amber-200"><label class="lbl !text-amber-900">Training Floor <span class="text-red-600">*</span></label><div class="flex flex-wrap gap-5">${["Validasi SOP","Uji Praktek"].map(x=>`<label class="flex items-center gap-2 cursor-pointer text-sm font-medium"><input type="radio" name="training_floor" value="${x}" required class="w-4 h-4"> ${x}</label>`).join("")}</div></div>`+h;
  $("identity-fields").innerHTML=h;
  const f=$("validation-form");
  Object.entries(idBackup).forEach(([n,v])=>{
+  if(n==="validator_role"){
+   const r=f.querySelector(`input[name="validator_role"][value="${v}"]`);
+   if(r)r.checked=true;
+   return;
+  }
   const e=f.elements[n];
   if(e)e.value=v;
  });
 
  $("questions-container").innerHTML=m.questions.map((q,i)=>`
   <div class="q-card" id="qc_${i}" style="--d:${Math.min(i,10)*30}ms">
-   <div class="flex justify-between items-start gap-3 mb-3"><p class="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">${i+1}. ${esc(strip(q))} <span class="text-red-600">*</span></p><span class="ptag">${m.pts} poin</span></div>
+   <div class="flex justify-between items-start gap-3 mb-3"><p class="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed"><span class="qn">${i+1}</span>${esc(strip(q))} <span class="text-red-600">*</span></p><span class="ptag">${m.pts} poin</span></div>
    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 max-w-lg mx-auto">
     <span class="end">1 (Pemula)</span>
     <div class="flex gap-3 sm:gap-4 lr">${LEVELS.map(L=>`<div style="--c:${L.c}"><input type="radio" id="q_${i}_${L.n}" name="q_${i}" value="${L.n}" required onchange="onAnswer(${i},${L.n})"><label for="q_${i}_${L.n}">${L.n}</label></div>`).join("")}</div>
@@ -709,9 +728,14 @@ function renderTable(rows){
  const{list}=agg(rows);
  $("matrix-head").innerHTML=`<tr><th rowspan="2" class="th l">Crew / Outlet</th>${[1,2,3,4].map(v=>`<th colspan="${MODULES.filter(m=>m.validasi===v).length}" class="th vg">Validasi Ke-${v}</th>`).join("")}<th rowspan="2" class="th">Rata-rata</th></tr><tr>${MODULES.map(m=>`<th class="th" title="${esc(m.title)}">${m.short}</th>`).join("")}</tr>`;
  const mRows=list.map((c,i)=>({c,i}));
- $("matrix-body").innerHTML=mRows.length?mRows.map(({c,i})=>`<tr class="hover:bg-orange-50/70 transition"><td class="px-4 py-3 min-w-[190px]"><div class="font-bold text-slate-800">${["🥇 ","🥈 ","🥉 "][i]||""}${esc(c.name)}</div><div class="text-[11px] text-slate-500">${esc(c.outlet||"-")}</div></td>${MODULES.map(m=>{const s=c.by[m.id];return `<td class="px-1.5 py-2 text-center">${s?`<span class="cell sc-${lvOf(s)}">${s.toFixed(2)}</span>`:`<span class="text-slate-300">–</span>`}</td>`}).join("")}<td class="px-3 py-2 text-center"><span class="cell big sc-${lvOf(c.avg)}">${c.avg.toFixed(2)}</span><div class="text-[10px] text-slate-400 mt-0.5">${c.n}/${MODULES.length} materi</div></td></tr>`).join(""):`<tr><td colspan="${MODULES.length+2}" class="py-10 text-center text-slate-400"><i class="fas fa-inbox text-2xl block mb-2"></i>Belum ada nilai crew yang sesuai. Isi form validasi atau tekan Refresh Data.</td></tr>`;
+ $("matrix-body").innerHTML=mRows.length?mRows.map(({c,i})=>`<tr class="hover:bg-orange-50/70 transition"><td class="px-4 py-3 min-w-[200px]"><div class="font-bold text-slate-800">${["🥇 ","🥈 ","🥉 "][i]||`<span class="text-slate-400 text-xs mr-1">${i+1}.</span>`}${esc(c.name)}</div><div class="text-[11px] text-slate-500"><i class="fas fa-store text-[10px] text-red-400 mr-1"></i>${esc(c.outlet||"-")}</div></td>${MODULES.map(m=>{const s=c.by[m.id];return `<td class="px-1.5 py-2 text-center">${s?`<span class="cell sc-${lvOf(s)}">${s.toFixed(2)}</span>`:`<span class="text-slate-300">–</span>`}</td>`}).join("")}<td class="px-3 py-2 text-center"><span class="cell big sc-${lvOf(c.avg)}">${c.avg.toFixed(2)}</span><div class="text-[10px] text-slate-400 mt-0.5">${c.n}/${MODULES.length} materi</div></td></tr>`).join(""):`<tr><td colspan="${MODULES.length+2}" class="py-10 text-center text-slate-400"><i class="fas fa-inbox text-2xl block mb-2"></i>Belum ada nilai crew yang sesuai. Isi form validasi atau tekan Refresh Data.</td></tr>`;
 
- $("history-body").innerHTML=rows.length?rows.slice(0,100).map(({r,score})=>{const ok=score>0;const vInfo=r.validator_name?`${r.validator_name}${r.validator_role?` (${r.validator_role})`:""}`:"-";return `<tr class="hover:bg-orange-50/70 transition"><td class="py-3 px-4 whitespace-nowrap text-slate-600">${esc(r.training_date||"-")}</td><td class="py-3 px-4 font-semibold">${esc(r.module_title||"-")}</td><td class="py-3 px-4 font-medium">${esc(r.crew_name||"-")}</td><td class="py-3 px-4 text-slate-600">${esc(r.outlet||"-")}</td><td class="py-3 px-4 text-slate-700 font-medium">${esc(vInfo)}</td><td class="py-3 px-4 text-center">${esc(r.validasi_ke||"-")}</td><td class="py-3 px-4 text-center">${ok?`<span class="cell sc-${lvOf(score)}">${score.toFixed(2)}</span>`:"-"}</td><td class="py-3 px-4 whitespace-nowrap text-slate-600">${esc(r.predikat||(ok?getPredikat(score):"-"))}</td></tr>`}).join(""):`<tr><td colspan="8" class="py-8 text-center text-slate-400">Belum ada data yang sesuai filter.</td></tr>`;
+ $("history-body").innerHTML=rows.length?rows.slice(0,100).map(({r,score})=>{
+  const ok=score>0;
+  const vInfo=r.validator_name?`${r.validator_name}${r.validator_role?` (${r.validator_role})`:""}`:"-";
+  const pr=r.predikat||(ok?getPredikat(score):"");
+  return `<tr class="hover:bg-orange-50/70 transition"><td class="py-3 px-4 whitespace-nowrap text-slate-600">${esc(r.training_date||"-")}</td><td class="py-3 px-4 font-semibold">${esc(r.module_title||"-")}</td><td class="py-3 px-4 font-medium">${esc(r.crew_name||"-")}</td><td class="py-3 px-4 text-slate-600">${esc(r.outlet||"-")}</td><td class="py-3 px-4 text-slate-700 font-medium">${esc(vInfo)}</td><td class="py-3 px-4 text-center">${esc(r.validasi_ke||"-")}</td><td class="py-3 px-4 text-center">${ok?`<span class="cell sc-${lvOf(score)}">${score.toFixed(2)}</span>`:"-"}</td><td class="py-3 px-4">${pr?`<span class="pred sc-${ok?lvOf(score):3}">${esc(pr)}</span>`:"-"}</td></tr>`;
+ }).join(""):`<tr><td colspan="8" class="py-8 text-center text-slate-400">Belum ada data yang sesuai filter.</td></tr>`;
 }
 function exportCSV(){
  const rowsData=getFilteredRecords();
@@ -731,5 +755,6 @@ document.addEventListener("DOMContentLoaded",()=>{
  fetchDashboardData(false);
 });
 </script>
+<script src="rapikan.js"></script>
 </body>
 </html>
