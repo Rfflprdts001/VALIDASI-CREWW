@@ -177,16 +177,25 @@ body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
           <div class="card stat p-5 lift"><i class="ic fas fa-users" style="background:linear-gradient(135deg,#059669,#34d399)"></i><div class="text-[11px] font-bold uppercase text-slate-400 mt-3">Crew Tervalidasi</div><div id="stat-crews" class="text-3xl font-extrabold text-emerald-600">0</div></div>
         </div>
 
+        <div class="card p-3 flex flex-col md:flex-row gap-3">
+          <input type="text" id="filter-search" oninput="renderAll()" placeholder="Cari nama crew, trainer/validator, atau outlet..." class="inp flex-1">
+          <select id="filter-month" onchange="renderAll()" class="inp md:w-52"></select>
+          <select id="filter-module" onchange="renderAll()" class="inp md:w-60"></select>
+          <button type="button" onclick="exportCSV()" class="btn !py-2 bg-slate-900 text-white text-sm shrink-0"><i class="fas fa-file-csv mr-1"></i> Unduh Rekap</button>
+        </div>
+
+        <section class="card">
+          <div class="card-h dark">
+            <span><i class="fas fa-store text-amber-400 mr-2"></i> Ringkasan Outlet & Trainer / Validator</span>
+            <span id="month-outlet-summary-badge" class="pill">Semua Bulan</span>
+          </div>
+          <div id="outlet-trainer-summary" class="p-4 sm:p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+
         <section>
           <h3 class="sec-h"><i class="fas fa-chart-column"></i> Rata-Rata Nilai per Materi</h3>
           <div id="mat-groups" class="grid md:grid-cols-2 gap-4"></div>
         </section>
-
-        <div class="card p-3 flex flex-col md:flex-row gap-3">
-          <input type="text" id="filter-search" oninput="renderTable()" placeholder="Cari nama crew, validator, atau outlet..." class="inp flex-1">
-          <select id="filter-module" onchange="renderTable()" class="inp md:w-64"></select>
-          <button type="button" onclick="exportCSV()" class="btn !py-2 bg-slate-900 text-white text-sm"><i class="fas fa-file-csv mr-1"></i> Unduh Rekap</button>
-        </div>
 
         <section class="card">
           <div class="card-h dark"><span><i class="fas fa-ranking-star text-amber-400 mr-2"></i> Rekap Nilai per Crew</span><span id="dashboard-status" class="pill">Memuat data...</span></div>
@@ -196,7 +205,7 @@ body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
         <section class="card">
           <div class="card-h red"><span><i class="fas fa-table mr-2"></i> Riwayat Data Tab MONITORING VALIDASI V2</span></div>
           <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead><tr><th class="th l">Tanggal</th><th class="th l">Modul</th><th class="th l">Crew / Trainee</th><th class="th l">Outlet</th><th class="th l">Validator</th><th class="th">Val Ke-</th><th class="th">Rata-Rata</th><th class="th l">Predikat</th></tr></thead>
+            <thead><tr><th class="th l">Tanggal</th><th class="th l">Modul</th><th class="th l">Crew / Trainee</th><th class="th l">Outlet</th><th class="th l">Trainer / Validator</th><th class="th">Val Ke-</th><th class="th">Rata-Rata</th><th class="th l">Predikat</th></tr></thead>
             <tbody id="history-body" class="divide-y divide-slate-100"></tbody>
           </table></div>
         </section>
@@ -364,208 +373,3 @@ const MODULES=[
   "Bagaimana Crew bereaksi terhadap perubahan shift mendadak karena kekurangan personel?",
   "Saat melihat customer menunggu lama tetapi pesanan belum siap, apa tindakan cepat yang Crew lakukan?",
   "Apakah Crew Berinisiatif Mengerjakan Pekerjaan Yang Terbengkalai Walau Lambat Atau Acuh Terhadap Tugas Yang Ada"]}
-];
-
-let activeView="form",cur=0,recs=[],idBackup={};
-
-/* ---------- helpers ---------- */
-const lvOf=n=>n>=4.5?5:n>=3.5?4:n>=2.5?3:n>=1.5?2:1;
-const getPredikat=n=>LEVELS[lvOf(parseFloat(n))-1].t;
-const strip=q=>q.replace(/^\d+\.\s*/,"");
-function toggleSidebar(){$("sidebar").classList.toggle("-translate-x-full");$("sidebar-backdrop").classList.toggle("hidden")}
-function closeSide(){if(innerWidth<1024){$("sidebar").classList.add("-translate-x-full");$("sidebar-backdrop").classList.add("hidden")}}
-function swap(fn){const s=$("stage");s.classList.remove("stage-in");s.classList.add("stage-out");setTimeout(()=>{fn();s.classList.remove("stage-out");void s.offsetWidth;s.classList.add("stage-in");scrollTo({top:0,behavior:"smooth"})},200)}
-function keepId(){const f=$("validation-form");["validator_email","crew_name","crew_email","validator_name","validator_role","outlet","training_date"].forEach(n=>{const e=f.elements[n];if(e&&e.value)idBackup[n]=e.value})}
-function goModule(i){if(activeView==="form"&&i===cur)return;keepId();closeSide();swap(()=>renderModule(i))}
-function selectValidasi(v){if(activeView==="form"&&MODULES[cur].validasi===v)return;goModule(MODULES.findIndex(m=>m.validasi===v))}
-function openDashboard(){if(activeView==="dashboard")return;keepId();closeSide();swap(renderDashboardView)}
-
-/* ---------- sidebar ---------- */
-function renderSidebar(){
- let h=`<button type="button" onclick="openDashboard()" class="nav ${activeView==="dashboard"?"on":""}"><i class="fas fa-chart-line"></i><span>Dashboard<small>Nilai per materi & rata-rata</small></span></button>`;
- [1,2,3,4].forEach(v=>{h+=`<p class="nav-h">Validasi Ke-${v} · ${VMETA[v]}</p>`;
-  MODULES.forEach((m,i)=>{if(m.validasi===v)h+=`<button type="button" onclick="goModule(${i})" class="nav ${activeView==="form"&&i===cur?"on":""}"><i class="fas ${m.icon}"></i><span>${m.short}<small>${m.questions.length} Pertanyaan</small></span></button>`})});
- $("nav-menu").innerHTML=h;
-}
-
-/* ---------- form ---------- */
-function renderModule(idx){
- activeView="form";cur=idx;const m=MODULES[idx];
- renderSidebar();
- $("badge-category").textContent=m.badge;$("form-title").textContent=m.title;$("hero-desc").textContent=m.desc;
- $("hero-img").src="geprekin-aja-trainer-v2.png";
- $("hero-chips").innerHTML=[`${m.questions.length} soal`,`${m.pts} poin / soal`,"Skala 1 – 5"].map(t=>`<span class="chip">${t}</span>`).join("");
- $("vstepper").innerHTML=[1,2,3,4].map(v=>`<button type="button" onclick="selectValidasi(${v})" class="vpill ${v===m.validasi?"on":""}"><b>Ke-${v}</b><small>${VMETA[v]}</small></button>`).join("");
- const sibs=MODULES.map((x,i)=>[x,i]).filter(a=>a[0].validasi===m.validasi);
- $("modchips").innerHTML=sibs.length>1?sibs.map(([x,i])=>`<button type="button" onclick="goModule(${i})" class="mchip ${i===idx?"on":""}"><i class="fas ${x.icon} mr-1"></i>${x.short}</button>`).join(""):"";
- $("crumb").innerHTML=`Validasi Ke-${m.validasi} <i class="fas fa-chevron-right text-[10px] mx-1"></i> <span class="text-red-600">${m.short}</span>`;
- $("sect-title").innerHTML=`<i class="fas fa-clipboard-check mr-2"></i>${m.sect}`;
- $("question-count").textContent=`${m.questions.length} Soal (${m.pts} Poin/Soal)`;
- $("submit-btn").innerHTML=`<i class="fas fa-paper-plane mr-2"></i> Simpan ke ${TARGET_TAB}`;
- $("form-view").classList.remove("hidden");$("dashboard-view").classList.add("hidden");
- $("live-score-box").classList.remove("hidden");$("refresh-btn").classList.add("hidden");
-
- const fld=(l,i)=>`<div><label class="lbl">${l} <span class="text-red-600">*</span></label>${i}</div>`;
- const opts=OUTLETS.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join("");
- let h=fld("1. Email Validator",`<input type="email" name="validator_email" required placeholder="email.validator@gmail.com" class="inp">`)
-  +fld("2. Nama Lengkap Crew / Trainee",`<input type="text" name="crew_name" required placeholder="Masukkan nama lengkap crew" class="inp">`)
-  +`<div>${`<label class="lbl">3. Email Crew / Trainee <span class="text-red-600">*</span></label><input type="email" name="crew_email" required placeholder="email.crew@gmail.com" class="inp"><p class="text-[11px] text-amber-600 mt-1"><i class="fas fa-triangle-exclamation"></i> Pastikan penulisan email benar (patokan rumus)</p>`}</div>`
-  +fld("4. Nama Leader Buddy's / Validator",`<input type="text" name="validator_name" required placeholder="Nama validator" class="inp">`)
-  +fld("5. Jabatan Buddy's / Validator",`<select name="validator_role" required class="inp"><option value="">-- Pilih Jabatan --</option><option value="TRAINER">TRAINER</option><option value="LEADER">LEADER</option></select>`)
-  +fld("6. Outlet",`<select name="outlet" required class="inp"><option value="">-- Pilih Outlet --</option>${opts}</select>`)
-  +fld("7. Tanggal Training / Validasi",`<input type="date" name="training_date" required class="inp">`)
-  +fld("8. Validasi Ke-",`<div class="flex gap-2 mt-1">${[1,2,3,4].map(n=>`<label class="flex-1 cursor-pointer"><input type="radio" name="validasi_ke" value="${n}" ${n===m.validasi?"checked":""} class="peer hidden" onchange="selectValidasi(${n})"><div class="text-center py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold transition hover:-translate-y-0.5 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900">Ke-${n}</div></label>`).join("")}</div>`);
- if(m.floor)h=`<div class="md:col-span-2 bg-amber-50 p-4 rounded-2xl border border-amber-200"><label class="lbl !text-amber-900">Training Floor <span class="text-red-600">*</span></label><div class="flex flex-wrap gap-5">${["Validasi SOP","Uji Praktek"].map(x=>`<label class="flex items-center gap-2 cursor-pointer text-sm font-medium"><input type="radio" name="training_floor" value="${x}" required class="w-4 h-4"> ${x}</label>`).join("")}</div></div>`+h;
- $("identity-fields").innerHTML=h;
- const f=$("validation-form");Object.entries(idBackup).forEach(([n,v])=>{const e=f.elements[n];if(e)e.value=v});
-
- $("questions-container").innerHTML=m.questions.map((q,i)=>`
-  <div class="q-card" id="qc_${i}" style="--d:${Math.min(i,12)*45}ms">
-   <div class="flex justify-between items-start gap-3 mb-3"><p class="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">${i+1}. ${esc(strip(q))} <span class="text-red-600">*</span></p><span class="ptag">${m.pts} poin</span></div>
-   <div class="flex flex-col sm:flex-row items-center justify-between gap-3 max-w-lg mx-auto">
-    <span class="end">1 (Pemula)</span>
-    <div class="flex gap-3 sm:gap-4 lr">${LEVELS.map(L=>`<div style="--c:${L.c}"><input type="radio" id="q_${i}_${L.n}" name="q_${i}" value="${L.n}" required onchange="onAnswer(${i},${L.n})"><label for="q_${i}_${L.n}">${L.n}</label></div>`).join("")}</div>
-    <span class="end">5 (Ahli)</span>
-   </div>
-   <div class="q-level" id="lv_${i}">Pilih level penilaian</div>
-  </div>`).join("");
- calculateLiveScore();
-}
-function onAnswer(i,v){const L=LEVELS[v-1],e=$("lv_"+i);e.textContent=`${L.e} Level ${v} — ${L.t}`;e.style.color=L.c;$("qc_"+i).classList.add("done");calculateLiveScore()}
-function calculateLiveScore(){
- const m=MODULES[cur];let total=0,n=0;
- m.questions.forEach((_,i)=>{const s=document.querySelector(`input[name="q_${i}"]:checked`);if(s){total+=+s.value;n++}});
- const avg=total/m.questions.length;
- $("avg-score").textContent=avg.toFixed(2);$("avg-score").style.color=n?LEVELS[lvOf(avg)-1].c:"#fbbf24";
- $("prog-text").textContent=`${n}/${m.questions.length}`;$("prog-bar").style.width=(n/m.questions.length*100)+"%";
-}
-function resetCurrentForm(){
- if(!confirm("Reset semua jawaban pada materi ini?"))return;
- const f=$("validation-form"),m=MODULES[cur];
- m.questions.forEach((_,i)=>{const e=$("lv_"+i);e.textContent="Pilih level penilaian";e.style.color="";$("qc_"+i).classList.remove("done");f.querySelectorAll(`input[name="q_${i}"]`).forEach(r=>r.checked=false)});
- calculateLiveScore();
-}
-
-async function handleFormSubmit(e){
- e.preventDefault();
- const m=MODULES[cur],fd=new FormData(e.target),btn=$("submit-btn");
- const scores=m.questions.map((_,i)=>parseInt(fd.get("q_"+i),10));
- const total=scores.reduce((a,b)=>a+b,0),avg=Number((total/scores.length).toFixed(2)),pred=getPredikat(avg);
- const p={module_id:m.id,module_title:m.title,validator_email:fd.get("validator_email"),crew_name:fd.get("crew_name"),crew_email:fd.get("crew_email"),validator_name:fd.get("validator_name"),validator_role:fd.get("validator_role"),outlet:fd.get("outlet"),training_date:fd.get("training_date"),validasi_ke:String(m.validasi),training_floor:m.floor?fd.get("training_floor"):"-",total_score:total,avg_score:avg,predikat:pred,scores};
- btn.disabled=true;btn.innerHTML=`<i class="fas fa-spinner fa-spin mr-2"></i> Menyimpan ke ${TARGET_TAB}...`;
- let st=`Terkirim ke tab ${TARGET_TAB}`;
- try{await fetch(APPS_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});setTimeout(()=>fetchDashboardData(false),1500)}
- catch(err){st="Gagal mengirim ke spreadsheet (cek koneksi/URL exec)"}
- finally{btn.disabled=false;btn.innerHTML=`<i class="fas fa-paper-plane mr-2"></i> Simpan ke ${TARGET_TAB}`}
- $("result-summary").textContent=
-`📋 *HASIL ${m.title}*
-🗂️ *Sheet Tab : ${TARGET_TAB}* (${st})
---------------------------------------
-• Nama Crew     : ${p.crew_name}
-• Email Crew    : ${p.crew_email}
-• Outlet        : ${p.outlet}
-• Validator     : ${p.validator_name} (${p.validator_role})
-• Tanggal       : ${p.training_date}
-• Validasi Ke-  : ${p.validasi_ke}
-${m.floor?`• Floor         : ${p.training_floor}\n`:""}--------------------------------------
-📊 *SKOR RATA-RATA : ${avg.toFixed(2)} / 5.00*
-🏅 *PREDIKAT       : ${pred}*
---------------------------------------
-Rincian Nilai:
-${scores.map((v,i)=>`Soal ${i+1}: Level ${v}/5`).join("\n")}`;
- $("result-modal").classList.remove("hidden");confetti();
-}
-function copyResultText(){navigator.clipboard.writeText($("result-summary").textContent).then(()=>alert("Rekap hasil validasi berhasil disalin ke clipboard!"))}
-function confetti(){
- const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;z-index:100;pointer-events:none";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);
- const x=c.getContext("2d"),cols=["#dc2626","#ff6a00","#16a34a","#fbbf24","#ffffff"];
- const P=Array.from({length:150},()=>({x:innerWidth/2,y:innerHeight/2.2,vx:(Math.random()-.5)*18,vy:Math.random()*-15-3,s:Math.random()*8+5,c:cols[Math.random()*5|0],r:Math.random()*6}));
- let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++t<130)requestAnimationFrame(f);else c.remove()})();
-}
-
-/* ---------- dashboard ---------- */
-function renderDashboardView(){
- activeView="dashboard";renderSidebar();
- $("badge-category").textContent=TARGET_TAB;$("form-title").textContent="DASHBOARD MONITORING VALIDASI";
- $("hero-desc").textContent="Nilai tiap materi dari Validasi Ke-1 sampai Ke-4 beserta rata-ratanya, langsung dari spreadsheet.";
- $("hero-img").src="geprekin_aja_wallpaper_1920x1080.png";
- $("hero-chips").innerHTML=["4 validasi",`${MODULES.length} materi`,"Sinkron Google Sheets"].map(t=>`<span class="chip">${t}</span>`).join("");
- $("vstepper").innerHTML="";$("modchips").innerHTML="";
- $("crumb").innerHTML=`<i class="fas fa-chart-line text-red-600 mr-1"></i> Dashboard Monitoring`;
- $("form-view").classList.add("hidden");$("dashboard-view").classList.remove("hidden");
- $("live-score-box").classList.add("hidden");$("refresh-btn").classList.remove("hidden");
- renderAll();fetchDashboardData(false);
-}
-async function fetchDashboardData(spin){
- const st=$("dashboard-status"),ic=$("refresh-icon");
- if(spin)ic.classList.add("fa-spin");st.textContent="Sinkronisasi...";
- try{
-  const d=await (await fetch(`${APPS_SCRIPT_URL}?action=list&t=${Date.now()}`)).json();
-  if(d&&d.status==="success"&&Array.isArray(d.records)){recs=d.records;if(activeView==="dashboard")renderAll();st.textContent=`${recs.length} data tersinkronisasi`}
-  else st.textContent=d.message||"Tidak ada data.";
- }catch(err){st.textContent="Data belum dapat dimuat (cek deploy Apps Script: Web App, akses Anyone)"}
- finally{ic.classList.remove("fa-spin")}
-}
-function inferId(r){
- if(MODULES.some(m=>m.id===r.module_id))return r.module_id;
- const t=String(r.module_title||"").toUpperCase();
- const k=[["KASIR","kasir"],["NASI","nasi"],["SAMBAL","sambal"],["GANGNAM","sambal"],["AYAM","ayam"],["ADMINISTRASI","admin"],["INISIATIF","inisiatif"],["CEKATAN","cekatan"],["CEPAT","cepat"]].find(a=>t.includes(a[0]));
- return k?k[1]:"lainnya";
-}
-function norm(){return recs.map((r,i)=>({r,i,mid:inferId(r),score:Number(r.avg_score),crew:String(r.crew_name||"").trim(),date:Date.parse(r.training_date)||0}))}
-function agg(){
- const n=norm().filter(x=>x.score>0).sort((a,b)=>a.date-b.date||a.i-b.i),mod={},crews={};
- MODULES.forEach(m=>mod[m.id]={s:0,c:0});
- n.forEach(x=>{
-  if(!mod[x.mid])return;mod[x.mid].s+=x.score;mod[x.mid].c++;
-  if(!x.crew)return;const k=x.crew.toLowerCase(),c=crews[k]||(crews[k]={name:x.crew,outlet:"",by:{}});
-  c.outlet=x.r.outlet||c.outlet;c.by[x.mid]=x.score;
- });
- const list=Object.values(crews).map(c=>{const v=Object.values(c.by);c.n=v.length;c.avg=v.reduce((a,b)=>a+b,0)/v.length;return c}).sort((a,b)=>b.avg-a.avg||b.n-a.n);
- return{mod,list};
-}
-function countUp(id,to,d){const e=$(id),t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/800);e.textContent=(to*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)})(t0)}
-function renderAll(){renderStats();renderGroups();renderTable()}
-function renderStats(){
- const sc=recs.map(r=>Number(r.avg_score)).filter(n=>n>0);
- countUp("stat-total",recs.length,0);
- countUp("stat-avg",sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:0,2);
- countUp("stat-outlets",new Set(recs.map(r=>(r.outlet||"").trim()).filter(Boolean)).size,0);
- countUp("stat-crews",new Set(recs.map(r=>String(r.crew_name||"").trim().toLowerCase()).filter(Boolean)).size,0);
-}
-function renderGroups(){
- const{mod}=agg();
- $("mat-groups").innerHTML=[1,2,3,4].map(v=>{
-  const ms=MODULES.filter(m=>m.validasi===v),have=ms.filter(m=>mod[m.id].c);
-  const ga=have.length?have.reduce((a,m)=>a+mod[m.id].s/mod[m.id].c,0)/have.length:0;
-  return `<div class="card p-5 lift"><div class="flex items-center justify-between mb-4"><div><div class="text-[11px] font-bold uppercase text-slate-400">Validasi Ke-${v}</div><div class="font-extrabold text-slate-800 text-lg">${VMETA[v]}</div></div><div class="gavg sc-${lvOf(ga)}">${ga?ga.toFixed(2):"-"}<small>rata-rata</small></div></div><div class="space-y-3">${ms.map(m=>{const a=mod[m.id].c?mod[m.id].s/mod[m.id].c:0;return `<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold text-slate-700"><i class="fas ${m.icon} text-red-500 mr-1.5"></i>${m.short}</span><span class="text-slate-500"><b class="text-slate-800">${a?a.toFixed(2):"-"}</b> · ${mod[m.id].c} data</span></div><div class="bar"><i class="b-${lvOf(a)}" style="--w:${a/5*100}%"></i></div></div>`}).join("")}</div></div>`;
- }).join("");
-}
-function renderTable(){
- const q=($("filter-search").value||"").toLowerCase().trim(),mf=$("filter-module").value||"ALL";
- const{list}=agg();
- $("matrix-head").innerHTML=`<tr><th rowspan="2" class="th l">Crew / Outlet</th>${[1,2,3,4].map(v=>`<th colspan="${MODULES.filter(m=>m.validasi===v).length}" class="th vg">Validasi Ke-${v}</th>`).join("")}<th rowspan="2" class="th">Rata-rata</th></tr><tr>${MODULES.map(m=>`<th class="th" title="${esc(m.title)}">${m.short}</th>`).join("")}</tr>`;
- const rows=list.map((c,i)=>({c,i})).filter(x=>!q||(x.c.name+" "+x.c.outlet).toLowerCase().includes(q));
- $("matrix-body").innerHTML=rows.length?rows.map(({c,i})=>`<tr class="hover:bg-orange-50/70 transition"><td class="px-4 py-3 min-w-[190px]"><div class="font-bold text-slate-800">${["🥇 ","🥈 ","🥉 "][i]||""}${esc(c.name)}</div><div class="text-[11px] text-slate-500">${esc(c.outlet||"-")}</div></td>${MODULES.map(m=>{const s=c.by[m.id];return `<td class="px-1.5 py-2 text-center">${s?`<span class="cell sc-${lvOf(s)}">${s.toFixed(2)}</span>`:`<span class="text-slate-300">–</span>`}</td>`}).join("")}<td class="px-3 py-2 text-center"><span class="cell big sc-${lvOf(c.avg)}">${c.avg.toFixed(2)}</span><div class="text-[10px] text-slate-400 mt-0.5">${c.n}/${MODULES.length} materi</div></td></tr>`).join(""):`<tr><td colspan="${MODULES.length+2}" class="py-10 text-center text-slate-400"><i class="fas fa-inbox text-2xl block mb-2"></i>Belum ada nilai crew yang sesuai. Isi form validasi atau tekan Refresh Data.</td></tr>`;
-
- const fl=norm().filter(x=>(mf==="ALL"||x.mid===mf)&&(!q||`${x.crew} ${x.r.validator_name||""} ${x.r.outlet||""} ${x.r.module_title||""}`.toLowerCase().includes(q)));
- $("history-body").innerHTML=fl.length?fl.slice(0,100).map(({r,score})=>{const ok=score>0;return `<tr class="hover:bg-orange-50/70 transition"><td class="py-3 px-4 whitespace-nowrap text-slate-600">${esc(r.training_date||"-")}</td><td class="py-3 px-4 font-semibold">${esc(r.module_title||"-")}</td><td class="py-3 px-4 font-medium">${esc(r.crew_name||"-")}</td><td class="py-3 px-4 text-slate-600">${esc(r.outlet||"-")}</td><td class="py-3 px-4 text-slate-600">${esc(r.validator_name||"-")}</td><td class="py-3 px-4 text-center">${esc(r.validasi_ke||"-")}</td><td class="py-3 px-4 text-center">${ok?`<span class="cell sc-${lvOf(score)}">${score.toFixed(2)}</span>`:"-"}</td><td class="py-3 px-4 whitespace-nowrap text-slate-600">${esc(r.predikat||(ok?getPredikat(score):"-"))}</td></tr>`}).join(""):`<tr><td colspan="8" class="py-8 text-center text-slate-400">Belum ada data yang sesuai filter.</td></tr>`;
-}
-function exportCSV(){
- const{list}=agg();
- const rows=[["Crew","Outlet",...MODULES.map(m=>m.title),"Rata-rata"],...list.map(c=>[c.name,c.outlet,...MODULES.map(m=>c.by[m.id]!=null?c.by[m.id].toFixed(2):""),c.avg.toFixed(2)])];
- const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="rekap-nilai-validasi.csv";a.click();
-}
-
-/* ---------- init ---------- */
-document.addEventListener("DOMContentLoaded",()=>{
- $("level-guide").innerHTML=LEVELS.map(L=>`<li><b style="color:${L.c}">${L.n}:</b> ${L.t}</li>`).join("");
- $("level-list").innerHTML=LEVELS.map(L=>`<div class="p-3 rounded-xl bg-slate-50 border-l-4" style="border-color:${L.c}"><strong>${L.e} Level ${L.n} - ${L.t}</strong><p class="mt-0.5 text-xs">${L.d}</p></div>`).join("");
- $("filter-module").innerHTML=`<option value="ALL">Semua Materi (Riwayat)</option>`+MODULES.map(m=>`<option value="${m.id}">Ke-${m.validasi} · ${m.short}</option>`).join("")+`<option value="lainnya">Data Lama / Lainnya</option>`;
- renderModule(0);$("stage").classList.add("stage-in");
- fetchDashboardData(false);
-});
-</script>
-</body>
-</html>
