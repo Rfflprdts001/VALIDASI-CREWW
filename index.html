@@ -1,883 +1,571 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form & Dashboard Validasi Crew GO - Geprekinaja</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        .linear-radio input[type="radio"] {
-            display: none;
-        }
-        .linear-radio label {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 2px solid #cbd5e1;
-            font-weight: 700;
-            color: #475569;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .linear-radio input[type="radio"]:checked + label {
-            background-color: #dc2626;
-            border-color: #dc2626;
-            color: white;
-            transform: scale(1.08);
-            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
-        }
-        .linear-radio label:hover {
-            border-color: #dc2626;
-            color: #dc2626;
-        }
-        .linear-radio input[type="radio"]:checked + label:hover {
-            color: white;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form & Dashboard Validasi Crew GO - Geprekinaja</title>
+<link rel="icon" href="pt-olah-kuliner-nusantara-geprekin.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html{background:#fff4ea}
+body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(135deg,#fff4ea,#ffe8e2 50%,#e9fbef)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 16s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(60px,-40px) scale(1.15)}}
+/* sidebar */
+.side{background:linear-gradient(180deg,rgba(7,8,15,.84),rgba(7,8,15,.97)),url('geprekin_aja_wallpaper_1920x1080.png') center/cover}
+.logo-chip{width:190px;height:84px;overflow:hidden;border-radius:16px;background:#fff;position:relative;box-shadow:0 0 0 3px rgba(255,106,0,.5),0 10px 24px -8px #000}
+.logo-chip img{position:absolute;width:120%;max-width:none;left:50%;top:50%;transform:translate(-50%,-50%)}
+.nav{display:flex;align-items:center;gap:.75rem;width:100%;padding:.6rem .75rem;border-radius:14px;text-align:left;font-size:.85rem;font-weight:600;color:#cbd5e1;transition:.25s}
+.nav i{width:2rem;height:2rem;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.1);color:#fbbf24;flex-shrink:0;transition:.25s}
+.nav small{display:block;font-size:10.5px;font-weight:400;opacity:.65}
+.nav:hover{background:rgba(255,255,255,.1);transform:translateX(5px);color:#fff}
+.nav.on{background:linear-gradient(135deg,#dc2626,#ff6a00);color:#fff;box-shadow:0 8px 22px -8px #ff6a00}
+.nav.on i{background:rgba(255,255,255,.22);color:#fff}
+.nav-h{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fb923c;padding:.9rem .75rem .3rem}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:30px;background:radial-gradient(circle at 80% 30%,#1b1f3a,#07080f 70%);color:#fff;box-shadow:0 24px 50px -22px rgba(220,38,38,.6)}
+.hero::before{content:"";position:absolute;width:420px;height:420px;right:-60px;top:-130px;background:radial-gradient(circle,rgba(255,106,0,.38),transparent 65%);animation:drift 10s ease-in-out infinite}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.09) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{40%,100%{transform:translateX(120%)}}
+.hero-img{object-fit:cover;-webkit-mask-image:radial-gradient(ellipse at center,#000 42%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 42%,transparent 78%);animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:scale(1.08)}50%{transform:scale(1.13) translateY(-8px)}}
+.grad-text{background:linear-gradient(90deg,#fff,#ffd9b0 60%,#ffb36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .85rem;border-radius:99px;background:linear-gradient(90deg,#fbbf24,#ff6a00);color:#1a0f00}
+.chip{font-size:.7rem;padding:.25rem .7rem;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.vpill{padding:.5rem 1rem;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e2e8f0;text-align:left;transition:.25s;line-height:1.15}
+.vpill b{display:block;font-size:.95rem}.vpill small{font-size:.65rem;opacity:.75}
+.vpill:hover{transform:translateY(-3px);background:rgba(255,255,255,.18)}
+.vpill.on{background:linear-gradient(135deg,#dc2626,#ff6a00);border-color:transparent;color:#fff;box-shadow:0 8px 22px -6px rgba(255,106,0,.8);transform:translateY(-2px)}
+.mchip{font-size:.72rem;font-weight:600;padding:.3rem .75rem;border-radius:99px;color:#cbd5e1;border:1px dashed rgba(255,255,255,.3);transition:.2s}
+.mchip:hover{color:#fff;border-color:#fbbf24}.mchip.on{background:#fff;color:#b91c1c;border:1px solid #fff}
+/* stage transition */
+.stage-out{opacity:0;transform:translateY(14px) scale(.99);transition:.2s ease}
+.stage-in{animation:stageIn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes stageIn{from{opacity:0;transform:translateY(26px) scale(.985)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}}
+/* cards & form */
+.card{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:24px;box-shadow:0 10px 30px -14px rgba(120,40,20,.25);overflow:hidden}
+.lift{transition:.25s}.lift:hover{transform:translateY(-4px);box-shadow:0 20px 36px -16px rgba(220,38,38,.4)}
+.card-h{padding:.9rem 1.5rem;font-weight:700;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.card-h.dark{background:linear-gradient(90deg,#0f172a,#1e293b)}.card-h.red{background:linear-gradient(90deg,#dc2626,#ff6a00)}
+.pill{font-size:.72rem;background:rgba(0,0,0,.25);padding:.25rem .7rem;border-radius:99px;white-space:nowrap}
+.lbl{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;color:#334155;margin-bottom:.3rem}
+.inp{width:100%;padding:.65rem .9rem;border-radius:14px;border:1.5px solid #e2e8f0;background:#fff;font-size:.875rem;outline:0;transition:.2s}
+.inp:focus{border-color:#ff6a00;box-shadow:0 0 0 4px rgba(255,106,0,.15)}
+.q-card{background:#fff;border:1.5px solid #f1f5f9;border-left:5px solid #e2e8f0;border-radius:18px;padding:1.1rem 1.2rem;transition:.3s;animation:fadeUp .5s both;animation-delay:var(--d)}
+.q-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.3)}
+.q-card.done{border-left-color:#10b981;background:linear-gradient(90deg,#ecfdf5,#fff 45%)}
+.ptag{font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:8px;background:#f1f5f9;color:#64748b;white-space:nowrap}
+.end{font-size:.68rem;font-weight:700;color:#94a3b8;text-transform:uppercase;white-space:nowrap}
+.q-level{text-align:center;font-size:.78rem;font-weight:600;margin-top:.7rem;color:#94a3b8;transition:.3s;min-height:1.2rem}
+.lr input{display:none}
+.lr label{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:2px solid #cbd5e1;font-weight:700;color:#475569;cursor:pointer;transition:.2s;background:#fff}
+.lr label:hover{border-color:var(--c);color:var(--c);transform:translateY(-3px) scale(1.08)}
+.lr input:checked+label{background:var(--c);border-color:var(--c);color:#fff;animation:pop .35s;box-shadow:0 8px 16px -4px var(--c);transform:scale(1.15)}
+@keyframes pop{50%{transform:scale(1.4)}}
+.scorebox{background:#0f172a;color:#fbbf24;border-radius:14px;padding:.35rem .8rem;display:flex;align-items:baseline;gap:.3rem;box-shadow:0 8px 20px -8px #0f172a}
+.scorebox small{font-size:9px;text-transform:uppercase;color:#94a3b8}.scorebox b{font-size:1.3rem;transition:color .3s}
+.prog{background:linear-gradient(90deg,#16a34a,#fbbf24,#ff6a00);transition:width .4s}
+.btn{padding:.8rem 1.8rem;border-radius:16px;font-weight:700;transition:.25s}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.97)}
+.btn-main{background:linear-gradient(135deg,#dc2626,#ff6a00);color:#fff;box-shadow:0 12px 26px -8px rgba(220,38,38,.6)}
+.btn-main:disabled{opacity:.7}
+/* dashboard */
+.sc-1{background:#fee2e2;color:#b91c1c}.sc-2{background:#ffedd5;color:#c2410c}.sc-3{background:#fef3c7;color:#b45309}.sc-4{background:#dbeafe;color:#1d4ed8}.sc-5{background:#d1fae5;color:#047857}
+.cell{display:inline-block;min-width:46px;padding:.2rem .5rem;border-radius:10px;font-weight:700;font-size:.78rem}.cell.big{font-size:.9rem;padding:.3rem .7rem}
+.bar{height:10px;border-radius:99px;background:#f1f5f9;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);border-radius:99px;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{width:0}}
+.b-1{background:#ef4444}.b-2{background:#f97316}.b-3{background:#f59e0b}.b-4{background:#3b82f6}.b-5{background:#10b981}
+.gavg{padding:.45rem .9rem;border-radius:16px;font-weight:800;font-size:1.3rem;text-align:center;line-height:1}
+.gavg small{display:block;font-size:9px;font-weight:600;opacity:.7;margin-top:3px}
+.th{padding:.7rem .6rem;font-size:10.5px;text-transform:uppercase;font-weight:700;color:#475569;text-align:center;background:#f8fafc;white-space:nowrap}
+.th.vg{background:linear-gradient(90deg,#fee2e2,#ffedd5);color:#9a3412;border-left:2px solid #fff}
+.th.l{text-align:left;padding-left:1rem}
+.stat i.ic{width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:14px;color:#fff;font-size:1.1rem}
+.sec-h{font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.sec-h i{color:#ff6a00}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal.hidden{display:none}
+.modal>div{animation:pop2 .4s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop2{from{opacity:0;transform:scale(.85) translateY(20px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans antialiased">
+<body>
+<div class="scene">
+  <div class="blob" style="width:420px;height:420px;background:#ff8a4c;left:-100px;top:-80px"></div>
+  <div class="blob" style="width:380px;height:380px;background:#34d399;right:-80px;top:35%;animation-delay:-5s"></div>
+  <div class="blob" style="width:360px;height:360px;background:#fb7185;left:30%;bottom:-120px;animation-delay:-9s"></div>
+</div>
 
-    <div class="flex min-h-screen">
-        <!-- Mobile Sidebar Backdrop -->
-        <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-20 hidden lg:hidden"></div>
+<div class="flex min-h-screen">
+  <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-20 hidden lg:hidden"></div>
 
-        <!-- SIDEBAR -->
-        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-72 bg-slate-900 text-white transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col justify-between shadow-xl shrink-0">
-            <div>
-                <!-- Brand Header -->
-                <div class="p-6 bg-red-600 flex items-center justify-between">
-                    <div>
-                        <h1 class="text-xl font-extrabold tracking-wide">GEPREKINAJA</h1>
-                        <p class="text-xs text-red-100 mt-0.5">Sistem Validasi Crew GO</p>
-                    </div>
-                    <button onclick="toggleSidebar()" class="lg:hidden text-white">
-                        <i class="fas fa-times text-xl"></i>
-                    </button>
-                </div>
-
-                <!-- Navigation Menu -->
-                <div class="p-4 space-y-5">
-                    <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">Monitoring & Rekap</p>
-                        <button type="button" onclick="openDashboard()" id="nav-btn-dashboard"
-                            class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
-                            <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-800 text-amber-400">
-                                <i class="fas fa-chart-line"></i>
-                            </div>
-                            <div class="flex-1 truncate">
-                                <div class="truncate font-semibold">Dashboard</div>
-                                <div class="text-[11px] opacity-75">MONITORING VALIDASI V2</div>
-                            </div>
-                        </button>
-                    </div>
-
-                    <div>
-                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">Materi Validasi (PDF)</p>
-                        <nav class="space-y-1.5" id="nav-menu"></nav>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Keterangan Level Footer -->
-            <div class="p-4 bg-slate-800/80 m-3 rounded-xl border border-slate-700 text-xs">
-                <p class="font-bold text-amber-400 mb-2"><i class="fas fa-info-circle mr-1"></i> Panduan Skala Linear</p>
-                <ul class="space-y-1 text-slate-300">
-                    <li><strong class="text-white">1:</strong> Pemula (Pasukan)</li>
-                    <li><strong class="text-white">2:</strong> Dasar (Pejuang)</li>
-                    <li><strong class="text-white">3:</strong> Terampil (Petarung)</li>
-                    <li><strong class="text-white">4:</strong> Mahir (Komandan)</li>
-                    <li><strong class="text-white">5:</strong> Ahli (Panglima)</li>
-                </ul>
-                <button type="button" onclick="openLevelModal()" class="mt-3 w-full py-1.5 bg-slate-700 hover:bg-slate-600 rounded text-center text-white font-medium transition">
-                    Lihat Detail Kriteria Level
-                </button>
-            </div>
-        </aside>
-
-        <!-- MAIN CONTENT -->
-        <div class="flex-1 flex flex-col min-w-0">
-            <!-- Top Header -->
-            <header class="bg-white shadow-sm sticky top-0 z-10 px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3 min-w-0">
-                    <button type="button" onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                    <div class="min-w-0">
-                        <span id="badge-category" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-100 text-red-700">MODUL 1</span>
-                        <h2 id="form-title" class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5 truncate">VALIDASI SIX STEP KASIR CREW GO</h2>
-                    </div>
-                </div>
-
-                <!-- Live Score Box (Form Mode) -->
-                <div id="live-score-box" class="bg-slate-900 text-white px-4 py-2 rounded-xl text-right shadow shrink-0">
-                    <div class="text-[10px] uppercase tracking-wider text-slate-400">Rata-rata Skor</div>
-                    <div class="text-lg sm:text-xl font-extrabold text-amber-400"><span id="avg-score">0.00</span> <span class="text-xs text-slate-300 font-normal">/ 5.0</span></div>
-                </div>
-
-                <!-- Refresh Button (Dashboard Mode) -->
-                <div id="dashboard-header-actions" class="hidden shrink-0">
-                    <button type="button" onclick="fetchDashboardData(true)" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow transition flex items-center gap-2">
-                        <i id="refresh-icon" class="fas fa-sync-alt"></i> Refresh Data
-                    </button>
-                </div>
-            </header>
-
-            <!-- VIEW 1: FORM VALIDASI -->
-            <main id="form-view" class="flex-1 p-4 sm:p-8 max-w-4xl w-full mx-auto">
-                <form id="validation-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
-                    <!-- Card 1: Identitas Crew & Validator -->
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                        <div class="bg-slate-800 text-white px-6 py-3.5 font-semibold flex items-center gap-2">
-                            <i class="fas fa-id-card text-amber-400"></i> Data Identitas & Lokasi
-                        </div>
-                        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5" id="identity-fields"></div>
-                    </div>
-
-                    <!-- Card 2: Pertanyaan Materi (Skala Linear 1 - 5) -->
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                        <div class="bg-red-600 text-white px-6 py-3.5 font-semibold flex items-center justify-between">
-                            <span><i class="fas fa-clipboard-check mr-2"></i> Penilaian Praktik & Pemahaman SOP</span>
-                            <span id="question-count" class="text-xs bg-red-800 px-2.5 py-1 rounded-full">10 Soal</span>
-                        </div>
-                        <div class="p-6 divide-y divide-slate-200 space-y-6" id="questions-container"></div>
-                    </div>
-
-                    <!-- Submit & Action Buttons -->
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 pb-12">
-                        <button type="button" onclick="resetCurrentForm()" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold hover:bg-slate-50 transition">
-                            <i class="fas fa-rotate-left mr-2"></i> Reset Jawaban
-                        </button>
-                        <button type="submit" id="submit-btn" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-red-600 text-white font-bold shadow-lg shadow-red-600/30 hover:bg-red-700 transition">
-                            <i class="fas fa-paper-plane mr-2"></i> Simpan ke MONITORING VALIDASI V2
-                        </button>
-                    </div>
-                </form>
-            </main>
-
-            <!-- VIEW 2: DASHBOARD MONITORING VALIDASI V2 -->
-            <main id="dashboard-view" class="hidden flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
-                <!-- Stat Cards -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                        <div class="text-xs font-bold uppercase text-slate-400">Total Validasi</div>
-                        <div id="stat-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-                        <div class="text-xs text-slate-500 mt-1">Data lama + data baru</div>
-                    </div>
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                        <div class="text-xs font-bold uppercase text-slate-400">Rata-Rata Skor</div>
-                        <div id="stat-avg" class="text-2xl font-extrabold text-red-600 mt-1">0.00</div>
-                        <div class="text-xs text-slate-500 mt-1">Skala linear 1.00 - 5.00</div>
-                    </div>
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                        <div class="text-xs font-bold uppercase text-slate-400">Outlet Tervalidasi</div>
-                        <div id="stat-outlets" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-                        <div class="text-xs text-slate-500 mt-1">Outlet unik tercatat</div>
-                    </div>
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                        <div class="text-xs font-bold uppercase text-slate-400">Crew Tervalidasi</div>
-                        <div id="stat-crews" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
-                        <div class="text-xs text-slate-500 mt-1">Peserta unik</div>
-                    </div>
-                </div>
-
-                <!-- Filters -->
-                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
-                    <div class="flex-1">
-                        <input type="text" id="filter-search" oninput="renderDashboardTable()" placeholder="Cari nama crew, validator, atau outlet..."
-                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 outline-none">
-                    </div>
-                    <select id="filter-module" onchange="renderDashboardTable()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-red-500 outline-none">
-                        <option value="ALL">Semua Modul / Materi</option>
-                        <option value="kasir">Six Step Kasir</option>
-                        <option value="nasi">SOP Nasi</option>
-                        <option value="sambal">SOP Sambal & Gangnam</option>
-                        <option value="ayam">SOP Ayam</option>
-                        <option value="admin">Administrasi Outlet</option>
-                        <option value="lainnya">Data Lama / Lainnya</option>
-                    </select>
-                </div>
-
-                <!-- Table -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-                        <h3 class="font-bold text-slate-800 text-sm sm:text-base">
-                            <i class="fas fa-table text-red-600 mr-2"></i>Riwayat Data Tab MONITORING VALIDASI V2
-                        </h3>
-                        <span id="dashboard-status" class="text-xs text-slate-500">Memuat data...</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                            <thead class="bg-slate-50 text-slate-600 uppercase text-[11px] font-bold border-b">
-                                <tr>
-                                    <th class="py-3 px-4">Tanggal</th>
-                                    <th class="py-3 px-4">Modul</th>
-                                    <th class="py-3 px-4">Crew / Trainee</th>
-                                    <th class="py-3 px-4">Outlet</th>
-                                    <th class="py-3 px-4">Validator</th>
-                                    <th class="py-3 px-4 text-center">Val Ke-</th>
-                                    <th class="py-3 px-4 text-right">Rata-Rata</th>
-                                    <th class="py-3 px-4">Predikat</th>
-                                </tr>
-                            </thead>
-                            <tbody id="dashboard-table-body" class="divide-y divide-slate-100">
-                                <tr>
-                                    <td colspan="8" class="py-8 text-center text-slate-400">Memuat data dari MONITORING VALIDASI V2...</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </main>
-        </div>
+  <aside id="sidebar" class="side fixed lg:sticky lg:top-0 lg:h-screen inset-y-0 left-0 z-30 w-72 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-300 text-white flex flex-col shadow-2xl">
+    <div class="p-5 flex items-center justify-between">
+      <div class="logo-chip"><img src="pt-olah-kuliner-nusantara-geprekin.png" alt="Geprekin Aja"></div>
+      <button onclick="toggleSidebar()" class="lg:hidden text-white"><i class="fas fa-times text-xl"></i></button>
     </div>
-
-    <!-- MODAL KRITERIA LEVEL -->
-    <div id="level-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
-            <div class="flex justify-between items-center border-b pb-3 mb-4">
-                <h3 class="text-lg font-bold text-slate-900">Keterangan Level Penilaian</h3>
-                <button type="button" onclick="closeLevelModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-xl"></i></button>
-            </div>
-            <div class="space-y-3 text-sm text-slate-700">
-                <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-red-500">
-                    <strong class="text-slate-900">Level 1 - Pemula (Pasukan)</strong>
-                    <p class="mt-0.5 text-xs">Bisa melakukan pekerjaan namun belum sesuai dengan norma dan masih harus mendapat supervisi yang ketat.</p>
-                </div>
-                <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-orange-500">
-                    <strong class="text-slate-900">Level 2 - Dasar (Pejuang)</strong>
-                    <p class="mt-0.5 text-xs">Mampu melakukan tugas, namun belum konsisten dalam memenuhi norma yang ditetapkan.</p>
-                </div>
-                <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-amber-500">
-                    <strong class="text-slate-900">Level 3 - Terampil (Petarung)</strong>
-                    <p class="mt-0.5 text-xs">Mampu bekerja sesuai dengan norma yang berlaku dan telah memiliki pengalaman dalam melaksanakan tugas.</p>
-                </div>
-                <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-blue-500">
-                    <strong class="text-slate-900">Level 4 - Mahir (Komandan)</strong>
-                    <p class="mt-0.5 text-xs">Konsisten bekerja sesuai norma, memiliki pengalaman yang memadai, mampu bertindak sebagai pemecah masalah, serta dapat mengajarkan pengetahuan kepada orang lain.</p>
-                </div>
-                <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-emerald-500">
-                    <strong class="text-slate-900">Level 5 - Ahli (Panglima)</strong>
-                    <p class="mt-0.5 text-xs">Memiliki kemampuan di atas norma, berperan sebagai penasihat, serta mampu membimbing dan menjadi teladan bagi rekan kerja lainnya.</p>
-                </div>
-            </div>
-            <button type="button" onclick="closeLevelModal()" class="mt-5 w-full py-2.5 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800">Tutup</button>
-        </div>
+    <div class="px-5 -mt-2 mb-1 text-[11px] text-orange-200 font-semibold">Sistem Validasi Crew GO</div>
+    <nav id="nav-menu" class="flex-1 overflow-y-auto px-3 pb-3 space-y-1"></nav>
+    <div class="p-4 bg-white/10 m-3 rounded-2xl border border-white/10 text-xs">
+      <p class="font-bold text-amber-400 mb-2"><i class="fas fa-circle-info mr-1"></i> Panduan Skala Linear</p>
+      <ul id="level-guide" class="space-y-1 text-slate-300"></ul>
+      <button type="button" onclick="$('level-modal').classList.remove('hidden')" class="mt-3 w-full py-1.5 bg-white/15 hover:bg-white/25 rounded-lg font-medium transition">Lihat Detail Kriteria Level</button>
     </div>
+  </aside>
 
-    <!-- MODAL HASIL REKAP -->
-    <div id="result-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] flex flex-col">
-            <div class="flex justify-between items-center border-b pb-3 mb-4">
-                <h3 id="result-modal-title" class="text-lg font-bold text-emerald-700"><i class="fas fa-check-circle mr-2"></i>Validasi Berhasil Direkap</h3>
-                <button type="button" onclick="closeResultModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-xl"></i></button>
-            </div>
-            <div id="result-summary" class="overflow-y-auto space-y-3 text-sm bg-slate-50 p-4 rounded-xl border font-mono text-xs whitespace-pre-wrap"></div>
-            <div class="mt-5 flex gap-3">
-                <button type="button" onclick="copyResultText()" class="flex-1 py-2.5 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700">
-                    <i class="fas fa-copy mr-1"></i> Salin Hasil (WhatsApp)
-                </button>
-                <button type="button" onclick="closeResultModal()" class="px-5 py-2.5 bg-slate-200 text-slate-800 rounded-xl font-semibold hover:bg-slate-300">Tutup</button>
-            </div>
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-20 backdrop-blur-md bg-white/70 border-b border-white px-4 sm:px-8 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-white"><i class="fas fa-bars text-xl"></i></button>
+        <div id="crumb" class="text-sm font-semibold text-slate-600 truncate"></div>
+      </div>
+      <div id="live-score-box" class="flex items-center gap-3 shrink-0">
+        <div class="w-24 sm:w-40">
+          <div class="flex justify-between text-[10px] font-bold text-slate-500 uppercase mb-1"><span>Terjawab</span><span id="prog-text">0/0</span></div>
+          <div class="h-2 rounded-full bg-slate-200 overflow-hidden"><div id="prog-bar" class="h-full rounded-full prog" style="width:0"></div></div>
         </div>
+        <div class="scorebox"><small>Rata-rata</small><b id="avg-score">0.00</b><span class="text-xs text-slate-400">/5</span></div>
+      </div>
+      <button id="refresh-btn" type="button" onclick="fetchDashboardData(true)" class="hidden btn btn-main !py-2 !px-4 text-xs sm:text-sm shrink-0"><i id="refresh-icon" class="fas fa-sync-alt mr-1"></i> Refresh Data</button>
+    </header>
+
+    <div id="stage" class="p-4 sm:p-8 max-w-6xl w-full mx-auto">
+      <!-- HERO -->
+      <section class="hero grid md:grid-cols-[1.15fr_1fr] mb-6">
+        <div class="relative z-10 p-6 sm:p-9 flex flex-col justify-center gap-4">
+          <span id="badge-category" class="badge self-start"></span>
+          <h2 id="form-title" class="text-2xl sm:text-4xl font-extrabold leading-tight grad-text"></h2>
+          <p id="hero-desc" class="text-sm text-slate-300 max-w-md"></p>
+          <div id="hero-chips" class="flex flex-wrap gap-2"></div>
+          <div id="vstepper" class="flex flex-wrap gap-2 pt-1"></div>
+          <div id="modchips" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="relative min-h-[190px] md:min-h-[320px]"><img id="hero-img" src="geprekin-aja-trainer-v2.png" alt="Geprekin Aja Trainer" class="hero-img absolute inset-0 w-full h-full"></div>
+      </section>
+
+      <!-- FORM -->
+      <main id="form-view">
+        <form id="validation-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+          <div class="card">
+            <div class="card-h dark"><span><i class="fas fa-id-card text-amber-400 mr-2"></i> Data Identitas & Lokasi</span></div>
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5" id="identity-fields"></div>
+          </div>
+          <div class="card">
+            <div class="card-h red"><span id="sect-title"></span><span id="question-count" class="pill"></span></div>
+            <div class="p-4 sm:p-6 space-y-4" id="questions-container"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-12">
+            <button type="button" onclick="resetCurrentForm()" class="btn w-full sm:w-auto bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"><i class="fas fa-rotate-left mr-2"></i> Reset Jawaban</button>
+            <button type="submit" id="submit-btn" class="btn btn-main w-full sm:w-auto"></button>
+          </div>
+        </form>
+      </main>
+
+      <!-- DASHBOARD -->
+      <main id="dashboard-view" class="hidden space-y-7 pb-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card stat p-5 lift"><i class="ic fas fa-clipboard-check" style="background:linear-gradient(135deg,#dc2626,#f97316)"></i><div class="text-[11px] font-bold uppercase text-slate-400 mt-3">Total Validasi</div><div id="stat-total" class="text-3xl font-extrabold">0</div></div>
+          <div class="card stat p-5 lift"><i class="ic fas fa-star" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)"></i><div class="text-[11px] font-bold uppercase text-slate-400 mt-3">Rata-Rata Skor</div><div class="flex items-baseline gap-1"><span id="stat-avg" class="text-3xl font-extrabold text-red-600">0.00</span><span class="text-xs text-slate-400">/ 5.00</span></div></div>
+          <div class="card stat p-5 lift"><i class="ic fas fa-store" style="background:linear-gradient(135deg,#3b82f6,#6366f1)"></i><div class="text-[11px] font-bold uppercase text-slate-400 mt-3">Outlet Tervalidasi</div><div id="stat-outlets" class="text-3xl font-extrabold">0</div></div>
+          <div class="card stat p-5 lift"><i class="ic fas fa-users" style="background:linear-gradient(135deg,#059669,#34d399)"></i><div class="text-[11px] font-bold uppercase text-slate-400 mt-3">Crew Tervalidasi</div><div id="stat-crews" class="text-3xl font-extrabold text-emerald-600">0</div></div>
+        </div>
+
+        <section>
+          <h3 class="sec-h"><i class="fas fa-chart-column"></i> Rata-Rata Nilai per Materi</h3>
+          <div id="mat-groups" class="grid md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <div class="card p-3 flex flex-col md:flex-row gap-3">
+          <input type="text" id="filter-search" oninput="renderTable()" placeholder="Cari nama crew, validator, atau outlet..." class="inp flex-1">
+          <select id="filter-module" onchange="renderTable()" class="inp md:w-64"></select>
+          <button type="button" onclick="exportCSV()" class="btn !py-2 bg-slate-900 text-white text-sm"><i class="fas fa-file-csv mr-1"></i> Unduh Rekap</button>
+        </div>
+
+        <section class="card">
+          <div class="card-h dark"><span><i class="fas fa-ranking-star text-amber-400 mr-2"></i> Rekap Nilai per Crew</span><span id="dashboard-status" class="pill">Memuat data...</span></div>
+          <div class="overflow-x-auto"><table class="w-full border-collapse text-sm"><thead id="matrix-head"></thead><tbody id="matrix-body" class="divide-y divide-slate-100"></tbody></table></div>
+        </section>
+
+        <section class="card">
+          <div class="card-h red"><span><i class="fas fa-table mr-2"></i> Riwayat Data Tab MONITORING VALIDASI V2</span></div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead><tr><th class="th l">Tanggal</th><th class="th l">Modul</th><th class="th l">Crew / Trainee</th><th class="th l">Outlet</th><th class="th l">Validator</th><th class="th">Val Ke-</th><th class="th">Rata-Rata</th><th class="th l">Predikat</th></tr></thead>
+            <tbody id="history-body" class="divide-y divide-slate-100"></tbody>
+          </table></div>
+        </section>
+      </main>
     </div>
+  </div>
+</div>
 
-    <script>
-        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwjOeYLC8BD9072NwxCj9pmDMTUSdDtWkqjgSPaOLiyzHKhmh6NBYGNL7zkn8Kq0O_r/exec";
-        const TARGET_TAB = "MONITORING VALIDASI V2";
+<div id="level-modal" class="modal hidden"><div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+  <div class="flex justify-between items-center border-b pb-3 mb-4"><h3 class="text-lg font-bold">Keterangan Level Penilaian</h3><button type="button" onclick="$('level-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-xl"></i></button></div>
+  <div id="level-list" class="space-y-3 text-sm text-slate-700"></div>
+  <button type="button" onclick="$('level-modal').classList.add('hidden')" class="mt-5 w-full py-2.5 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800">Tutup</button>
+</div></div>
 
-        const OUTLETS = [
-            "1. G.cibugel, tanggerang", "2. G. Kalisuren, Bogor", "3. G. Raya, Panyileukan, Bandung",
-            "G. Srogo, Kendal", "G. Wedarijaksa, Pati", "G. Kembangarum, Semarang", "G. Bawu Batealit, Jepara",
-            "G. Bandingan, Purbalingga", "G. Sindang Sari, Lampung Selatan", "G. Tanjungtani Prambon, Nganjuk",
-            "G. Karangbinangun, Lamongan", "G. Cicurug Sukabumi", "G. Kabuh, Jombang", "G. Bungkak, Sampang",
-            "G. Raya Purwakarta, Bandung", "G. Sukodono, Kendal", "G. Cipadung, Bandung", "G. Raya Panyileukan, Bandung",
-            "G. Tipar Raya, Tangerang", "G. Binangun, Cilacap", "G. Angsana, Jakarta Barat", "G. Gandasari, Bandung",
-            "G. Parakan, Temanggung", "G. Jl. Kamarung, Cimahi", "G. Kb. Pedes, Bogor", "G. HR Boenyamin, Banyumas",
-            "G. Lebeng, Cilacap", "G. Kedungbanteng, Ponorogo", "G. Dawuhan, Situbondo", "G. Pamoyanan, Bogor",
-            "G. Karangputat, Cilacap", "G. Kalimas, Magelang", "G. Unta Raya, Tangerang Selatan",
-            "G. Banjarsari Trucuk, Bojonegoro", "G. Jl. Bhayangkara Serang", "G. Durajaya, Cirebon",
-            "G. Langensari, Banjar", "G. Kandangan, Temanggung", "G. Sukarendah, Lebak", "G. Kecomberan, Cirebon",
-            "G. Mangaran, Situbondo", "G. Salaman, Magelang", "G. Way Kambas, Lampung Timur", "G. Demangsari, Kebumen",
-            "G. Sultan Hasanudin, Cirebon", "G. Karangwangkal, Banyumas", "G. Mekarbaru, Serang", "G. Ngraji, Grobogan",
-            "G. Labuhan Ratu Dua, Lampung Timur", "G. Sidaresmi, Cirebon", "G. Gegesik Lor, Cirebon",
-            "G. H. Abdul Gani, Tangerang Selatan", "G. Cilebut Barat, Bogor", "G. Cirebon Girang, Cirebon",
-            "G. Raya Samarang, Garut", "G. Mimbaan, Situbondo", "G. Purwanegara, Banjarnegara", "G. Sedong Lor, Cirebon",
-            "G. Babakan Tengah, Bogor", "G. Raya Simpang, Garut", "G. Mlarak, Ponorogo", "G. Ngajum, Malang",
-            "G. Jl. Cikamiri, Garut", "G. Bulukerto, Wonogiri", "G. Cikambuy Hilir, Bandung", "G. Pontang, Jember",
-            "G. Raya Losari Rembang, Purbalingga", "G. Wr. Borong, Bogor", "G. Anyar, Serang",
-            "G. Sribawono, Lampung Timur", "G. Limpung, Batang", "G. Tambak, Banyumas", "G. Pacul, Bojonegoro",
-            "G. Mataram Baru, Lampung Timur", "G. Jatipurno, Wonogiri", "G. Raya Kalirejo, Lampung Tengah",
-            "G. Rajeg Mulya, Tangerang", "G. Bangun Rejo, Lampung Tengah", "G. Karangroto, Semarang",
-            "G. Cibunar, Bogor", "G. Panyuran, Tuban", "G. Pugung Raharjo, Lampung Timur", "G. Panongan, Tangerang",
-            "G. Potrobangsan, Magelang", "G. Raya Blado, Batang", "G. Kepohbaru, Bojonegoro", "G. Sukamaju, Serang",
-            "G. Wringin, Bondowoso", "G. Slogohimo, Wonogiri", "G. Kedungrowo, Trenggalek",
-            "G. Bendoagung Kampak, Trenggalek", "G. Raya Bandar, Batang", "G. Cimangkok, Sukabumi",
-            "G. Gayam, Sukoharjo", "G. Bhayangkara Ciwidey, Bandung", "G. Riyachudu, Metro",
-            "G. Ketapang Andir, Bandung", "G. Sukapura, Tasikmalaya", "G. Hargomulyo, Lampung Timur",
-            "G. Ciater, Tangerang", "G. Lebakanyar, Purwakarta", "G. Gedung Tataan, Pesawaran",
-            "G. Kolpajung, Pamekasan", "G. Keuangan Raya, Tangerang Selatan", "G. Belik, Pemalang",
-            "G. Kapten Halim, Purwakarta", "G. Raya Pakuhaji, Tangerang", "G. Bojong Bar, Purwakarta",
-            "G. Cicalengka, Bandung", "G. Penambangan, Tuban", "G. Warungasem, Batang", "G. Gintung, Tangerang",
-            "G. Merdeka Martapura, Sumsel", "G. Gandamanah, Purwakarta", "G. Raya Gampeng, Bojonegoro",
-            "G. Pinang Tigaraksa, Tangerang", "G. Kepuh, Cirebon", "G. Jl Jayasari, Bogor", "G. Raya Buniseuri, Ciamis",
-            "G. Bangorejo, Banyuwangi", "G. Temuwangi, Klaten", "G. Kademangan, Tangerang Selatan",
-            "G. Wanayasa, Purwakarta", "G. Cariu, Bogor", "G. Ps Sidodadi, Belitang Sumsel", "G. Benculuk, Banyuwangi",
-            "G. Raya Jungklang, Subang", "G. Sempu, Banyuwangi", "G. Raya KH. Umar, Bogor", "G. Kp Pabuaran, Tangerang",
-            "G. Singkil, Tegal", "G. Kol Burian Baturaja, Sumsel", "G. Raya Purwadadi, Subang",
-            "G. Pintu Ledeng Ciomas, Bogor", "G. Nusa Indah, Belitang Sumsel", "G. Nanggulan, Salatiga",
-            "G. Kapten Hanifah, Subang", "G. Raya Ps. Ciomas, Serang", "G. Antasura, Denpasar",
-            "G. Raya Kesambi, Badung Bali", "G. Raya Cipunagara, Subang", "G. Dramaga, Bogor",
-            "G. Jl. Suprapto, Baturaja Sumsel", "G. Jl. Rajapolah, Tasikmalaya",
-            "G. Purnawirawan Langkapura, Bandar Lampung", "G. Raya Purwadadi Belendung, Subang",
-            "G. Kebondalem, Banyuwangi", "G. Karang Anyar, Lampung Selatan", "G. Yos Sudarso, Batang",
-            "G. JL. Raya Lelea, Indramayu", "G. Bandongan, Magelang", "G. Mandiraja, Banjarnegara",
-            "G. Jaya Wijaya, Surakarta", "G. Lingkungan, Jakarta Barat (masuk Nov'26)",
-            "G. Jl. Persatuan, Jakarta Barat", "G. Cipulir, Jakarta Selatan", "GEPREK JOSS LAMONGAN",
-            "2. G. Cikaret, Bogor", "G. Perintis Kemerdekaan, Bandar Lampung", "G. Ciseda Majenang, Cilacap",
-            "G. Kandang Perahu, Cirebon", "G. Cibeber, Cianjur", "G. Kaligandu, Serang",
-            "G. Cisomang, Bandung Barat", "G. Batuan, Sumenep", "G. Cikijing, Majalengka",
-            "G. Sindangmekar, Cirebon", "G. Jl. Talun, Cirebon", "G. Kramatmulya, Kuningan",
-            "G. Jl. Perpau, Lampung Utara", "G. Wanayasa, Banjarnegara", "G. Tabanan, Bali",
-            "G. Abiansemal, Badung", "G. Kadubereum, Serang", "G. Arjawinangun Jagapura, Cirebon",
-            "G. Kadugede, Kuningan", "G. Curahjati, Banyuwangi", "G. Bojong Kulon, Cirebon",
-            "G. Selomerto, Wonosobo", "G. Sambi, Boyolali", "G. Wanadadi, Banjarnegara",
-            "G. Ngemplak Kidul, Pati", "G. Comal, Pemalang", "G. Harapan Jaya, Bogor",
-            "G. Rambigudam, Jember", "G. Gadingmangu, Jombang", "G. Loceret, Nganjuk"
-        ];
+<div id="result-modal" class="modal hidden"><div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] flex flex-col">
+  <div class="flex justify-between items-center border-b pb-3 mb-4"><h3 class="text-lg font-bold text-emerald-700"><i class="fas fa-circle-check mr-2"></i>Validasi Berhasil Direkap</h3><button type="button" onclick="$('result-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-xl"></i></button></div>
+  <div id="result-summary" class="overflow-y-auto bg-slate-50 p-4 rounded-xl border font-mono text-xs whitespace-pre-wrap"></div>
+  <div class="mt-5 flex gap-3">
+    <button type="button" onclick="copyResultText()" class="flex-1 py-2.5 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700"><i class="fas fa-copy mr-1"></i> Salin Hasil (WhatsApp)</button>
+    <button type="button" onclick="$('result-modal').classList.add('hidden')" class="px-5 py-2.5 bg-slate-200 text-slate-800 rounded-xl font-semibold hover:bg-slate-300">Tutup</button>
+  </div>
+</div></div>
 
-        const MODULES = [
-            {
-                id: "kasir",
-                shortTitle: "Six Step Kasir",
-                icon: "fa-cash-register",
-                badge: "PDF 1 • KASIR",
-                title: "VALIDASI SIX STEP KASIR CREW GO",
-                hasTrainingFloor: false,
-                pointsPerQuestion: 10,
-                questions: [
-                    "1. Demonstrasikan bagaimana Anda menyapa customer yang datang",
-                    "2. Demonstrasikan cara Anda menawarkan produk promo dan upselling saat customer memesan 1 paket geprek hemat + extra nasi + extra sambal.",
-                    "3. Demonstrasikan cara mengulangi pesanan jika customer membeli : 1 paket geprek hemat, 2 paket geprek jumbo",
-                    "4. Demonstrasikan proses menerima pembayaran senilai Rp 100.000 dari customer, jika pesanan 5 paket gangnam jumbo",
-                    "5. Demonstrasikan cara Anda memberikan pesanan 2 paket geprek jumbo + 1 nasi + extra gangnam kepada customer.",
-                    "6. Demonstrasikan mulai dari greeting hingga penutupan lengkap untuk customer yang memesan 1 paket geprek hemat.",
-                    "7. Demonstrasikan penyajian serta menyebutkan harga paket gangnam hemat dan isi dari paket tersebut.",
-                    "8. Demonstrasikan penyajian serta menyebutkan harga paket geprek hemat dan isi dari paket tersebut.",
-                    "9. Demonstrasikan penyajian serta menyebutkan harga paket geprek jumbo",
-                    "10. Demonstrasikan Greeting penutup yang benar adalah?"
-                ]
-            },
-            {
-                id: "nasi",
-                shortTitle: "SOP Nasi",
-                icon: "fa-bowl-rice",
-                badge: "PDF 2 • STATION NASI",
-                title: "VALIDASI SOP NASI CREW GO",
-                hasTrainingFloor: false,
-                pointsPerQuestion: 10,
-                questions: [
-                    "1. Demonstrasikan proses penimbangan beras, berapa kilo minimal masak dan maksimal masak rice cooker Getra dan Miyako?",
-                    "2. Demonstrasikan proses pencucian beras dan penyaringan pencucian beras",
-                    "3. Demonstrasikan proses pemasakan nasi sampai pemberian Air, berapa liter air yang di butuhkan untuk 1 kg beras",
-                    "4. Demonstrasikan cara menghidupkan rice cooker",
-                    "5. Demonstrasikan cara mengaduk nasi",
-                    "6. Berapa liter air yang dipakai untuk sekali masak pada bowl getra dan miyako",
-                    "7. Demonstrasikan proses wrapping nasi, berapa berat nasi per porsi, dan berapa gram beras tiap porsi nasi",
-                    "8. Apa yang harus dilakukan terhadap nasi sisa penjualan kemarin malam?",
-                    "9. Demonstrasikan cara display nasi atau penyimpanan nasi yang sudah di bungkus",
-                    "10. Demonstrasikan perilaku Clean As You Go saat memasak nasi dan setelah wrapping"
-                ]
-            },
-            {
-                id: "sambal",
-                shortTitle: "SOP Sambal & Gangnam",
-                icon: "fa-pepper-hot",
-                badge: "PDF 3 • SAMBAL, GANGNAM & TIMUN",
-                title: "VALIDASI SOP SAMBAL, GANGNAM & TIMUN CREW GO",
-                hasTrainingFloor: false,
-                pointsPerQuestion: 10,
-                questions: [
-                    "1. Peralatan yang perlu dicek dan disiapkan sebelum memasak sambal",
-                    "2. Demonstrasikan cara thawing sambal",
-                    "3. Demonstrasikan Cara pemasakan sambal geprek dan penyajiannya",
-                    "4. Jelaskan penanganan sambal geprek sisa closing",
-                    "5. Demonstrasikan proses pemasakan sauce gangnam",
-                    "6. Demonstrasikan proses packing sauce gangnam dan berapa berat per packing",
-                    "7. Demonstrasikan cara penyajian paket gangnam",
-                    "8. Demonstrasikan cara penyajian sauce gangnam pembelian ayam alacarte",
-                    "9. Demonstrasikan bagaimana cara thawing sauce gangnam",
-                    "10. Bagaimana Handling Sisa Saus Gangnam Saat Closing Shift 2",
-                    "11. Demonstrasikan bagaimana cara mengelupas timun",
-                    "12. Demonstrasikan cara memotong timun"
-                ]
-            },
-            {
-                id: "ayam",
-                shortTitle: "SOP Ayam",
-                icon: "fa-drumstick-bite",
-                badge: "PDF 4 • STATION AYAM",
-                title: "VALIDASI SOP AYAM CREW GO",
-                hasTrainingFloor: false,
-                pointsPerQuestion: 10,
-                questions: [
-                    "1. Jelaskan ada berapa Jenis Potongan Ayam yang dipakai oleh Geprekinaja? Jika ditemukan potongan ayam tidak sesuai gramasi apa yang harus dilakukan?",
-                    "2. Demonstrasikan Prosedur Thawing yang benar?",
-                    "3. Peralatan apa saja yang harus dicek sebelum melakukan penggorengan ayam?",
-                    "4. Demonstrasikan proses penyaringan minyak",
-                    "5. Demonstrasikan cara menghidupkan Kompor Penggorengan Ayam dan cara mengatur suhu minyak agar tidak melebihi 150°C",
-                    "6. Demonstrasikan cara treatment Paha atas dan Dada Fillet",
-                    "7. Demonstrasikan Cara Breading ayam tahap pertama yang benar",
-                    "8. Demonstrasikan cara proses perendapan dan tanyakan berapa jam air di ganti",
-                    "9. Demonstrasikan Cara breader ayam yang ke 2 dan jelaskan berapa kg tepung baru di tambahkan",
-                    "10. Demonstrasikan proses penggorengan sampai proses display, berapa lama penggorengan dan menit ke berapa di balik"
-                ]
-            },
-            {
-                id: "admin",
-                shortTitle: "Administrasi Outlet",
-                icon: "fa-file-invoice",
-                badge: "PDF 5 • ADMINISTRASI",
-                title: "VALIDASI ADMINISTRASI CREW GO",
-                hasTrainingFloor: true,
-                pointsPerQuestion: 5,
-                questions: [
-                    "1. Demonstrasikan pengisian DSC",
-                    "2. Bagaimanakah seharusnya opening, closing dan update di outlet",
-                    "3. Demonstrasikan Cara Mengerjakan Laporan Sales Harian",
-                    "4. Demonstrasikan Cara Pengisian Inventory",
-                    "5. Demonstrasikan Cara Pengisian Logbook",
-                    "6. Apa yang harus dilakukan ketika ada barang diatas rombong dan sapu didepan outlet?",
-                    "7. Kapankah waktu untuk mencuci tempat thawingan",
-                    "8. Darimanakah sumber uang pembelian gas LPG (Pengeluaran)",
-                    "9. Ketika Update display apakah yang harus diperhatikan",
-                    "10. Demonstrasikan Cara Buka dan Tutup Kasir",
-                    "11. Demonstrasikan Pengisian inventory (Stok Opname / Keluar Masuk)",
-                    "12. Demonstrasikan setoran sales"
-                ]
-            }
-        ];
+<script>
+const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbwjOeYLC8BD9072NwxCj9pmDMTUSdDtWkqjgSPaOLiyzHKhmh6NBYGNL7zkn8Kq0O_r/exec";
+const TARGET_TAB="MONITORING VALIDASI V2";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
 
-        let activeView = "form"; // "form" | "dashboard"
-        let currentModuleIndex = 0;
-        let dashboardRecords = [];
+const LEVELS=[
+ {n:1,c:"#ef4444",e:"🌱",t:"Pemula (Pasukan)",d:"Bisa melakukan pekerjaan namun belum sesuai dengan norma dan masih harus mendapat supervisi yang ketat."},
+ {n:2,c:"#f97316",e:"💪",t:"Dasar (Pejuang)",d:"Mampu melakukan tugas, namun belum konsisten dalam memenuhi norma yang ditetapkan."},
+ {n:3,c:"#f59e0b",e:"🔥",t:"Terampil (Petarung)",d:"Mampu bekerja sesuai dengan norma yang berlaku dan telah memiliki pengalaman dalam melaksanakan tugas."},
+ {n:4,c:"#3b82f6",e:"⭐",t:"Mahir (Komandan)",d:"Konsisten bekerja sesuai norma, memiliki pengalaman yang memadai, mampu bertindak sebagai pemecah masalah, serta dapat mengajarkan pengetahuan kepada orang lain."},
+ {n:5,c:"#10b981",e:"👑",t:"Ahli (Panglima)",d:"Memiliki kemampuan di atas norma, berperan sebagai penasihat, serta mampu membimbing dan menjadi teladan bagi rekan kerja lainnya."}
+];
+const VMETA={1:"SOP Station",2:"Inisiatif",3:"Cekatan",4:"Cepat"};
 
-        document.addEventListener("DOMContentLoaded", () => {
-            renderSidebar();
-            loadModule(0);
-            fetchDashboardData(false);
-        });
+const OUTLETS=[
+"1. G.cibugel, tanggerang","2. G. Kalisuren, Bogor","3. G. Raya, Panyileukan, Bandung","G. Srogo, Kendal","G. Wedarijaksa, Pati","G. Kembangarum, Semarang","G. Bawu Batealit, Jepara","G. Bandingan, Purbalingga","G. Sindang Sari, Lampung Selatan","G. Tanjungtani Prambon, Nganjuk","G. Karangbinangun, Lamongan","G. Cicurug Sukabumi","G. Kabuh, Jombang","G. Bungkak, Sampang","G. Raya Purwakarta, Bandung","G. Sukodono, Kendal","G. Cipadung, Bandung","G. Raya Panyileukan, Bandung","G. Tipar Raya, Tangerang","G. Binangun, Cilacap","G. Angsana, Jakarta Barat","G. Gandasari, Bandung","G. Parakan, Temanggung","G. Jl. Kamarung, Cimahi","G. Kb. Pedes, Bogor","G. HR Boenyamin, Banyumas","G. Lebeng, Cilacap","G. Kedungbanteng, Ponorogo","G. Dawuhan, Situbondo","G. Pamoyanan, Bogor","G. Karangputat, Cilacap","G. Kalimas, Magelang","G. Unta Raya, Tangerang Selatan","G. Banjarsari Trucuk, Bojonegoro","G. Jl. Bhayangkara Serang","G. Durajaya, Cirebon","G. Langensari, Banjar","G. Kandangan, Temanggung","G. Sukarendah, Lebak","G. Kecomberan, Cirebon","G. Mangaran, Situbondo","G. Salaman, Magelang","G. Way Kambas, Lampung Timur","G. Demangsari, Kebumen","G. Sultan Hasanudin, Cirebon","G. Karangwangkal, Banyumas","G. Mekarbaru, Serang","G. Ngraji, Grobogan","G. Labuhan Ratu Dua, Lampung Timur","G. Sidaresmi, Cirebon","G. Gegesik Lor, Cirebon","G. H. Abdul Gani, Tangerang Selatan","G. Cilebut Barat, Bogor","G. Cirebon Girang, Cirebon","G. Raya Samarang, Garut","G. Mimbaan, Situbondo","G. Purwanegara, Banjarnegara","G. Sedong Lor, Cirebon","G. Babakan Tengah, Bogor","G. Raya Simpang, Garut","G. Mlarak, Ponorogo","G. Ngajum, Malang","G. Jl. Cikamiri, Garut","G. Bulukerto, Wonogiri","G. Cikambuy Hilir, Bandung","G. Pontang, Jember","G. Raya Losari Rembang, Purbalingga","G. Wr. Borong, Bogor","G. Anyar, Serang","G. Sribawono, Lampung Timur","G. Limpung, Batang","G. Tambak, Banyumas","G. Pacul, Bojonegoro","G. Mataram Baru, Lampung Timur","G. Jatipurno, Wonogiri","G. Raya Kalirejo, Lampung Tengah","G. Rajeg Mulya, Tangerang","G. Bangun Rejo, Lampung Tengah","G. Karangroto, Semarang","G. Cibunar, Bogor","G. Panyuran, Tuban","G. Pugung Raharjo, Lampung Timur","G. Panongan, Tangerang","G. Potrobangsan, Magelang","G. Raya Blado, Batang","G. Kepohbaru, Bojonegoro","G. Sukamaju, Serang","G. Wringin, Bondowoso","G. Slogohimo, Wonogiri","G. Kedungrowo, Trenggalek","G. Bendoagung Kampak, Trenggalek","G. Raya Bandar, Batang","G. Cimangkok, Sukabumi","G. Gayam, Sukoharjo","G. Bhayangkara Ciwidey, Bandung","G. Riyachudu, Metro","G. Ketapang Andir, Bandung","G. Sukapura, Tasikmalaya","G. Hargomulyo, Lampung Timur","G. Ciater, Tangerang","G. Lebakanyar, Purwakarta","G. Gedung Tataan, Pesawaran","G. Kolpajung, Pamekasan","G. Keuangan Raya, Tangerang Selatan","G. Belik, Pemalang","G. Kapten Halim, Purwakarta","G. Raya Pakuhaji, Tangerang","G. Bojong Bar, Purwakarta","G. Cicalengka, Bandung","G. Penambangan, Tuban","G. Warungasem, Batang","G. Gintung, Tangerang","G. Merdeka Martapura, Sumsel","G. Gandamanah, Purwakarta","G. Raya Gampeng, Bojonegoro","G. Pinang Tigaraksa, Tangerang","G. Kepuh, Cirebon","G. Jl Jayasari, Bogor","G. Raya Buniseuri, Ciamis","G. Bangorejo, Banyuwangi","G. Temuwangi, Klaten","G. Kademangan, Tangerang Selatan","G. Wanayasa, Purwakarta","G. Cariu, Bogor","G. Ps Sidodadi, Belitang Sumsel","G. Benculuk, Banyuwangi","G. Raya Jungklang, Subang","G. Sempu, Banyuwangi","G. Raya KH. Umar, Bogor","G. Kp Pabuaran, Tangerang","G. Singkil, Tegal","G. Kol Burian Baturaja, Sumsel","G. Raya Purwadadi, Subang","G. Pintu Ledeng Ciomas, Bogor","G. Nusa Indah, Belitang Sumsel","G. Nanggulan, Salatiga","G. Kapten Hanifah, Subang","G. Raya Ps. Ciomas, Serang","G. Antasura, Denpasar","G. Raya Kesambi, Badung Bali","G. Raya Cipunagara, Subang","G. Dramaga, Bogor","G. Jl. Suprapto, Baturaja Sumsel","G. Jl. Rajapolah, Tasikmalaya","G. Purnawirawan Langkapura, Bandar Lampung","G. Raya Purwadadi Belendung, Subang","G. Kebondalem, Banyuwangi","G. Karang Anyar, Lampung Selatan","G. Yos Sudarso, Batang","G. JL. Raya Lelea, Indramayu","G. Bandongan, Magelang","G. Mandiraja, Banjarnegara","G. Jaya Wijaya, Surakarta","G. Lingkungan, Jakarta Barat (masuk Nov'26)","G. Jl. Persatuan, Jakarta Barat","G. Cipulir, Jakarta Selatan","GEPREK JOSS LAMONGAN","2. G. Cikaret, Bogor","G. Perintis Kemerdekaan, Bandar Lampung","G. Ciseda Majenang, Cilacap","G. Kandang Perahu, Cirebon","G. Cibeber, Cianjur","G. Kaligandu, Serang","G. Cisomang, Bandung Barat","G. Batuan, Sumenep","G. Cikijing, Majalengka","G. Sindangmekar, Cirebon","G. Jl. Talun, Cirebon","G. Kramatmulya, Kuningan","G. Jl. Perpau, Lampung Utara","G. Wanayasa, Banjarnegara","G. Tabanan, Bali","G. Abiansemal, Badung","G. Kadubereum, Serang","G. Arjawinangun Jagapura, Cirebon","G. Kadugede, Kuningan","G. Curahjati, Banyuwangi","G. Bojong Kulon, Cirebon","G. Selomerto, Wonosobo","G. Sambi, Boyolali","G. Wanadadi, Banjarnegara","G. Ngemplak Kidul, Pati","G. Comal, Pemalang","G. Harapan Jaya, Bogor","G. Rambigudam, Jember","G. Gadingmangu, Jombang","G. Loceret, Nganjuk"
+];
 
-        function renderSidebar() {
-            const dashBtn = document.getElementById("nav-btn-dashboard");
-            if (activeView === "dashboard") {
-                dashBtn.className = "w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all bg-amber-500 text-slate-950 shadow-md";
-                dashBtn.querySelector("div.w-8").className = "w-8 h-8 rounded-lg flex items-center justify-center bg-amber-600 text-white";
-            } else {
-                dashBtn.className = "w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white";
-                dashBtn.querySelector("div.w-8").className = "w-8 h-8 rounded-lg flex items-center justify-center bg-slate-800 text-amber-400";
-            }
+const D1="Crew mendemonstrasikan langsung SOP station di depan validator, lalu dinilai dari level 1 sampai 5.";
+const SECT1="Penilaian Praktik & Pemahaman SOP";
+const MODULES=[
+ {id:"kasir",validasi:1,short:"Six Step Kasir",icon:"fa-cash-register",badge:"Validasi Ke-1 • Kasir",title:"VALIDASI SIX STEP KASIR CREW GO",sect:SECT1,desc:D1,pts:10,floor:false,questions:[
+  "Demonstrasikan bagaimana Anda menyapa customer yang datang",
+  "Demonstrasikan cara Anda menawarkan produk promo dan upselling saat customer memesan 1 paket geprek hemat + extra nasi + extra sambal.",
+  "Demonstrasikan cara mengulangi pesanan jika customer membeli : 1 paket geprek hemat, 2 paket geprek jumbo",
+  "Demonstrasikan proses menerima pembayaran senilai Rp 100.000 dari customer, jika pesanan 5 paket gangnam jumbo",
+  "Demonstrasikan cara Anda memberikan pesanan 2 paket geprek jumbo + 1 nasi + extra gangnam kepada customer.",
+  "Demonstrasikan mulai dari greeting hingga penutupan lengkap untuk customer yang memesan 1 paket geprek hemat.",
+  "Demonstrasikan penyajian serta menyebutkan harga paket gangnam hemat dan isi dari paket tersebut.",
+  "Demonstrasikan penyajian serta menyebutkan harga paket geprek hemat dan isi dari paket tersebut.",
+  "Demonstrasikan penyajian serta menyebutkan harga paket geprek jumbo",
+  "Demonstrasikan Greeting penutup yang benar adalah?"]},
+ {id:"nasi",validasi:1,short:"SOP Nasi",icon:"fa-bowl-rice",badge:"Validasi Ke-1 • Station Nasi",title:"VALIDASI SOP NASI CREW GO",sect:SECT1,desc:D1,pts:10,floor:false,questions:[
+  "Demonstrasikan proses penimbangan beras, berapa kilo minimal masak dan maksimal masak rice cooker Getra dan Miyako?",
+  "Demonstrasikan proses pencucian beras dan penyaringan pencucian beras",
+  "Demonstrasikan proses pemasakan nasi sampai pemberian Air, berapa liter air yang di butuhkan untuk 1 kg beras",
+  "Demonstrasikan cara menghidupkan rice cooker",
+  "Demonstrasikan cara mengaduk nasi",
+  "Berapa liter air yang dipakai untuk sekali masak pada bowl getra dan miyako",
+  "Demonstrasikan proses wrapping nasi, berapa berat nasi per porsi, dan berapa gram beras tiap porsi nasi",
+  "Apa yang harus dilakukan terhadap nasi sisa penjualan kemarin malam?",
+  "Demonstrasikan cara display nasi atau penyimpanan nasi yang sudah di bungkus",
+  "Demonstrasikan perilaku Clean As You Go saat memasak nasi dan setelah wrapping"]},
+ {id:"sambal",validasi:1,short:"SOP Sambal & Gangnam",icon:"fa-pepper-hot",badge:"Validasi Ke-1 • Sambal, Gangnam & Timun",title:"VALIDASI SOP SAMBAL, GANGNAM & TIMUN CREW GO",sect:SECT1,desc:D1,pts:10,floor:false,questions:[
+  "Peralatan yang perlu dicek dan disiapkan sebelum memasak sambal",
+  "Demonstrasikan cara thawing sambal",
+  "Demonstrasikan Cara pemasakan sambal geprek dan penyajiannya",
+  "Jelaskan penanganan sambal geprek sisa closing",
+  "Demonstrasikan proses pemasakan sauce gangnam",
+  "Demonstrasikan proses packing sauce gangnam dan berapa berat per packing",
+  "Demonstrasikan cara penyajian paket gangnam",
+  "Demonstrasikan cara penyajian sauce gangnam pembelian ayam alacarte",
+  "Demonstrasikan bagaimana cara thawing sauce gangnam",
+  "Bagaimana Handling Sisa Saus Gangnam Saat Closing Shift 2",
+  "Demonstrasikan bagaimana cara mengelupas timun",
+  "Demonstrasikan cara memotong timun"]},
+ {id:"ayam",validasi:1,short:"SOP Ayam",icon:"fa-drumstick-bite",badge:"Validasi Ke-1 • Station Ayam",title:"VALIDASI SOP AYAM CREW GO",sect:SECT1,desc:D1,pts:10,floor:false,questions:[
+  "Jelaskan ada berapa Jenis Potongan Ayam yang dipakai oleh Geprekinaja? Jika ditemukan potongan ayam tidak sesuai gramasi apa yang harus dilakukan?",
+  "Demonstrasikan Prosedur Thawing yang benar?",
+  "Peralatan apa saja yang harus dicek sebelum melakukan penggorengan ayam?",
+  "Demonstrasikan proses penyaringan minyak",
+  "Demonstrasikan cara menghidupkan Kompor Penggorengan Ayam dan cara mengatur suhu minyak agar tidak melebihi 150°C",
+  "Demonstrasikan cara treatment Paha atas dan Dada Fillet",
+  "Demonstrasikan Cara Breading ayam tahap pertama yang benar",
+  "Demonstrasikan cara proses perendapan dan tanyakan berapa jam air di ganti",
+  "Demonstrasikan Cara breader ayam yang ke 2 dan jelaskan berapa kg tepung baru di tambahkan",
+  "Demonstrasikan proses penggorengan sampai proses display, berapa lama penggorengan dan menit ke berapa di balik"]},
+ {id:"admin",validasi:1,short:"Administrasi Outlet",icon:"fa-file-invoice",badge:"Validasi Ke-1 • Administrasi",title:"VALIDASI ADMINISTRASI CREW GO",sect:SECT1,desc:D1,pts:5,floor:true,questions:[
+  "Demonstrasikan pengisian DSC",
+  "Bagaimanakah seharusnya opening, closing dan update di outlet",
+  "Demonstrasikan Cara Mengerjakan Laporan Sales Harian",
+  "Demonstrasikan Cara Pengisian Inventory",
+  "Demonstrasikan Cara Pengisian Logbook",
+  "Apa yang harus dilakukan ketika ada barang diatas rombong dan sapu didepan outlet?",
+  "Kapankah waktu untuk mencuci tempat thawingan",
+  "Darimanakah sumber uang pembelian gas LPG (Pengeluaran)",
+  "Ketika Update display apakah yang harus diperhatikan",
+  "Demonstrasikan Cara Buka dan Tutup Kasir",
+  "Demonstrasikan Pengisian inventory (Stok Opname / Keluar Masuk)",
+  "Demonstrasikan setoran sales"]},
+ {id:"inisiatif",validasi:2,short:"Inisiatif",icon:"fa-lightbulb",badge:"Validasi Ke-2 • Minggu Ke-2",title:"PENILAIAN MINGGU KE-2 INISIATIF",sect:"Penilaian Inisiatif Crew • Minggu Ke-2",desc:"Menilai seberapa sering crew bergerak lebih dulu, dari persiapan opening sampai laporan closing.",pts:5,floor:false,questions:[
+  "Bagaimana Crew datang lebih awal untuk memastikan semua persiapan opening berjalan dengan lancar ?",
+  "Bagaimana Crew memastikan semua perlengkapan kasir sudah siap di gunakan ?",
+  "Bagaimana Crew memeriksa kebersihan area outlet sebelum pelanggan datang.",
+  "Bagaimana Crew memeriksa stok bahan baku sebelum jam operasional dimulai?",
+  "Bagaimana Crew membantu rekan kerja lain yang kesulitan menyiapkan area kerja saat opening.",
+  "Bagaimana Crew jika menemukan area outlet yang kotor saat jam operasional",
+  "Bagaimana Crew menjaga agar stok barang tidak putus produk selama jam kerja berlangsung.",
+  "Bagaimana Crew memastikan area outlet tetap rapi selama jam oprasional.",
+  "Bagaimana Crew memastikan semua peralatan dan mesin dimatikan dengan benar setelah jam operasional.",
+  "Bagaimana Crew memastikan pelanggan mendapatkan pelayanan cepat dan tepat",
+  "Bagaimana Crew menjaga komunikasi yang baik agar pekerjaan berjalan lancar?",
+  "Apakah Crew memastikan semua sampah sudah dibuang dan area dalam keadaan bersih.",
+  "Apakah Crew selalu berkoordinasi dengan tim jika ada kendala operasional mendadak.",
+  "Apakah Crew segera meminta maaf jika terjadi kesalahan dalam oprasional.",
+  "Bagaimana Crew menjaga suasana kerja agar tetap produktif ?.",
+  "Bagaimana Crew memastikan stok produk tetap aman selama jam operasional",
+  "Bagaimana Crew merapikan area kerja agar siap digunakan untuk shift berikutnya.",
+  "Bagaimana Crew berinisiatif mencari solusi jika ada kendala dalam proses closing.",
+  "Apakah Crew membantu membersihkan area outlet setelah outlet tutup.",
+  "Bagaimana Crew melaporkan hasil penjualan , Administrasi dan kondisi outlet kepada Leader dengan tepat waktu"]},
+ {id:"cekatan",validasi:3,short:"Cekatan",icon:"fa-person-running",badge:"Validasi Ke-3 • Minggu Ke-3",title:"PENILAIAN MINGGU KE-3 CEKATAN",sect:"Penilaian Cekatan Crew • Minggu Ke-3",desc:"Menilai kesigapan crew menghadapi situasi grand opening, antrean panjang, dan kendala mendadak.",pts:5,floor:false,questions:[
+  "Bagaimana crew menyikapi situasi ketika stok bahan baku hampir habis di tengah grand opening?",
+  "Bagaimana crew bertindak ketika melihat antrean panjang dan pelanggan mulai tidak sabar?",
+  "Apa tindakan crew jika spanduk promosi grand opening terpasang tidak rapi atau belum terpasang?",
+  "Apa tindakan yang perlu dilakukan crew jika sedang menggoreng ayam tetapi customer datang",
+  "Bagaimana crew menanggapi pelanggan yang mengeluh karena pesanan tidak sesuai?",
+  "Bagaimana crew memastikan area display agar tidak putus produk selama grand opening?",
+  "Bagaimana crew mengantisipasi kemungkinan kendala sebelum acara grand opening dimulai? semisal air kran tidak berfungsi dengan baik",
+  "Bagaimana crew menanggapi peluang untuk meningkatkan penjualan dengan upselling produk tertentu?",
+  "Bagaimana crew membantu menciptakan suasana positif di tim saat grand opening berlangsung?",
+  "Jika melihat potensi bahaya di area dapur atau pelayanan (misalnya lantai licin), apa tindakan crew?",
+  "Bagaimana crew mengatur waktu agar semua tugas terselesaikan walau kondisi outlet ramai?",
+  "Saat menerima tugas tambahan mendadak selama grand opening, bagaimana respon crew?",
+  "Apa tindakan crew jika bahan baku belum datang secara full dan sebagian belum tersedia?",
+  "Apa tindakan crew jika pelanggan bertanya tentang pembelian e-commerce yang belum tersedia?",
+  "Apa tindakan crew jika stok lunch box untuk estimasi beberapa hari grand opening sudah tidak mencukupi",
+  "Apa tindakan crew jika area rombong terlihat tidak rapi dan kotor",
+  "Apa tindakan crew jika estimasi bahan baku di outlet sudah tidak tercukupi pada shift 2/berikutnya",
+  "Apa tindakan crew jika sampah sudah menumpuk namun petugas kebersihan belum mengambil",
+  "Apa tindakan crew jika thawingan lupa untuk di update",
+  "Apa tindakan crew jika customer melakukan complaint terhadap pesanan"]},
+ {id:"cepat",validasi:4,short:"Cepat",icon:"fa-gauge-high",badge:"Validasi Ke-4 • Minggu Ke-4",title:"PENILAIAN MINGGU KE-4 CEPAT",sect:"Penilaian Cepat Crew • Minggu Ke-4",desc:"Menilai kecepatan crew melayani, tetap akurat dan higienis, terutama saat outlet ramai.",pts:5,floor:false,questions:[
+  "Ketika pelanggan datang bersamaan dan antre panjang, bagaimana Crew mengatur pelayanan agar tetap cepat?",
+  "Bagaimana reaksi Crew saat ada pesanan yang salah input di sistem kasir?",
+  "Jika teman anda meminta bantuan mendadak di area lain (misalnya dapur atau kasir), bagaimana respon Anda?",
+  "Ketika bahan baku baru datang di tengah jam sibuk, bagaimana Crew membantu agar proses bongkar dan simpan cepat selesai?",
+  "Bagaimana Crew bertindak jika customer memesan banyak menu sekaligus dan waktu penyajian terbatas?",
+  "Saat pelanggan menanyakan menu yang belum Crew hafal, bagaimana Crew merespons dengan cepat tanpa membuat pelanggan menunggu lama?",
+  "Bagaimana Crew menyikapi kondisi saat sistem POS atau ESB kasir mengalami gangguan di jam ramai?",
+  "Jika melihat rekan kerja terlambat menyiapkan pesanan pelanggan, apa yang Crew lakukan?",
+  "Bagaimana Crew mengatur prioritas kerja saat harus melayani pelanggan, menyiapkan pesanan, dan menjaga kebersihan area sekaligus?",
+  "Apa yang Crew lakukan ketika pelanggan meminta tambahan sambal atau topping secara mendadak setelah pesanan hampir selesai?",
+  "Ketika ada promo mendadak dari atasan, bagaimana Crew menyesuaikan pelayanan agar tidak mengganggu kecepatan kerja?",
+  "Jika ada pelanggan yang meminta pesanan cepat karena terburu waktu, bagaimana Crew menanganinya?",
+  "Bagaimana Crew bertindak jika alat masak atau alat saji yang dibutuhkan rusak saat jam operasional?",
+  "Saat melihat antrean di kasir mulai menumpuk, apa langkah cepat yang Crew ambil untuk membantu kelancaran operasional?",
+  "Bagaimana Crew memastikan pesanan customer disiapkan dengan cepat namun tetap akurat dan higienis?",
+  "Jika supervisor meminta Crew memeriksa stok bahan saat outlet sedang ramai, bagaimana Anda melakukannya tanpa mengganggu layanan?",
+  "Ketika customer memesan ulang menu yang sama, bagaimana Crew memastikan proses penyajian lebih cepat dari sebelumnya?",
+  "Bagaimana Crew bereaksi terhadap perubahan shift mendadak karena kekurangan personel?",
+  "Saat melihat customer menunggu lama tetapi pesanan belum siap, apa tindakan cepat yang Crew lakukan?",
+  "Apakah Crew Berinisiatif Mengerjakan Pekerjaan Yang Terbengkalai Walau Lambat Atau Acuh Terhadap Tugas Yang Ada"]}
+];
 
-            const navMenu = document.getElementById("nav-menu");
-            navMenu.innerHTML = MODULES.map((mod, idx) => {
-                const isSelected = activeView === "form" && idx === currentModuleIndex;
-                return `
-                    <button type="button" onclick="loadModule(${idx})" id="nav-btn-${idx}"
-                        class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all ${isSelected ? 'bg-red-600 text-white shadow-md' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}">
-                        <div class="w-8 h-8 rounded-lg flex items-center justify-center ${isSelected ? 'bg-red-700 text-white' : 'bg-slate-800 text-slate-400'}">
-                            <i class="fas ${mod.icon}"></i>
-                        </div>
-                        <div class="flex-1 truncate">
-                            <div class="truncate font-semibold">${mod.shortTitle}</div>
-                            <div class="text-[11px] opacity-75">${mod.questions.length} Pertanyaan</div>
-                        </div>
-                    </button>
-                `;
-            }).join("");
-        }
+let activeView="form",cur=0,recs=[],idBackup={};
 
-        function openDashboard() {
-            activeView = "dashboard";
-            renderSidebar();
+/* ---------- helpers ---------- */
+const lvOf=n=>n>=4.5?5:n>=3.5?4:n>=2.5?3:n>=1.5?2:1;
+const getPredikat=n=>LEVELS[lvOf(parseFloat(n))-1].t;
+const strip=q=>q.replace(/^\d+\.\s*/,"");
+function toggleSidebar(){$("sidebar").classList.toggle("-translate-x-full");$("sidebar-backdrop").classList.toggle("hidden")}
+function closeSide(){if(innerWidth<1024){$("sidebar").classList.add("-translate-x-full");$("sidebar-backdrop").classList.add("hidden")}}
+function swap(fn){const s=$("stage");s.classList.remove("stage-in");s.classList.add("stage-out");setTimeout(()=>{fn();s.classList.remove("stage-out");void s.offsetWidth;s.classList.add("stage-in");scrollTo({top:0,behavior:"smooth"})},200)}
+function keepId(){const f=$("validation-form");["validator_email","crew_name","crew_email","validator_name","validator_role","outlet","training_date"].forEach(n=>{const e=f.elements[n];if(e&&e.value)idBackup[n]=e.value})}
+function goModule(i){if(activeView==="form"&&i===cur)return;keepId();closeSide();swap(()=>renderModule(i))}
+function selectValidasi(v){if(activeView==="form"&&MODULES[cur].validasi===v)return;goModule(MODULES.findIndex(m=>m.validasi===v))}
+function openDashboard(){if(activeView==="dashboard")return;keepId();closeSide();swap(renderDashboardView)}
 
-            document.getElementById("badge-category").textContent = TARGET_TAB;
-            document.getElementById("badge-category").className = "text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800";
-            document.getElementById("form-title").textContent = "DASHBOARD MONITORING VALIDASI";
+/* ---------- sidebar ---------- */
+function renderSidebar(){
+ let h=`<button type="button" onclick="openDashboard()" class="nav ${activeView==="dashboard"?"on":""}"><i class="fas fa-chart-line"></i><span>Dashboard<small>Nilai per materi & rata-rata</small></span></button>`;
+ [1,2,3,4].forEach(v=>{h+=`<p class="nav-h">Validasi Ke-${v} · ${VMETA[v]}</p>`;
+  MODULES.forEach((m,i)=>{if(m.validasi===v)h+=`<button type="button" onclick="goModule(${i})" class="nav ${activeView==="form"&&i===cur?"on":""}"><i class="fas ${m.icon}"></i><span>${m.short}<small>${m.questions.length} Pertanyaan</small></span></button>`})});
+ $("nav-menu").innerHTML=h;
+}
 
-            document.getElementById("live-score-box").classList.add("hidden");
-            document.getElementById("dashboard-header-actions").classList.remove("hidden");
-            document.getElementById("form-view").classList.add("hidden");
-            document.getElementById("dashboard-view").classList.remove("hidden");
+/* ---------- form ---------- */
+function renderModule(idx){
+ activeView="form";cur=idx;const m=MODULES[idx];
+ renderSidebar();
+ $("badge-category").textContent=m.badge;$("form-title").textContent=m.title;$("hero-desc").textContent=m.desc;
+ $("hero-img").src="geprekin-aja-trainer-v2.png";
+ $("hero-chips").innerHTML=[`${m.questions.length} soal`,`${m.pts} poin / soal`,"Skala 1 – 5"].map(t=>`<span class="chip">${t}</span>`).join("");
+ $("vstepper").innerHTML=[1,2,3,4].map(v=>`<button type="button" onclick="selectValidasi(${v})" class="vpill ${v===m.validasi?"on":""}"><b>Ke-${v}</b><small>${VMETA[v]}</small></button>`).join("");
+ const sibs=MODULES.map((x,i)=>[x,i]).filter(a=>a[0].validasi===m.validasi);
+ $("modchips").innerHTML=sibs.length>1?sibs.map(([x,i])=>`<button type="button" onclick="goModule(${i})" class="mchip ${i===idx?"on":""}"><i class="fas ${x.icon} mr-1"></i>${x.short}</button>`).join(""):"";
+ $("crumb").innerHTML=`Validasi Ke-${m.validasi} <i class="fas fa-chevron-right text-[10px] mx-1"></i> <span class="text-red-600">${m.short}</span>`;
+ $("sect-title").innerHTML=`<i class="fas fa-clipboard-check mr-2"></i>${m.sect}`;
+ $("question-count").textContent=`${m.questions.length} Soal (${m.pts} Poin/Soal)`;
+ $("submit-btn").innerHTML=`<i class="fas fa-paper-plane mr-2"></i> Simpan ke ${TARGET_TAB}`;
+ $("form-view").classList.remove("hidden");$("dashboard-view").classList.add("hidden");
+ $("live-score-box").classList.remove("hidden");$("refresh-btn").classList.add("hidden");
 
-            closeMobileSidebar();
-            fetchDashboardData(false);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
+ const fld=(l,i)=>`<div><label class="lbl">${l} <span class="text-red-600">*</span></label>${i}</div>`;
+ const opts=OUTLETS.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join("");
+ let h=fld("1. Email Validator",`<input type="email" name="validator_email" required placeholder="email.validator@gmail.com" class="inp">`)
+  +fld("2. Nama Lengkap Crew / Trainee",`<input type="text" name="crew_name" required placeholder="Masukkan nama lengkap crew" class="inp">`)
+  +`<div>${`<label class="lbl">3. Email Crew / Trainee <span class="text-red-600">*</span></label><input type="email" name="crew_email" required placeholder="email.crew@gmail.com" class="inp"><p class="text-[11px] text-amber-600 mt-1"><i class="fas fa-triangle-exclamation"></i> Pastikan penulisan email benar (patokan rumus)</p>`}</div>`
+  +fld("4. Nama Leader Buddy's / Validator",`<input type="text" name="validator_name" required placeholder="Nama validator" class="inp">`)
+  +fld("5. Jabatan Buddy's / Validator",`<select name="validator_role" required class="inp"><option value="">-- Pilih Jabatan --</option><option value="TRAINER">TRAINER</option><option value="LEADER">LEADER</option></select>`)
+  +fld("6. Outlet",`<select name="outlet" required class="inp"><option value="">-- Pilih Outlet --</option>${opts}</select>`)
+  +fld("7. Tanggal Training / Validasi",`<input type="date" name="training_date" required class="inp">`)
+  +fld("8. Validasi Ke-",`<div class="flex gap-2 mt-1">${[1,2,3,4].map(n=>`<label class="flex-1 cursor-pointer"><input type="radio" name="validasi_ke" value="${n}" ${n===m.validasi?"checked":""} class="peer hidden" onchange="selectValidasi(${n})"><div class="text-center py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold transition hover:-translate-y-0.5 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900">Ke-${n}</div></label>`).join("")}</div>`);
+ if(m.floor)h=`<div class="md:col-span-2 bg-amber-50 p-4 rounded-2xl border border-amber-200"><label class="lbl !text-amber-900">Training Floor <span class="text-red-600">*</span></label><div class="flex flex-wrap gap-5">${["Validasi SOP","Uji Praktek"].map(x=>`<label class="flex items-center gap-2 cursor-pointer text-sm font-medium"><input type="radio" name="training_floor" value="${x}" required class="w-4 h-4"> ${x}</label>`).join("")}</div></div>`+h;
+ $("identity-fields").innerHTML=h;
+ const f=$("validation-form");Object.entries(idBackup).forEach(([n,v])=>{const e=f.elements[n];if(e)e.value=v});
 
-        function loadModule(index) {
-            activeView = "form";
-            currentModuleIndex = index;
-            const mod = MODULES[index];
+ $("questions-container").innerHTML=m.questions.map((q,i)=>`
+  <div class="q-card" id="qc_${i}" style="--d:${Math.min(i,12)*45}ms">
+   <div class="flex justify-between items-start gap-3 mb-3"><p class="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">${i+1}. ${esc(strip(q))} <span class="text-red-600">*</span></p><span class="ptag">${m.pts} poin</span></div>
+   <div class="flex flex-col sm:flex-row items-center justify-between gap-3 max-w-lg mx-auto">
+    <span class="end">1 (Pemula)</span>
+    <div class="flex gap-3 sm:gap-4 lr">${LEVELS.map(L=>`<div style="--c:${L.c}"><input type="radio" id="q_${i}_${L.n}" name="q_${i}" value="${L.n}" required onchange="onAnswer(${i},${L.n})"><label for="q_${i}_${L.n}">${L.n}</label></div>`).join("")}</div>
+    <span class="end">5 (Ahli)</span>
+   </div>
+   <div class="q-level" id="lv_${i}">Pilih level penilaian</div>
+  </div>`).join("");
+ calculateLiveScore();
+}
+function onAnswer(i,v){const L=LEVELS[v-1],e=$("lv_"+i);e.textContent=`${L.e} Level ${v} — ${L.t}`;e.style.color=L.c;$("qc_"+i).classList.add("done");calculateLiveScore()}
+function calculateLiveScore(){
+ const m=MODULES[cur];let total=0,n=0;
+ m.questions.forEach((_,i)=>{const s=document.querySelector(`input[name="q_${i}"]:checked`);if(s){total+=+s.value;n++}});
+ const avg=total/m.questions.length;
+ $("avg-score").textContent=avg.toFixed(2);$("avg-score").style.color=n?LEVELS[lvOf(avg)-1].c:"#fbbf24";
+ $("prog-text").textContent=`${n}/${m.questions.length}`;$("prog-bar").style.width=(n/m.questions.length*100)+"%";
+}
+function resetCurrentForm(){
+ if(!confirm("Reset semua jawaban pada materi ini?"))return;
+ const f=$("validation-form"),m=MODULES[cur];
+ m.questions.forEach((_,i)=>{const e=$("lv_"+i);e.textContent="Pilih level penilaian";e.style.color="";$("qc_"+i).classList.remove("done");f.querySelectorAll(`input[name="q_${i}"]`).forEach(r=>r.checked=false)});
+ calculateLiveScore();
+}
 
-            renderSidebar();
-
-            document.getElementById("badge-category").textContent = mod.badge;
-            document.getElementById("badge-category").className = "text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-100 text-red-700";
-            document.getElementById("form-title").textContent = mod.title;
-            document.getElementById("question-count").textContent = `${mod.questions.length} Soal (${mod.pointsPerQuestion} Poin/Soal)`;
-
-            document.getElementById("live-score-box").classList.remove("hidden");
-            document.getElementById("dashboard-header-actions").classList.add("hidden");
-            document.getElementById("dashboard-view").classList.add("hidden");
-            document.getElementById("form-view").classList.remove("hidden");
-
-            const outletOptions = OUTLETS.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
-
-            let identityHTML = `
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">1. Email Validator <span class="text-red-600">*</span></label>
-                    <input type="email" name="validator_email" required placeholder="email.validator@gmail.com"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">2. Nama Lengkap Crew / Trainee <span class="text-red-600">*</span></label>
-                    <input type="text" name="crew_name" required placeholder="Masukkan nama lengkap crew"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">3. Email Crew / Trainee <span class="text-red-600">*</span></label>
-                    <input type="email" name="crew_email" required placeholder="email.crew@gmail.com"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-sm">
-                    <p class="text-[11px] text-amber-600 mt-1"><i class="fas fa-exclamation-triangle"></i> Pastikan penulisan email benar (patokan rumus)</p>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">4. Nama Leader Buddy's / Validator <span class="text-red-600">*</span></label>
-                    <input type="text" name="validator_name" required placeholder="Nama validator"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">5. Jabatan Buddy's / Validator <span class="text-red-600">*</span></label>
-                    <select name="validator_role" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 outline-none text-sm bg-white">
-                        <option value="">-- Pilih Jabatan --</option>
-                        <option value="TRAINER">TRAINER</option>
-                        <option value="LEADER">LEADER</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">6. Outlet <span class="text-red-600">*</span></label>
-                    <select name="outlet" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 outline-none text-sm bg-white">
-                        <option value="">-- Pilih Outlet --</option>
-                        ${outletOptions}
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">7. Tanggal Training / Validasi <span class="text-red-600">*</span></label>
-                    <input type="date" name="training_date" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-red-500 outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">8. Validasi Ke- <span class="text-red-600">*</span></label>
-                    <div class="flex gap-3 mt-1.5">
-                        ${[1, 2, 3].map(num => `
-                            <label class="flex-1 cursor-pointer">
-                                <input type="radio" name="validasi_ke" value="${num}" required class="peer hidden">
-                                <div class="text-center py-2 rounded-xl border border-slate-300 text-sm font-bold peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900 transition">
-                                    Ke-${num}
-                                </div>
-                            </label>
-                        `).join("")}
-                    </div>
-                </div>
-            `;
-
-            if (mod.hasTrainingFloor) {
-                identityHTML = `
-                    <div class="md:col-span-2 bg-amber-50 p-4 rounded-xl border border-amber-200">
-                        <label class="block text-xs font-bold text-amber-900 uppercase mb-2">Training Floor <span class="text-red-600">*</span></label>
-                        <div class="flex flex-wrap gap-4">
-                            <label class="flex items-center gap-2 cursor-pointer text-sm font-medium">
-                                <input type="radio" name="training_floor" value="Validasi SOP" required class="w-4 h-4 text-red-600"> Validasi SOP
-                            </label>
-                            <label class="flex items-center gap-2 cursor-pointer text-sm font-medium">
-                                <input type="radio" name="training_floor" value="Uji Praktek" required class="w-4 h-4 text-red-600"> Uji Praktek
-                            </label>
-                        </div>
-                    </div>
-                ` + identityHTML;
-            }
-
-            document.getElementById("identity-fields").innerHTML = identityHTML;
-
-            const questionsContainer = document.getElementById("questions-container");
-            questionsContainer.innerHTML = mod.questions.map((q, qIdx) => `
-                <div class="${qIdx > 0 ? 'pt-6' : ''}">
-                    <div class="flex justify-between items-start gap-4 mb-4">
-                        <p class="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">
-                            ${escapeHtml(q)} <span class="text-red-600">*</span>
-                        </p>
-                        <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500">
-                            ${mod.pointsPerQuestion} poin
-                        </span>
-                    </div>
-
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
-                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 max-w-lg mx-auto">
-                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">1 (Pemula)</span>
-                            <div class="flex items-center justify-center gap-3 sm:gap-5 linear-radio">
-                                ${[1, 2, 3, 4, 5].map(val => `
-                                    <div>
-                                        <input type="radio" id="q_${qIdx}_${val}" name="q_${qIdx}" value="${val}" required onchange="calculateLiveScore()">
-                                        <label for="q_${qIdx}_${val}">${val}</label>
-                                    </div>
-                                `).join("")}
-                            </div>
-                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">5 (Ahli)</span>
-                        </div>
-                    </div>
-                </div>
-            `).join("");
-
-            calculateLiveScore();
-            closeMobileSidebar();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function calculateLiveScore() {
-            const mod = MODULES[currentModuleIndex];
-            let total = 0;
-            let answered = 0;
-
-            mod.questions.forEach((_, idx) => {
-                const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
-                if (selected) {
-                    total += parseInt(selected.value, 10);
-                    answered++;
-                }
-            });
-
-            const avg = answered > 0 ? (total / mod.questions.length).toFixed(2) : "0.00";
-            document.getElementById("avg-score").textContent = avg;
-        }
-
-        function getPredikat(avgScore) {
-            const n = parseFloat(avgScore);
-            if (n >= 4.5) return "Ahli (Panglima)";
-            if (n >= 3.5) return "Mahir (Komandan)";
-            if (n >= 2.5) return "Terampil (Petarung)";
-            if (n >= 1.5) return "Dasar (Pejuang)";
-            return "Pemula (Pasukan)";
-        }
-
-        async function handleFormSubmit(e) {
-            e.preventDefault();
-            const mod = MODULES[currentModuleIndex];
-            const formData = new FormData(e.target);
-            const submitBtn = document.getElementById("submit-btn");
-
-            const scores = [];
-            const detailLines = [];
-            let totalScore = 0;
-
-            mod.questions.forEach((_, idx) => {
-                const val = parseInt(formData.get(`q_${idx}`), 10);
-                scores.push(val);
-                totalScore += val;
-                detailLines.push(`Soal ${idx + 1}: Level ${val}/5`);
-            });
-
-            const avgScore = Number((totalScore / mod.questions.length).toFixed(2));
-            const predikat = getPredikat(avgScore);
-
-            const payload = {
-                module_id: mod.id,
-                module_title: mod.title,
-                validator_email: formData.get("validator_email"),
-                crew_name: formData.get("crew_name"),
-                crew_email: formData.get("crew_email"),
-                validator_name: formData.get("validator_name"),
-                validator_role: formData.get("validator_role"),
-                outlet: formData.get("outlet"),
-                training_date: formData.get("training_date"),
-                validasi_ke: formData.get("validasi_ke"),
-                training_floor: mod.hasTrainingFloor ? formData.get("training_floor") : "-",
-                total_score: totalScore,
-                avg_score: avgScore,
-                predikat: predikat,
-                scores: scores
-            };
-
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i> Menyimpan ke ${TARGET_TAB}...`;
-
-            let sheetStatusText = `Terkirim ke tab ${TARGET_TAB}`;
-            try {
-                await fetch(APPS_SCRIPT_URL, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify(payload)
-                });
-                fetchDashboardData(false);
-            } catch (err) {
-                sheetStatusText = "Gagal mengirim ke spreadsheet (cek koneksi/URL exec)";
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = `<i class="fas fa-paper-plane mr-2"></i> Simpan ke ${TARGET_TAB}`;
-            }
-
-            const summaryText =
-`📋 *HASIL ${mod.title}*
-🗂️ *Sheet Tab : ${TARGET_TAB}* (${sheetStatusText})
+async function handleFormSubmit(e){
+ e.preventDefault();
+ const m=MODULES[cur],fd=new FormData(e.target),btn=$("submit-btn");
+ const scores=m.questions.map((_,i)=>parseInt(fd.get("q_"+i),10));
+ const total=scores.reduce((a,b)=>a+b,0),avg=Number((total/scores.length).toFixed(2)),pred=getPredikat(avg);
+ const p={module_id:m.id,module_title:m.title,validator_email:fd.get("validator_email"),crew_name:fd.get("crew_name"),crew_email:fd.get("crew_email"),validator_name:fd.get("validator_name"),validator_role:fd.get("validator_role"),outlet:fd.get("outlet"),training_date:fd.get("training_date"),validasi_ke:String(m.validasi),training_floor:m.floor?fd.get("training_floor"):"-",total_score:total,avg_score:avg,predikat:pred,scores};
+ btn.disabled=true;btn.innerHTML=`<i class="fas fa-spinner fa-spin mr-2"></i> Menyimpan ke ${TARGET_TAB}...`;
+ let st=`Terkirim ke tab ${TARGET_TAB}`;
+ try{await fetch(APPS_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});setTimeout(()=>fetchDashboardData(false),1500)}
+ catch(err){st="Gagal mengirim ke spreadsheet (cek koneksi/URL exec)"}
+ finally{btn.disabled=false;btn.innerHTML=`<i class="fas fa-paper-plane mr-2"></i> Simpan ke ${TARGET_TAB}`}
+ $("result-summary").textContent=
+`📋 *HASIL ${m.title}*
+🗂️ *Sheet Tab : ${TARGET_TAB}* (${st})
 --------------------------------------
-• Nama Crew     : ${payload.crew_name}
-• Email Crew    : ${payload.crew_email}
-• Outlet        : ${payload.outlet}
-• Validator     : ${payload.validator_name} (${payload.validator_role})
-• Tanggal       : ${payload.training_date}
-• Validasi Ke-  : ${payload.validasi_ke}
-${mod.hasTrainingFloor ? `• Floor         : ${payload.training_floor}\n` : ""}--------------------------------------
-📊 *SKOR RATA-RATA : ${avgScore.toFixed(2)} / 5.00*
-🏅 *PREDIKAT       : ${predikat}*
+• Nama Crew     : ${p.crew_name}
+• Email Crew    : ${p.crew_email}
+• Outlet        : ${p.outlet}
+• Validator     : ${p.validator_name} (${p.validator_role})
+• Tanggal       : ${p.training_date}
+• Validasi Ke-  : ${p.validasi_ke}
+${m.floor?`• Floor         : ${p.training_floor}\n`:""}--------------------------------------
+📊 *SKOR RATA-RATA : ${avg.toFixed(2)} / 5.00*
+🏅 *PREDIKAT       : ${pred}*
 --------------------------------------
 Rincian Nilai:
-${detailLines.join("\n")}`;
+${scores.map((v,i)=>`Soal ${i+1}: Level ${v}/5`).join("\n")}`;
+ $("result-modal").classList.remove("hidden");confetti();
+}
+function copyResultText(){navigator.clipboard.writeText($("result-summary").textContent).then(()=>alert("Rekap hasil validasi berhasil disalin ke clipboard!"))}
+function confetti(){
+ const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;z-index:100;pointer-events:none";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);
+ const x=c.getContext("2d"),cols=["#dc2626","#ff6a00","#16a34a","#fbbf24","#ffffff"];
+ const P=Array.from({length:150},()=>({x:innerWidth/2,y:innerHeight/2.2,vx:(Math.random()-.5)*18,vy:Math.random()*-15-3,s:Math.random()*8+5,c:cols[Math.random()*5|0],r:Math.random()*6}));
+ let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++t<130)requestAnimationFrame(f);else c.remove()})();
+}
 
-            document.getElementById("result-summary").textContent = summaryText;
-            document.getElementById("result-modal").classList.remove("hidden");
-        }
+/* ---------- dashboard ---------- */
+function renderDashboardView(){
+ activeView="dashboard";renderSidebar();
+ $("badge-category").textContent=TARGET_TAB;$("form-title").textContent="DASHBOARD MONITORING VALIDASI";
+ $("hero-desc").textContent="Nilai tiap materi dari Validasi Ke-1 sampai Ke-4 beserta rata-ratanya, langsung dari spreadsheet.";
+ $("hero-img").src="geprekin_aja_wallpaper_1920x1080.png";
+ $("hero-chips").innerHTML=["4 validasi",`${MODULES.length} materi`,"Sinkron Google Sheets"].map(t=>`<span class="chip">${t}</span>`).join("");
+ $("vstepper").innerHTML="";$("modchips").innerHTML="";
+ $("crumb").innerHTML=`<i class="fas fa-chart-line text-red-600 mr-1"></i> Dashboard Monitoring`;
+ $("form-view").classList.add("hidden");$("dashboard-view").classList.remove("hidden");
+ $("live-score-box").classList.add("hidden");$("refresh-btn").classList.remove("hidden");
+ renderAll();fetchDashboardData(false);
+}
+async function fetchDashboardData(spin){
+ const st=$("dashboard-status"),ic=$("refresh-icon");
+ if(spin)ic.classList.add("fa-spin");st.textContent="Sinkronisasi...";
+ try{
+  const d=await (await fetch(`${APPS_SCRIPT_URL}?action=list&t=${Date.now()}`)).json();
+  if(d&&d.status==="success"&&Array.isArray(d.records)){recs=d.records;if(activeView==="dashboard")renderAll();st.textContent=`${recs.length} data tersinkronisasi`}
+  else st.textContent=d.message||"Tidak ada data.";
+ }catch(err){st.textContent="Data belum dapat dimuat (cek deploy Apps Script: Web App, akses Anyone)"}
+ finally{ic.classList.remove("fa-spin")}
+}
+function inferId(r){
+ if(MODULES.some(m=>m.id===r.module_id))return r.module_id;
+ const t=String(r.module_title||"").toUpperCase();
+ const k=[["KASIR","kasir"],["NASI","nasi"],["SAMBAL","sambal"],["GANGNAM","sambal"],["AYAM","ayam"],["ADMINISTRASI","admin"],["INISIATIF","inisiatif"],["CEKATAN","cekatan"],["CEPAT","cepat"]].find(a=>t.includes(a[0]));
+ return k?k[1]:"lainnya";
+}
+function norm(){return recs.map((r,i)=>({r,i,mid:inferId(r),score:Number(r.avg_score),crew:String(r.crew_name||"").trim(),date:Date.parse(r.training_date)||0}))}
+function agg(){
+ const n=norm().filter(x=>x.score>0).sort((a,b)=>a.date-b.date||a.i-b.i),mod={},crews={};
+ MODULES.forEach(m=>mod[m.id]={s:0,c:0});
+ n.forEach(x=>{
+  if(!mod[x.mid])return;mod[x.mid].s+=x.score;mod[x.mid].c++;
+  if(!x.crew)return;const k=x.crew.toLowerCase(),c=crews[k]||(crews[k]={name:x.crew,outlet:"",by:{}});
+  c.outlet=x.r.outlet||c.outlet;c.by[x.mid]=x.score;
+ });
+ const list=Object.values(crews).map(c=>{const v=Object.values(c.by);c.n=v.length;c.avg=v.reduce((a,b)=>a+b,0)/v.length;return c}).sort((a,b)=>b.avg-a.avg||b.n-a.n);
+ return{mod,list};
+}
+function countUp(id,to,d){const e=$(id),t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/800);e.textContent=(to*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)})(t0)}
+function renderAll(){renderStats();renderGroups();renderTable()}
+function renderStats(){
+ const sc=recs.map(r=>Number(r.avg_score)).filter(n=>n>0);
+ countUp("stat-total",recs.length,0);
+ countUp("stat-avg",sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:0,2);
+ countUp("stat-outlets",new Set(recs.map(r=>(r.outlet||"").trim()).filter(Boolean)).size,0);
+ countUp("stat-crews",new Set(recs.map(r=>String(r.crew_name||"").trim().toLowerCase()).filter(Boolean)).size,0);
+}
+function renderGroups(){
+ const{mod}=agg();
+ $("mat-groups").innerHTML=[1,2,3,4].map(v=>{
+  const ms=MODULES.filter(m=>m.validasi===v),have=ms.filter(m=>mod[m.id].c);
+  const ga=have.length?have.reduce((a,m)=>a+mod[m.id].s/mod[m.id].c,0)/have.length:0;
+  return `<div class="card p-5 lift"><div class="flex items-center justify-between mb-4"><div><div class="text-[11px] font-bold uppercase text-slate-400">Validasi Ke-${v}</div><div class="font-extrabold text-slate-800 text-lg">${VMETA[v]}</div></div><div class="gavg sc-${lvOf(ga)}">${ga?ga.toFixed(2):"-"}<small>rata-rata</small></div></div><div class="space-y-3">${ms.map(m=>{const a=mod[m.id].c?mod[m.id].s/mod[m.id].c:0;return `<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold text-slate-700"><i class="fas ${m.icon} text-red-500 mr-1.5"></i>${m.short}</span><span class="text-slate-500"><b class="text-slate-800">${a?a.toFixed(2):"-"}</b> · ${mod[m.id].c} data</span></div><div class="bar"><i class="b-${lvOf(a)}" style="--w:${a/5*100}%"></i></div></div>`}).join("")}</div></div>`;
+ }).join("");
+}
+function renderTable(){
+ const q=($("filter-search").value||"").toLowerCase().trim(),mf=$("filter-module").value||"ALL";
+ const{list}=agg();
+ $("matrix-head").innerHTML=`<tr><th rowspan="2" class="th l">Crew / Outlet</th>${[1,2,3,4].map(v=>`<th colspan="${MODULES.filter(m=>m.validasi===v).length}" class="th vg">Validasi Ke-${v}</th>`).join("")}<th rowspan="2" class="th">Rata-rata</th></tr><tr>${MODULES.map(m=>`<th class="th" title="${esc(m.title)}">${m.short}</th>`).join("")}</tr>`;
+ const rows=list.map((c,i)=>({c,i})).filter(x=>!q||(x.c.name+" "+x.c.outlet).toLowerCase().includes(q));
+ $("matrix-body").innerHTML=rows.length?rows.map(({c,i})=>`<tr class="hover:bg-orange-50/70 transition"><td class="px-4 py-3 min-w-[190px]"><div class="font-bold text-slate-800">${["🥇 ","🥈 ","🥉 "][i]||""}${esc(c.name)}</div><div class="text-[11px] text-slate-500">${esc(c.outlet||"-")}</div></td>${MODULES.map(m=>{const s=c.by[m.id];return `<td class="px-1.5 py-2 text-center">${s?`<span class="cell sc-${lvOf(s)}">${s.toFixed(2)}</span>`:`<span class="text-slate-300">–</span>`}</td>`}).join("")}<td class="px-3 py-2 text-center"><span class="cell big sc-${lvOf(c.avg)}">${c.avg.toFixed(2)}</span><div class="text-[10px] text-slate-400 mt-0.5">${c.n}/${MODULES.length} materi</div></td></tr>`).join(""):`<tr><td colspan="${MODULES.length+2}" class="py-10 text-center text-slate-400"><i class="fas fa-inbox text-2xl block mb-2"></i>Belum ada nilai crew yang sesuai. Isi form validasi atau tekan Refresh Data.</td></tr>`;
 
-        async function fetchDashboardData(showSpin) {
-            const statusEl = document.getElementById("dashboard-status");
-            const iconEl = document.getElementById("refresh-icon");
-            if (showSpin && iconEl) iconEl.classList.add("fa-spin");
-            if (statusEl) statusEl.textContent = `Sinkronisasi ${TARGET_TAB}...`;
+ const fl=norm().filter(x=>(mf==="ALL"||x.mid===mf)&&(!q||`${x.crew} ${x.r.validator_name||""} ${x.r.outlet||""} ${x.r.module_title||""}`.toLowerCase().includes(q)));
+ $("history-body").innerHTML=fl.length?fl.slice(0,100).map(({r,score})=>{const ok=score>0;return `<tr class="hover:bg-orange-50/70 transition"><td class="py-3 px-4 whitespace-nowrap text-slate-600">${esc(r.training_date||"-")}</td><td class="py-3 px-4 font-semibold">${esc(r.module_title||"-")}</td><td class="py-3 px-4 font-medium">${esc(r.crew_name||"-")}</td><td class="py-3 px-4 text-slate-600">${esc(r.outlet||"-")}</td><td class="py-3 px-4 text-slate-600">${esc(r.validator_name||"-")}</td><td class="py-3 px-4 text-center">${esc(r.validasi_ke||"-")}</td><td class="py-3 px-4 text-center">${ok?`<span class="cell sc-${lvOf(score)}">${score.toFixed(2)}</span>`:"-"}</td><td class="py-3 px-4 whitespace-nowrap text-slate-600">${esc(r.predikat||(ok?getPredikat(score):"-"))}</td></tr>`}).join(""):`<tr><td colspan="8" class="py-8 text-center text-slate-400">Belum ada data yang sesuai filter.</td></tr>`;
+}
+function exportCSV(){
+ const{list}=agg();
+ const rows=[["Crew","Outlet",...MODULES.map(m=>m.title),"Rata-rata"],...list.map(c=>[c.name,c.outlet,...MODULES.map(m=>c.by[m.id]!=null?c.by[m.id].toFixed(2):""),c.avg.toFixed(2)])];
+ const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="rekap-nilai-validasi.csv";a.click();
+}
 
-            try {
-                const res = await fetch(`${APPS_SCRIPT_URL}?action=list&t=${Date.now()}`);
-                const data = await res.json();
-
-                if (data && data.status === "success" && Array.isArray(data.records)) {
-                    dashboardRecords = data.records;
-                    updateDashboardStats(dashboardRecords);
-                    renderDashboardTable();
-                    if (statusEl) {
-                        statusEl.textContent = `${dashboardRecords.length} data tersinkronisasi (${TARGET_TAB})`;
-                    }
-                } else {
-                    if (statusEl) statusEl.textContent = data.message || "Tidak ada data.";
-                }
-            } catch (err) {
-                if (statusEl) {
-                    statusEl.textContent = "Data dashboard belum dapat dimuat (pastikan doGet di Apps Script sudah di-deploy sebagai Web App Anyone).";
-                }
-            } finally {
-                if (iconEl) iconEl.classList.remove("fa-spin");
-            }
-        }
-
-        function updateDashboardStats(records) {
-            document.getElementById("stat-total").textContent = records.length;
-
-            const validScores = records
-                .map(r => Number(r.avg_score))
-                .filter(n => !isNaN(n) && n > 0);
-
-            const avgAll = validScores.length
-                ? (validScores.reduce((a, b) => a + b, 0) / validScores.length).toFixed(2)
-                : "0.00";
-            document.getElementById("stat-avg").textContent = avgAll;
-
-            const uniqueOutlets = new Set(records.map(r => (r.outlet || "").trim()).filter(Boolean));
-            document.getElementById("stat-outlets").textContent = uniqueOutlets.size;
-
-            const uniqueCrews = new Set(records.map(r => (r.crew_name || "").trim().toLowerCase()).filter(Boolean));
-            document.getElementById("stat-crews").textContent = uniqueCrews.size;
-        }
-
-        function renderDashboardTable() {
-            const tbody = document.getElementById("dashboard-table-body");
-            const search = (document.getElementById("filter-search")?.value || "").toLowerCase().trim();
-            const modFilter = document.getElementById("filter-module")?.value || "ALL";
-
-            const filtered = dashboardRecords.filter(r => {
-                const matchMod = modFilter === "ALL" || (r.module_id || "lainnya") === modFilter;
-                const hay = `${r.crew_name || ""} ${r.validator_name || ""} ${r.outlet || ""} ${r.module_title || ""}`.toLowerCase();
-                const matchSearch = !search || hay.includes(search);
-                return matchMod && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="8" class="py-8 text-center text-slate-400">Belum ada data yang sesuai filter pada ${TARGET_TAB}.</td>
-                    </tr>
-                `;
-                return;
-            }
-
-            tbody.innerHTML = filtered.slice(0, 100).map(r => {
-                const scoreNum = Number(r.avg_score);
-                const scoreDisplay = !isNaN(scoreNum) && scoreNum > 0 ? scoreNum.toFixed(2) : "-";
-                const pred = r.predikat || (!isNaN(scoreNum) && scoreNum > 0 ? getPredikat(scoreNum) : "-");
-
-                return `
-                    <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-4 whitespace-nowrap text-slate-600">${escapeHtml(r.training_date || "-")}</td>
-                        <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(r.module_title || "-")}</td>
-                        <td class="py-3 px-4 font-medium text-slate-900">${escapeHtml(r.crew_name || "-")}</td>
-                        <td class="py-3 px-4 text-slate-600">${escapeHtml(r.outlet || "-")}</td>
-                        <td class="py-3 px-4 text-slate-600">${escapeHtml(r.validator_name || "-")}</td>
-                        <td class="py-3 px-4 text-center">${escapeHtml(String(r.validasi_ke || "-"))}</td>
-                        <td class="py-3 px-4 text-right font-extrabold text-red-600">${scoreDisplay}</td>
-                        <td class="py-3 px-4 whitespace-nowrap">
-                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${escapeHtml(pred)}</span>
-                        </td>
-                    </tr>
-                `;
-            }).join("");
-        }
-
-        function resetCurrentForm() {
-            if (confirm("Reset semua jawaban pada modul ini?")) {
-                document.getElementById("validation-form").reset();
-                calculateLiveScore();
-            }
-        }
-
-        function toggleSidebar() {
-            document.getElementById("sidebar").classList.toggle("-translate-x-full");
-            document.getElementById("sidebar-backdrop").classList.toggle("hidden");
-        }
-
-        function closeMobileSidebar() {
-            if (window.innerWidth < 1024) {
-                document.getElementById("sidebar").classList.add("-translate-x-full");
-                document.getElementById("sidebar-backdrop").classList.add("hidden");
-            }
-        }
-
-        function openLevelModal() { document.getElementById("level-modal").classList.remove("hidden"); }
-        function closeLevelModal() { document.getElementById("level-modal").classList.add("hidden"); }
-        function closeResultModal() { document.getElementById("result-modal").classList.add("hidden"); }
-
-        function copyResultText() {
-            const text = document.getElementById("result-summary").textContent;
-            navigator.clipboard.writeText(text).then(() => {
-                alert("Rekap hasil validasi berhasil disalin ke clipboard!");
-            });
-        }
-
-        function escapeHtml(str) {
-            return String(str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
-    </script>
+/* ---------- init ---------- */
+document.addEventListener("DOMContentLoaded",()=>{
+ $("level-guide").innerHTML=LEVELS.map(L=>`<li><b style="color:${L.c}">${L.n}:</b> ${L.t}</li>`).join("");
+ $("level-list").innerHTML=LEVELS.map(L=>`<div class="p-3 rounded-xl bg-slate-50 border-l-4" style="border-color:${L.c}"><strong>${L.e} Level ${L.n} - ${L.t}</strong><p class="mt-0.5 text-xs">${L.d}</p></div>`).join("");
+ $("filter-module").innerHTML=`<option value="ALL">Semua Materi (Riwayat)</option>`+MODULES.map(m=>`<option value="${m.id}">Ke-${m.validasi} · ${m.short}</option>`).join("")+`<option value="lainnya">Data Lama / Lainnya</option>`;
+ renderModule(0);$("stage").classList.add("stage-in");
+ fetchDashboardData(false);
+});
+</script>
 </body>
 </html>
