@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form Validasi Crew GO - Geprekinaja</title>
+    <title>Form & Dashboard Validasi Crew GO - Geprekinaja</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        /* Custom Radio Linear Scale */
         .linear-radio input[type="radio"] {
             display: none;
         }
@@ -47,7 +46,7 @@
         <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-20 hidden lg:hidden"></div>
 
         <!-- SIDEBAR -->
-        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-72 bg-slate-900 text-white transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col justify-between shadow-xl">
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-72 bg-slate-900 text-white transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col justify-between shadow-xl shrink-0">
             <div>
                 <!-- Brand Header -->
                 <div class="p-6 bg-red-600 flex items-center justify-between">
@@ -60,12 +59,26 @@
                     </button>
                 </div>
 
-                <!-- Navigation Menu (Per PDF) -->
-                <div class="p-4">
-                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-3">Materi Validasi (PDF)</p>
-                    <nav class="space-y-1.5" id="nav-menu">
-                        <!-- Menu items injected via JS -->
-                    </nav>
+                <!-- Navigation Menu -->
+                <div class="p-4 space-y-5">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">Monitoring & Rekap</p>
+                        <button type="button" onclick="openDashboard()" id="nav-btn-dashboard"
+                            class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-800 text-amber-400">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="flex-1 truncate">
+                                <div class="truncate font-semibold">Dashboard</div>
+                                <div class="text-[11px] opacity-75">MONITORING VALIDASI V2</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">Materi Validasi (PDF)</p>
+                        <nav class="space-y-1.5" id="nav-menu"></nav>
+                    </div>
                 </div>
             </div>
 
@@ -79,7 +92,7 @@
                     <li><strong class="text-white">4:</strong> Mahir (Komandan)</li>
                     <li><strong class="text-white">5:</strong> Ahli (Panglima)</li>
                 </ul>
-                <button onclick="openLevelModal()" class="mt-3 w-full py-1.5 bg-slate-700 hover:bg-slate-600 rounded text-center text-white font-medium transition">
+                <button type="button" onclick="openLevelModal()" class="mt-3 w-full py-1.5 bg-slate-700 hover:bg-slate-600 rounded text-center text-white font-medium transition">
                     Lihat Detail Kriteria Level
                 </button>
             </div>
@@ -88,36 +101,40 @@
         <!-- MAIN CONTENT -->
         <div class="flex-1 flex flex-col min-w-0">
             <!-- Top Header -->
-            <header class="bg-white shadow-sm sticky top-0 z-10 px-4 sm:px-8 py-4 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+            <header class="bg-white shadow-sm sticky top-0 z-10 px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button type="button" onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
                         <i class="fas fa-bars text-xl"></i>
                     </button>
-                    <div>
+                    <div class="min-w-0">
                         <span id="badge-category" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-100 text-red-700">MODUL 1</span>
-                        <h2 id="form-title" class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5">VALIDASI SIX STEP KASIR CREW GO</h2>
+                        <h2 id="form-title" class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5 truncate">VALIDASI SIX STEP KASIR CREW GO</h2>
                     </div>
                 </div>
-                
-                <!-- Live Score Box -->
-                <div class="bg-slate-900 text-white px-4 py-2 rounded-xl text-right shadow">
+
+                <!-- Live Score Box (Form Mode) -->
+                <div id="live-score-box" class="bg-slate-900 text-white px-4 py-2 rounded-xl text-right shadow shrink-0">
                     <div class="text-[10px] uppercase tracking-wider text-slate-400">Rata-rata Skor</div>
                     <div class="text-lg sm:text-xl font-extrabold text-amber-400"><span id="avg-score">0.00</span> <span class="text-xs text-slate-300 font-normal">/ 5.0</span></div>
                 </div>
+
+                <!-- Refresh Button (Dashboard Mode) -->
+                <div id="dashboard-header-actions" class="hidden shrink-0">
+                    <button type="button" onclick="fetchDashboardData(true)" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow transition flex items-center gap-2">
+                        <i id="refresh-icon" class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
             </header>
 
-            <!-- Form Container -->
-            <main class="flex-1 p-4 sm:p-8 max-w-4xl w-full mx-auto">
+            <!-- VIEW 1: FORM VALIDASI -->
+            <main id="form-view" class="flex-1 p-4 sm:p-8 max-w-4xl w-full mx-auto">
                 <form id="validation-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
-                    
                     <!-- Card 1: Identitas Crew & Validator -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                         <div class="bg-slate-800 text-white px-6 py-3.5 font-semibold flex items-center gap-2">
                             <i class="fas fa-id-card text-amber-400"></i> Data Identitas & Lokasi
                         </div>
-                        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5" id="identity-fields">
-                            <!-- Identity fields injected dynamically based on PDF -->
-                        </div>
+                        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5" id="identity-fields"></div>
                     </div>
 
                     <!-- Card 2: Pertanyaan Materi (Skala Linear 1 - 5) -->
@@ -126,10 +143,7 @@
                             <span><i class="fas fa-clipboard-check mr-2"></i> Penilaian Praktik & Pemahaman SOP</span>
                             <span id="question-count" class="text-xs bg-red-800 px-2.5 py-1 rounded-full">10 Soal</span>
                         </div>
-                        
-                        <div class="p-6 divide-y divide-slate-200 space-y-6" id="questions-container">
-                            <!-- Questions injected dynamically -->
-                        </div>
+                        <div class="p-6 divide-y divide-slate-200 space-y-6" id="questions-container"></div>
                     </div>
 
                     <!-- Submit & Action Buttons -->
@@ -137,12 +151,86 @@
                         <button type="button" onclick="resetCurrentForm()" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold hover:bg-slate-50 transition">
                             <i class="fas fa-rotate-left mr-2"></i> Reset Jawaban
                         </button>
-                        <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-red-600 text-white font-bold shadow-lg shadow-red-600/30 hover:bg-red-700 transition">
-                            <i class="fas fa-paper-plane mr-2"></i> Simpan & Rekap Hasil Validasi
+                        <button type="submit" id="submit-btn" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-red-600 text-white font-bold shadow-lg shadow-red-600/30 hover:bg-red-700 transition">
+                            <i class="fas fa-paper-plane mr-2"></i> Simpan ke MONITORING VALIDASI V2
                         </button>
                     </div>
-
                 </form>
+            </main>
+
+            <!-- VIEW 2: DASHBOARD MONITORING VALIDASI V2 -->
+            <main id="dashboard-view" class="hidden flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
+                <!-- Stat Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold uppercase text-slate-400">Total Validasi</div>
+                        <div id="stat-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+                        <div class="text-xs text-slate-500 mt-1">Data lama + data baru</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold uppercase text-slate-400">Rata-Rata Skor</div>
+                        <div id="stat-avg" class="text-2xl font-extrabold text-red-600 mt-1">0.00</div>
+                        <div class="text-xs text-slate-500 mt-1">Skala linear 1.00 - 5.00</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold uppercase text-slate-400">Outlet Tervalidasi</div>
+                        <div id="stat-outlets" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+                        <div class="text-xs text-slate-500 mt-1">Outlet unik tercatat</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="text-xs font-bold uppercase text-slate-400">Crew Tervalidasi</div>
+                        <div id="stat-crews" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+                        <div class="text-xs text-slate-500 mt-1">Peserta unik</div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
+                    <div class="flex-1">
+                        <input type="text" id="filter-search" oninput="renderDashboardTable()" placeholder="Cari nama crew, validator, atau outlet..."
+                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 outline-none">
+                    </div>
+                    <select id="filter-module" onchange="renderDashboardTable()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-red-500 outline-none">
+                        <option value="ALL">Semua Modul / Materi</option>
+                        <option value="kasir">Six Step Kasir</option>
+                        <option value="nasi">SOP Nasi</option>
+                        <option value="sambal">SOP Sambal & Gangnam</option>
+                        <option value="ayam">SOP Ayam</option>
+                        <option value="admin">Administrasi Outlet</option>
+                        <option value="lainnya">Data Lama / Lainnya</option>
+                    </select>
+                </div>
+
+                <!-- Table -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                        <h3 class="font-bold text-slate-800 text-sm sm:text-base">
+                            <i class="fas fa-table text-red-600 mr-2"></i>Riwayat Data Tab MONITORING VALIDASI V2
+                        </h3>
+                        <span id="dashboard-status" class="text-xs text-slate-500">Memuat data...</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead class="bg-slate-50 text-slate-600 uppercase text-[11px] font-bold border-b">
+                                <tr>
+                                    <th class="py-3 px-4">Tanggal</th>
+                                    <th class="py-3 px-4">Modul</th>
+                                    <th class="py-3 px-4">Crew / Trainee</th>
+                                    <th class="py-3 px-4">Outlet</th>
+                                    <th class="py-3 px-4">Validator</th>
+                                    <th class="py-3 px-4 text-center">Val Ke-</th>
+                                    <th class="py-3 px-4 text-right">Rata-Rata</th>
+                                    <th class="py-3 px-4">Predikat</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-table-body" class="divide-y divide-slate-100">
+                                <tr>
+                                    <td colspan="8" class="py-8 text-center text-slate-400">Memuat data dari MONITORING VALIDASI V2...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </main>
         </div>
     </div>
@@ -152,7 +240,7 @@
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
             <div class="flex justify-between items-center border-b pb-3 mb-4">
                 <h3 class="text-lg font-bold text-slate-900">Keterangan Level Penilaian</h3>
-                <button onclick="closeLevelModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-xl"></i></button>
+                <button type="button" onclick="closeLevelModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-xl"></i></button>
             </div>
             <div class="space-y-3 text-sm text-slate-700">
                 <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-red-500">
@@ -176,7 +264,7 @@
                     <p class="mt-0.5 text-xs">Memiliki kemampuan di atas norma, berperan sebagai penasihat, serta mampu membimbing dan menjadi teladan bagi rekan kerja lainnya.</p>
                 </div>
             </div>
-            <button onclick="closeLevelModal()" class="mt-5 w-full py-2.5 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800">Tutup</button>
+            <button type="button" onclick="closeLevelModal()" class="mt-5 w-full py-2.5 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800">Tutup</button>
         </div>
     </div>
 
@@ -184,21 +272,23 @@
     <div id="result-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] flex flex-col">
             <div class="flex justify-between items-center border-b pb-3 mb-4">
-                <h3 class="text-lg font-bold text-emerald-700"><i class="fas fa-check-circle mr-2"></i>Validasi Berhasil Direkap</h3>
-                <button onclick="closeResultModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-xl"></i></button>
+                <h3 id="result-modal-title" class="text-lg font-bold text-emerald-700"><i class="fas fa-check-circle mr-2"></i>Validasi Berhasil Direkap</h3>
+                <button type="button" onclick="closeResultModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-xl"></i></button>
             </div>
             <div id="result-summary" class="overflow-y-auto space-y-3 text-sm bg-slate-50 p-4 rounded-xl border font-mono text-xs whitespace-pre-wrap"></div>
             <div class="mt-5 flex gap-3">
-                <button onclick="copyResultText()" class="flex-1 py-2.5 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700">
-                    <i class="fas fa-copy mr-1"></i> Salin Hasil (WhatsApp/Sheet)
+                <button type="button" onclick="copyResultText()" class="flex-1 py-2.5 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700">
+                    <i class="fas fa-copy mr-1"></i> Salin Hasil (WhatsApp)
                 </button>
-                <button onclick="closeResultModal()" class="px-5 py-2.5 bg-slate-200 text-slate-800 rounded-xl font-semibold hover:bg-slate-300">Tutup</button>
+                <button type="button" onclick="closeResultModal()" class="px-5 py-2.5 bg-slate-200 text-slate-800 rounded-xl font-semibold hover:bg-slate-300">Tutup</button>
             </div>
         </div>
     </div>
 
     <script>
-        // DAFTAR OUTLET LENGKAP DARI PDF
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwfHMaPOU4uzDORvZ8uHDz3nODCi7CxRgUIMfN-qRp0f8ru0wCG3ctuJgeGzHQgkFlS/exec";
+        const TARGET_TAB = "MONITORING VALIDASI V2";
+
         const OUTLETS = [
             "1. G.cibugel, tanggerang", "2. G. Kalisuren, Bogor", "3. G. Raya, Panyileukan, Bandung",
             "G. Srogo, Kendal", "G. Wedarijaksa, Pati", "G. Kembangarum, Semarang", "G. Bawu Batealit, Jepara",
@@ -259,7 +349,6 @@
             "G. Rambigudam, Jember", "G. Gadingmangu, Jombang", "G. Loceret, Nganjuk"
         ];
 
-        // DATA 5 PDF MATERI VALIDASI
         const MODULES = [
             {
                 id: "kasir",
@@ -372,47 +461,81 @@
             }
         ];
 
+        let activeView = "form"; // "form" | "dashboard"
         let currentModuleIndex = 0;
+        let dashboardRecords = [];
 
-        // INITIALIZE APP
         document.addEventListener("DOMContentLoaded", () => {
             renderSidebar();
             loadModule(0);
+            fetchDashboardData(false);
         });
 
-        // RENDER SIDEBAR MENU
         function renderSidebar() {
+            const dashBtn = document.getElementById("nav-btn-dashboard");
+            if (activeView === "dashboard") {
+                dashBtn.className = "w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all bg-amber-500 text-slate-950 shadow-md";
+                dashBtn.querySelector("div.w-8").className = "w-8 h-8 rounded-lg flex items-center justify-center bg-amber-600 text-white";
+            } else {
+                dashBtn.className = "w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white";
+                dashBtn.querySelector("div.w-8").className = "w-8 h-8 rounded-lg flex items-center justify-center bg-slate-800 text-amber-400";
+            }
+
             const navMenu = document.getElementById("nav-menu");
-            navMenu.innerHTML = MODULES.map((mod, idx) => `
-                <button type="button" onclick="loadModule(${idx})" id="nav-btn-${idx}"
-                    class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all ${idx === currentModuleIndex ? 'bg-red-600 text-white shadow-md' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}">
-                    <div class="w-8 h-8 rounded-lg flex items-center justify-center ${idx === currentModuleIndex ? 'bg-red-700 text-white' : 'bg-slate-800 text-slate-400'}">
-                        <i class="fas ${mod.icon}"></i>
-                    </div>
-                    <div class="flex-1 truncate">
-                        <div class="truncate font-semibold">${mod.shortTitle}</div>
-                        <div class="text-[11px] opacity-75">${mod.questions.length} Pertanyaan</div>
-                    </div>
-                </button>
-            `).join("");
+            navMenu.innerHTML = MODULES.map((mod, idx) => {
+                const isSelected = activeView === "form" && idx === currentModuleIndex;
+                return `
+                    <button type="button" onclick="loadModule(${idx})" id="nav-btn-${idx}"
+                        class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all ${isSelected ? 'bg-red-600 text-white shadow-md' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center ${isSelected ? 'bg-red-700 text-white' : 'bg-slate-800 text-slate-400'}">
+                            <i class="fas ${mod.icon}"></i>
+                        </div>
+                        <div class="flex-1 truncate">
+                            <div class="truncate font-semibold">${mod.shortTitle}</div>
+                            <div class="text-[11px] opacity-75">${mod.questions.length} Pertanyaan</div>
+                        </div>
+                    </button>
+                `;
+            }).join("");
         }
 
-        // LOAD SELECTED MODULE
+        function openDashboard() {
+            activeView = "dashboard";
+            renderSidebar();
+
+            document.getElementById("badge-category").textContent = TARGET_TAB;
+            document.getElementById("badge-category").className = "text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800";
+            document.getElementById("form-title").textContent = "DASHBOARD MONITORING VALIDASI";
+
+            document.getElementById("live-score-box").classList.add("hidden");
+            document.getElementById("dashboard-header-actions").classList.remove("hidden");
+            document.getElementById("form-view").classList.add("hidden");
+            document.getElementById("dashboard-view").classList.remove("hidden");
+
+            closeMobileSidebar();
+            fetchDashboardData(false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
         function loadModule(index) {
+            activeView = "form";
             currentModuleIndex = index;
             const mod = MODULES[index];
 
-            // Update active state in sidebar
             renderSidebar();
 
-            // Update Header
             document.getElementById("badge-category").textContent = mod.badge;
+            document.getElementById("badge-category").className = "text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-100 text-red-700";
             document.getElementById("form-title").textContent = mod.title;
             document.getElementById("question-count").textContent = `${mod.questions.length} Soal (${mod.pointsPerQuestion} Poin/Soal)`;
 
-            // Render Identity Fields
-            const outletOptions = OUTLETS.map(o => `<option value="${o}">${o}</option>`).join("");
-            
+            document.getElementById("live-score-box").classList.remove("hidden");
+            document.getElementById("dashboard-header-actions").classList.add("hidden");
+            document.getElementById("dashboard-view").classList.add("hidden");
+            document.getElementById("form-view").classList.remove("hidden");
+
+            const outletOptions = OUTLETS.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
+
             let identityHTML = `
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase mb-1">1. Email Validator <span class="text-red-600">*</span></label>
@@ -488,24 +611,21 @@
 
             document.getElementById("identity-fields").innerHTML = identityHTML;
 
-            // Render Questions with Linear Scale 1 - 5
             const questionsContainer = document.getElementById("questions-container");
             questionsContainer.innerHTML = mod.questions.map((q, qIdx) => `
                 <div class="${qIdx > 0 ? 'pt-6' : ''}">
                     <div class="flex justify-between items-start gap-4 mb-4">
                         <p class="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed">
-                            ${q} <span class="text-red-600">*</span>
+                            ${escapeHtml(q)} <span class="text-red-600">*</span>
                         </p>
                         <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-500">
                             ${mod.pointsPerQuestion} poin
                         </span>
                     </div>
 
-                    <!-- Linear Scale Component -->
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
                         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 max-w-lg mx-auto">
                             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">1 (Pemula)</span>
-                            
                             <div class="flex items-center justify-center gap-3 sm:gap-5 linear-radio">
                                 ${[1, 2, 3, 4, 5].map(val => `
                                     <div>
@@ -514,7 +634,6 @@
                                     </div>
                                 `).join("")}
                             </div>
-
                             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">5 (Ahli)</span>
                         </div>
                     </div>
@@ -522,16 +641,10 @@
             `).join("");
 
             calculateLiveScore();
-
-            // Close mobile sidebar after click
-            if (window.innerWidth < 1024) {
-                document.getElementById("sidebar").classList.add("-translate-x-full");
-                document.getElementById("sidebar-backdrop").classList.add("hidden");
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            closeMobileSidebar();
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        // CALCULATE LIVE AVERAGE SCORE
         function calculateLiveScore() {
             const mod = MODULES[currentModuleIndex];
             let total = 0;
@@ -540,7 +653,7 @@
             mod.questions.forEach((_, idx) => {
                 const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
                 if (selected) {
-                    total += parseInt(selected.value);
+                    total += parseInt(selected.value, 10);
                     answered++;
                 }
             });
@@ -549,38 +662,84 @@
             document.getElementById("avg-score").textContent = avg;
         }
 
-        // HANDLE FORM SUBMISSION
-        function handleFormSubmit(e) {
+        function getPredikat(avgScore) {
+            const n = parseFloat(avgScore);
+            if (n >= 4.5) return "Ahli (Panglima)";
+            if (n >= 3.5) return "Mahir (Komandan)";
+            if (n >= 2.5) return "Terampil (Petarung)";
+            if (n >= 1.5) return "Dasar (Pejuang)";
+            return "Pemula (Pasukan)";
+        }
+
+        async function handleFormSubmit(e) {
             e.preventDefault();
             const mod = MODULES[currentModuleIndex];
             const formData = new FormData(e.target);
+            const submitBtn = document.getElementById("submit-btn");
 
+            const scores = [];
+            const detailLines = [];
             let totalScore = 0;
-            let detailLines = [];
 
-            mod.questions.forEach((q, idx) => {
-                const val = parseInt(formData.get(`q_${idx}`));
+            mod.questions.forEach((_, idx) => {
+                const val = parseInt(formData.get(`q_${idx}`), 10);
+                scores.push(val);
                 totalScore += val;
                 detailLines.push(`Soal ${idx + 1}: Level ${val}/5`);
             });
 
-            const avgScore = (totalScore / mod.questions.length).toFixed(2);
-            const predikat = avgScore >= 4.5 ? "Ahli (Panglima)" :
-                             avgScore >= 3.5 ? "Mahir (Komandan)" :
-                             avgScore >= 2.5 ? "Terampil (Petarung)" :
-                             avgScore >= 1.5 ? "Dasar (Pejuang)" : "Pemula (Pasukan)";
+            const avgScore = Number((totalScore / mod.questions.length).toFixed(2));
+            const predikat = getPredikat(avgScore);
 
-            const summaryText = 
+            const payload = {
+                module_id: mod.id,
+                module_title: mod.title,
+                validator_email: formData.get("validator_email"),
+                crew_name: formData.get("crew_name"),
+                crew_email: formData.get("crew_email"),
+                validator_name: formData.get("validator_name"),
+                validator_role: formData.get("validator_role"),
+                outlet: formData.get("outlet"),
+                training_date: formData.get("training_date"),
+                validasi_ke: formData.get("validasi_ke"),
+                training_floor: mod.hasTrainingFloor ? formData.get("training_floor") : "-",
+                total_score: totalScore,
+                avg_score: avgScore,
+                predikat: predikat,
+                scores: scores
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i> Menyimpan ke ${TARGET_TAB}...`;
+
+            let sheetStatusText = `Terkirim ke tab ${TARGET_TAB}`;
+            try {
+                await fetch(APPS_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                fetchDashboardData(false);
+            } catch (err) {
+                sheetStatusText = "Gagal mengirim ke spreadsheet (cek koneksi/URL exec)";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fas fa-paper-plane mr-2"></i> Simpan ke ${TARGET_TAB}`;
+            }
+
+            const summaryText =
 `📋 *HASIL ${mod.title}*
+🗂️ *Sheet Tab : ${TARGET_TAB}* (${sheetStatusText})
 --------------------------------------
-• Nama Crew     : ${formData.get("crew_name")}
-• Email Crew    : ${formData.get("crew_email")}
-• Outlet        : ${formData.get("outlet")}
-• Validator     : ${formData.get("validator_name")} (${formData.get("validator_role")})
-• Tanggal       : ${formData.get("training_date")}
-• Validasi Ke-  : ${formData.get("validasi_ke")}
-${mod.hasTrainingFloor ? `• Floor         : ${formData.get("training_floor")}\n` : ""}--------------------------------------
-📊 *SKOR RATA-RATA : ${avgScore} / 5.00*
+• Nama Crew     : ${payload.crew_name}
+• Email Crew    : ${payload.crew_email}
+• Outlet        : ${payload.outlet}
+• Validator     : ${payload.validator_name} (${payload.validator_role})
+• Tanggal       : ${payload.training_date}
+• Validasi Ke-  : ${payload.validasi_ke}
+${mod.hasTrainingFloor ? `• Floor         : ${payload.training_floor}\n` : ""}--------------------------------------
+📊 *SKOR RATA-RATA : ${avgScore.toFixed(2)} / 5.00*
 🏅 *PREDIKAT       : ${predikat}*
 --------------------------------------
 Rincian Nilai:
@@ -590,6 +749,97 @@ ${detailLines.join("\n")}`;
             document.getElementById("result-modal").classList.remove("hidden");
         }
 
+        async function fetchDashboardData(showSpin) {
+            const statusEl = document.getElementById("dashboard-status");
+            const iconEl = document.getElementById("refresh-icon");
+            if (showSpin && iconEl) iconEl.classList.add("fa-spin");
+            if (statusEl) statusEl.textContent = `Sinkronisasi ${TARGET_TAB}...`;
+
+            try {
+                const res = await fetch(`${APPS_SCRIPT_URL}?action=list&t=${Date.now()}`);
+                const data = await res.json();
+
+                if (data && data.status === "success" && Array.isArray(data.records)) {
+                    dashboardRecords = data.records;
+                    updateDashboardStats(dashboardRecords);
+                    renderDashboardTable();
+                    if (statusEl) {
+                        statusEl.textContent = `${dashboardRecords.length} data tersinkronisasi (${TARGET_TAB})`;
+                    }
+                } else {
+                    if (statusEl) statusEl.textContent = data.message || "Tidak ada data.";
+                }
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.textContent = "Data dashboard belum dapat dimuat (pastikan doGet di Apps Script sudah di-deploy sebagai Web App Anyone).";
+                }
+            } finally {
+                if (iconEl) iconEl.classList.remove("fa-spin");
+            }
+        }
+
+        function updateDashboardStats(records) {
+            document.getElementById("stat-total").textContent = records.length;
+
+            const validScores = records
+                .map(r => Number(r.avg_score))
+                .filter(n => !isNaN(n) && n > 0);
+
+            const avgAll = validScores.length
+                ? (validScores.reduce((a, b) => a + b, 0) / validScores.length).toFixed(2)
+                : "0.00";
+            document.getElementById("stat-avg").textContent = avgAll;
+
+            const uniqueOutlets = new Set(records.map(r => (r.outlet || "").trim()).filter(Boolean));
+            document.getElementById("stat-outlets").textContent = uniqueOutlets.size;
+
+            const uniqueCrews = new Set(records.map(r => (r.crew_name || "").trim().toLowerCase()).filter(Boolean));
+            document.getElementById("stat-crews").textContent = uniqueCrews.size;
+        }
+
+        function renderDashboardTable() {
+            const tbody = document.getElementById("dashboard-table-body");
+            const search = (document.getElementById("filter-search")?.value || "").toLowerCase().trim();
+            const modFilter = document.getElementById("filter-module")?.value || "ALL";
+
+            const filtered = dashboardRecords.filter(r => {
+                const matchMod = modFilter === "ALL" || (r.module_id || "lainnya") === modFilter;
+                const hay = `${r.crew_name || ""} ${r.validator_name || ""} ${r.outlet || ""} ${r.module_title || ""}`.toLowerCase();
+                const matchSearch = !search || hay.includes(search);
+                return matchMod && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="py-8 text-center text-slate-400">Belum ada data yang sesuai filter pada ${TARGET_TAB}.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.slice(0, 100).map(r => {
+                const scoreNum = Number(r.avg_score);
+                const scoreDisplay = !isNaN(scoreNum) && scoreNum > 0 ? scoreNum.toFixed(2) : "-";
+                const pred = r.predikat || (!isNaN(scoreNum) && scoreNum > 0 ? getPredikat(scoreNum) : "-");
+
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3 px-4 whitespace-nowrap text-slate-600">${escapeHtml(r.training_date || "-")}</td>
+                        <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(r.module_title || "-")}</td>
+                        <td class="py-3 px-4 font-medium text-slate-900">${escapeHtml(r.crew_name || "-")}</td>
+                        <td class="py-3 px-4 text-slate-600">${escapeHtml(r.outlet || "-")}</td>
+                        <td class="py-3 px-4 text-slate-600">${escapeHtml(r.validator_name || "-")}</td>
+                        <td class="py-3 px-4 text-center">${escapeHtml(String(r.validasi_ke || "-"))}</td>
+                        <td class="py-3 px-4 text-right font-extrabold text-red-600">${scoreDisplay}</td>
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${escapeHtml(pred)}</span>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
         function resetCurrentForm() {
             if (confirm("Reset semua jawaban pada modul ini?")) {
                 document.getElementById("validation-form").reset();
@@ -597,11 +847,18 @@ ${detailLines.join("\n")}`;
             }
         }
 
-        // MODAL & SIDEBAR CONTROLS
         function toggleSidebar() {
             document.getElementById("sidebar").classList.toggle("-translate-x-full");
             document.getElementById("sidebar-backdrop").classList.toggle("hidden");
         }
+
+        function closeMobileSidebar() {
+            if (window.innerWidth < 1024) {
+                document.getElementById("sidebar").classList.add("-translate-x-full");
+                document.getElementById("sidebar-backdrop").classList.add("hidden");
+            }
+        }
+
         function openLevelModal() { document.getElementById("level-modal").classList.remove("hidden"); }
         function closeLevelModal() { document.getElementById("level-modal").classList.add("hidden"); }
         function closeResultModal() { document.getElementById("result-modal").classList.add("hidden"); }
@@ -611,6 +868,15 @@ ${detailLines.join("\n")}`;
             navigator.clipboard.writeText(text).then(() => {
                 alert("Rekap hasil validasi berhasil disalin ke clipboard!");
             });
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
     </script>
 </body>
