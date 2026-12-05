@@ -233,7 +233,7 @@ const LEVELS=[
  {n:4,c:"#3b82f6",e:"⭐",t:"Mahir (Komandan)",d:"Konsisten bekerja sesuai norma, memiliki pengalaman yang memadai, mampu bertindak sebagai pemecah masalah, serta dapat mengajarkan pengetahuan kepada orang lain."},
  {n:5,c:"#10b981",e:"👑",t:"Ahli (Panglima)",d:"Memiliki kemampuan di atas norma, berperan sebagai penasihat, serta mampu membimbing dan menjadi teladan bagi rekan kerja lainnya."}
 ];
-const VMETA={1:"SOP Station",2:"Inisiatif",3:"Cekatan",4:"Cepat"};
+const VMETA={1:"SOP Station",2:"Inisiatif"};
 
 const OUTLETS = [
   "G. EXPRESS NGABLAK, SEMARANG",
@@ -1661,48 +1661,7 @@ const MODULES=[
   "Bagaimana Crew berinisiatif mencari solusi jika ada kendala dalam proses closing.",
   "Apakah Crew membantu membersihkan area outlet setelah outlet tutup.",
   "Bagaimana Crew melaporkan hasil penjualan , Administrasi dan kondisi outlet kepada Leader dengan tepat waktu"]},
- {id:"cekatan",validasi:3,short:"Cekatan",icon:"fa-person-running",badge:"Validasi Ke-3 • Minggu Ke-3",title:"PENILAIAN MINGGU KE-3 CEKATAN",sect:"Penilaian Cekatan Crew • Minggu Ke-3",desc:"Menilai kesigapan crew menghadapi situasi grand opening, antrean panjang, dan kendala mendadak.",pts:5,floor:false,questions:[
-  "Bagaimana crew menyikapi situasi ketika stok bahan baku hampir habis di tengah grand opening?",
-  "Bagaimana crew bertindak ketika melihat antrean panjang dan pelanggan mulai tidak sabar?",
-  "Apa tindakan crew jika spanduk promosi grand opening terpasang tidak rapi atau belum terpasang?",
-  "Apa tindakan yang perlu dilakukan crew jika sedang menggoreng ayam tetapi customer datang",
-  "Bagaimana crew menanggapi pelanggan yang mengeluh karena pesanan tidak sesuai?",
-  "Bagaimana crew memastikan area display agar tidak putus produk selama grand opening?",
-  "Bagaimana crew mengantisipasi kemungkinan kendala sebelum acara grand opening dimulai? semisal air kran tidak berfungsi dengan baik",
-  "Bagaimana crew menanggapi peluang untuk meningkatkan penjualan dengan upselling produk tertentu?",
-  "Bagaimana crew membantu menciptakan suasana positif di tim saat grand opening berlangsung?",
-  "Jika melihat potensi bahaya di area dapur atau pelayanan (misalnya lantai licin), apa tindakan crew?",
-  "Bagaimana crew mengatur waktu agar semua tugas terselesaikan walau kondisi outlet ramai?",
-  "Saat menerima tugas tambahan mendadak selama grand opening, bagaimana respon crew?",
-  "Apa tindakan crew jika bahan baku belum datang secara full dan sebagian belum tersedia?",
-  "Apa tindakan crew jika pelanggan bertanya tentang pembelian e-commerce yang belum tersedia?",
-  "Apa tindakan crew jika stok lunch box untuk estimasi beberapa hari grand opening sudah tidak mencukupi",
-  "Apa tindakan crew jika area rombong terlihat tidak rapi dan kotor",
-  "Apa tindakan crew jika estimasi bahan baku di outlet sudah tidak tercukupi pada shift 2/berikutnya",
-  "Apa tindakan crew jika sampah sudah menumpuk namun petugas kebersihan belum mengambil",
-  "Apa tindakan crew jika thawingan lupa untuk di update",
-  "Apa tindakan crew jika customer melakukan complaint terhadap pesanan"]},
- {id:"cepat",validasi:4,short:"Cepat",icon:"fa-gauge-high",badge:"Validasi Ke-4 • Minggu Ke-4",title:"PENILAIAN MINGGU KE-4 CEPAT",sect:"Penilaian Cepat Crew • Minggu Ke-4",desc:"Menilai kecepatan crew melayani, tetap akurat dan higienis, terutama saat outlet ramai.",pts:5,floor:false,questions:[
-  "Ketika pelanggan datang bersamaan dan antre panjang, bagaimana Crew mengatur pelayanan agar tetap cepat?",
-  "Bagaimana reaksi Crew saat ada pesanan yang salah input di sistem kasir?",
-  "Jika teman anda meminta bantuan mendadak di area lain (misalnya dapur atau kasir), bagaimana respon Anda?",
-  "Ketika bahan baku baru datang di tengah jam sibuk, bagaimana Crew membantu agar proses bongkar dan simpan cepat selesai?",
-  "Bagaimana Crew bertindak jika customer memesan banyak menu sekaligus dan waktu penyajian terbatas?",
-  "Saat pelanggan menanyakan menu yang belum Crew hafal, bagaimana Crew merespons dengan cepat tanpa membuat pelanggan menunggu lama?",
-  "Bagaimana Crew menyikapi kondisi saat sistem POS atau ESB kasir mengalami gangguan di jam ramai?",
-  "Jika melihat rekan kerja terlambat menyiapkan pesanan pelanggan, apa yang Crew lakukan?",
-  "Bagaimana Crew mengatur prioritas kerja saat harus melayani pelanggan, menyiapkan pesanan, dan menjaga kebersihan area sekaligus?",
-  "Apa yang Crew lakukan ketika pelanggan meminta tambahan sambal atau topping secara mendadak setelah pesanan hampir selesai?",
-  "Ketika ada promo mendadak dari atasan, bagaimana Crew menyesuaikan pelayanan agar tidak mengganggu kecepatan kerja?",
-  "Jika ada pelanggan yang meminta pesanan cepat karena terburu waktu, bagaimana Crew menanganinya?",
-  "Bagaimana Crew bertindak jika alat masak atau alat saji yang dibutuhkan rusak saat jam operasional?",
-  "Saat melihat antrean di kasir mulai menumpuk, apa langkah cepat yang Crew ambil untuk membantu kelancaran operasional?",
-  "Bagaimana Crew memastikan pesanan customer disiapkan dengan cepat namun tetap akurat dan higienis?",
-  "Jika supervisor meminta Crew memeriksa stok bahan saat outlet sedang ramai, bagaimana Anda melakukannya tanpa mengganggu layanan?",
-  "Ketika customer memesan ulang menu yang sama, bagaimana Crew memastikan proses penyajian lebih cepat dari sebelumnya?",
-  "Bagaimana Crew bereaksi terhadap perubahan shift mendadak karena kekurangan personel?",
-  "Saat melihat customer menunggu lama tetapi pesanan belum siap, apa tindakan cepat yang Crew lakukan?",
-  "Apakah Crew Berinisiatif Mengerjakan Pekerjaan Yang Terbengkalai Walau Lambat Atau Acuh Terhadap Tugas Yang Ada"]}
+
 ];
 
 const MONTHS_ID=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
@@ -1795,7 +1754,7 @@ function filterOutletOptions(inputEl){
 }
 function renderSidebar(){
  let h=`<button type="button" onclick="openDashboard()" class="nav ${activeView==="dashboard"?"on":""}"><i class="fas fa-chart-line"></i><span>Dashboard<small>Nilai per materi & rata-rata</small></span></button>`;
- [1,2,3,4].forEach(v=>{
+ [1,2].forEach(v=>{
   h+=`<p class="nav-h">Validasi Ke-${v} · ${VMETA[v]}</p>`;
   MODULES.forEach((m,i)=>{
    if(m.validasi===v){
@@ -1811,7 +1770,7 @@ function renderModule(idx){
  $("badge-category").textContent=m.badge;$("form-title").textContent=m.title;$("hero-desc").textContent=m.desc;
  $("hero-img").src="geprekin-aja-trainer-v2.png";
  $("hero-chips").innerHTML=[`${m.questions.length} soal`,`${m.pts} poin / soal`,"Skala 1 – 5"].map(t=>`<span class="chip">${t}</span>`).join("");
- $("vstepper").innerHTML=[1,2,3,4].map(v=>`<button type="button" onclick="selectValidasi(${v})" class="vpill ${v===m.validasi?"on":""}"><b>Ke-${v}</b><small>${VMETA[v]}</small></button>`).join("");
+ $("vstepper").innerHTML=[1,2].map(v=>`<button type="button" onclick="selectValidasi(${v})" class="vpill ${v===m.validasi?"on":""}"><b>Ke-${v}</b><small>${VMETA[v]}</small></button>`).join("");
  const sibs=MODULES.map((x,i)=>[x,i]).filter(a=>a[0].validasi===m.validasi);
  $("modchips").innerHTML=sibs.length>1?sibs.map(([x,i])=>`<button type="button" onclick="goModule(${i})" class="mchip ${i===idx?"on":""}"><i class="fas ${x.icon} mr-1"></i>${x.short}</button>`).join(""):"";
  $("crumb").innerHTML=`Validasi Ke-${m.validasi} <i class="fas fa-chevron-right text-[10px] mx-1"></i> <span class="text-red-600">${m.short}</span>`;
@@ -1840,7 +1799,7 @@ function renderModule(idx){
   +fld("5. Jabatan Buddy's / Validator",`<select name="validator_role" required class="inp"><option value="">-- Pilih Jabatan --</option><option value="TRAINER">TRAINER</option><option value="LEADER">LEADER</option></select>`)
   +outletField
   +fld("7. Tanggal Training / Validasi",`<input type="date" name="training_date" required class="inp">`)
-  +fld("8. Validasi Ke-",`<div class="flex gap-2 mt-1">${[1,2,3,4].map(n=>`<label class="flex-1 cursor-pointer"><input type="radio" name="validasi_ke" value="${n}" ${n===m.validasi?"checked":""} class="peer hidden" onchange="selectValidasi(${n})"><div class="text-center py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold transition hover:-translate-y-0.5 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900">Ke-${n}</div></label>`).join("")}</div>`);
+  +fld("8. Validasi Ke-",`<div class="flex gap-2 mt-1">${[1,2].map(n=>`<label class="flex-1 cursor-pointer"><input type="radio" name="validasi_ke" value="${n}" ${n===m.validasi?"checked":""} class="peer hidden" onchange="selectValidasi(${n})"><div class="text-center py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold transition hover:-translate-y-0.5 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900">Ke-${n}</div></label>`).join("")}</div>`);
  if(m.floor)h=`<div class="md:col-span-2 bg-amber-50 p-4 rounded-2xl border border-amber-200"><label class="lbl !text-amber-900">Training Floor <span class="text-red-600">*</span></label><div class="flex flex-wrap gap-5">${["Validasi SOP","Uji Praktek"].map(x=>`<label class="flex items-center gap-2 cursor-pointer text-sm font-medium"><input type="radio" name="training_floor" value="${x}" required class="w-4 h-4"> ${x}</label>`).join("")}</div></div>`+h;
  $("identity-fields").innerHTML=h;
  const f=$("validation-form");
@@ -1916,9 +1875,9 @@ function confetti(){
 function renderDashboardView(){
  activeView="dashboard";renderSidebar();
  $("badge-category").textContent=TARGET_TAB;$("form-title").textContent="DASHBOARD MONITORING VALIDASI";
- $("hero-desc").textContent="Nilai tiap materi dari Validasi Ke-1 sampai Ke-4 beserta rata-ratanya, langsung dari spreadsheet.";
+ $("hero-desc").textContent="Nilai tiap materi dari Validasi Ke-1 sampai Ke-2 beserta rata-ratanya, langsung dari spreadsheet.";
  $("hero-img").src="geprekin_aja_wallpaper_1920x1080.png";
- $("hero-chips").innerHTML=["4 validasi",`${MODULES.length} materi`,"Sinkron Google Sheets"].map(t=>`<span class="chip">${t}</span>`).join("");
+ $("hero-chips").innerHTML=["2 validasi",`${MODULES.length} materi`,"Sinkron Google Sheets"].map(t=>`<span class="chip">${t}</span>`).join("");
  $("vstepper").innerHTML="";$("modchips").innerHTML="";
  $("crumb").innerHTML=`<i class="fas fa-chart-line text-red-600 mr-1"></i> Dashboard Monitoring`;
  $("form-view").classList.add("hidden");$("dashboard-view").classList.remove("hidden");
@@ -1958,7 +1917,7 @@ async function fetchDashboardData(spin){
 function inferId(r){
  if(MODULES.some(m=>m.id===r.module_id))return r.module_id;
  const t=String(r.module_title||"").toUpperCase();
- const k=[["KASIR","kasir"],["NASI","nasi"],["SAMBAL","sambal"],["GANGNAM","sambal"],["AYAM","ayam"],["ADMINISTRASI","admin"],["INISIATIF","inisiatif"],["CEKATAN","cekatan"],["CEPAT","cepat"]].find(a=>t.includes(a[0]));
+ const k=[["KASIR","kasir"],["NASI","nasi"],["SAMBAL","sambal"],["GANGNAM","sambal"],["AYAM","ayam"],["ADMINISTRASI","admin"],["INISIATIF","inisiatif"]].find(a=>t.includes(a[0]));
  return k?k[1]:"lainnya";
 }
 function getFilteredRecords(){
@@ -2038,7 +1997,7 @@ function renderOutletTrainerSummary(rows){
 }
 function renderGroups(rows){
  const{mod}=agg(rows);
- $("mat-groups").innerHTML=[1,2,3,4].map(v=>{
+ $("mat-groups").innerHTML=[1,2].map(v=>{
   const ms=MODULES.filter(m=>m.validasi===v),have=ms.filter(m=>mod[m.id].c);
   const ga=have.length?have.reduce((a,m)=>a+mod[m.id].s/mod[m.id].c,0)/have.length:0;
   return `<div class="card p-5 lift"><div class="flex items-center justify-between mb-4"><div><div class="text-[11px] font-bold uppercase text-slate-400">Validasi Ke-${v}</div><div class="font-extrabold text-slate-800 text-lg">${VMETA[v]}</div></div><div class="gavg sc-${lvOf(ga)}">${ga?ga.toFixed(2):"-"}<small>rata-rata</small></div></div><div class="space-y-3">${ms.map(m=>{const a=mod[m.id].c?mod[m.id].s/mod[m.id].c:0;return `<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold text-slate-700"><i class="fas ${m.icon} text-red-500 mr-1.5"></i>${m.short}</span><span class="text-slate-500"><b class="text-slate-800">${a?a.toFixed(2):"-"}</b> · ${mod[m.id].c} data</span></div><div class="bar"><i class="b-${lvOf(a)}" style="--w:${a/5*100}%"></i></div></div>`}).join("")}</div></div>`;
@@ -2046,7 +2005,7 @@ function renderGroups(rows){
 }
 function renderTable(rows){
  const{list}=agg(rows);
- $("matrix-head").innerHTML=`<tr><th rowspan="2" class="th l">Crew / Outlet</th>${[1,2,3,4].map(v=>`<th colspan="${MODULES.filter(m=>m.validasi===v).length}" class="th vg">Validasi Ke-${v}</th>`).join("")}<th rowspan="2" class="th">Rata-rata</th></tr><tr>${MODULES.map(m=>`<th class="th" title="${esc(m.title)}">${m.short}</th>`).join("")}</tr>`;
+ $("matrix-head").innerHTML=`<tr><th rowspan="2" class="th l">Crew / Outlet</th>${[1,2].map(v=>`<th colspan="${MODULES.filter(m=>m.validasi===v).length}" class="th vg">Validasi Ke-${v}</th>`).join("")}<th rowspan="2" class="th">Rata-rata</th></tr><tr>${MODULES.map(m=>`<th class="th" title="${esc(m.title)}">${m.short}</th>`).join("")}</tr>`;
  const mRows=list.map((c,i)=>({c,i}));
  $("matrix-body").innerHTML=mRows.length?mRows.map(({c,i})=>`<tr class="hover:bg-orange-50/70 transition"><td class="px-4 py-3 min-w-[190px]"><div class="font-bold text-slate-800">${["🥇 ","🥈 ","🥉 "][i]||""}${esc(c.name)}</div><div class="text-[11px] text-slate-500">${esc(c.outlet||"-")}</div></td>${MODULES.map(m=>{const s=c.by[m.id];return `<td class="px-1.5 py-2 text-center">${s?`<span class="cell sc-${lvOf(s)}">${s.toFixed(2)}</span>`:`<span class="text-slate-300">–</span>`}</td>`}).join("")}<td class="px-3 py-2 text-center"><span class="cell big sc-${lvOf(c.avg)}">${c.avg.toFixed(2)}</span><div class="text-[10px] text-slate-400 mt-0.5">${c.n}/${MODULES.length} materi</div></td></tr>`).join(""):`<tr><td colspan="${MODULES.length+2}" class="py-10 text-center text-slate-400"><i class="fas fa-inbox text-2xl block mb-2"></i>Belum ada nilai crew yang sesuai. Isi form validasi atau tekan Refresh Data.</td></tr>`;
 
@@ -2070,5 +2029,226 @@ document.addEventListener("DOMContentLoaded",()=>{
  fetchDashboardData(false);
 });
 </script>
+<style id="glass-style">
+/* GLASS THEME - Geprekin Aja. Dimuat SETELAH <style> lama, jadi cukup menimpa. */
+:root{--chili:#e11d2e;--flame:#ff6a00;--crisp:#ffb347;--leaf:#22c55e;--ink:#2a1208;
+--glass:rgba(255,255,255,.52);--glass-hi:rgba(255,255,255,.78);--edge:rgba(255,255,255,.55);
+--dark-glass:rgba(22,8,5,.52);--blur:blur(22px) saturate(1.7)}
+html{background:#1a0a05}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink)}
+h2,h3,.badge,.sec-h,.stat .text-3xl,.gavg,.card-h{font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;letter-spacing:-.01em}
+
+/* ---------- BACKGROUND: wallpaper + parallax + bara api ---------- */
+.scene{background:#1a0a05}
+.scene::before{content:"";position:absolute;inset:-4%;z-index:0;
+background:linear-gradient(180deg,rgba(26,8,3,.62),rgba(60,14,6,.38) 55%,rgba(26,8,3,.7)),url('geprekin_aja_wallpaper_1920x1080.png') center/cover;
+transform:translate(calc(var(--px,0)*-22px),calc(var(--py,0)*-14px)) scale(1.04);transition:transform .5s ease-out}
+.blob{z-index:1;mix-blend-mode:screen;opacity:.28;filter:blur(90px)}
+.ember{position:absolute;z-index:2;left:var(--x);bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;
+background:radial-gradient(circle,#fff3c4,var(--flame) 60%,transparent 70%);box-shadow:0 0 12px 2px rgba(255,140,40,.7);
+opacity:0;animation:rise var(--t) linear var(--d) infinite}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) scale(1)}10%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),-105vh) scale(.3)}}
+body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- SIDEBAR (kaca gelap) ---------- */
+.side{background:linear-gradient(180deg,rgba(30,10,6,.55),rgba(14,5,3,.8));backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+border-right:1px solid rgba(255,255,255,.14);box-shadow:inset -1px 0 0 rgba(255,180,100,.08),20px 0 50px -20px rgba(0,0,0,.6)}
+.logo-chip{box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 26px rgba(255,106,0,.55)}
+.nav{position:relative;border:1px solid transparent;overflow:hidden}
+.nav::before{content:"";position:absolute;inset:0;opacity:0;transition:.3s;background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(255,179,71,.28),transparent 70%)}
+.nav:hover::before{opacity:1}
+.nav:hover{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+.nav.on{background:linear-gradient(135deg,rgba(225,29,46,.92),rgba(255,106,0,.92));border-color:rgba(255,255,255,.35);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 26px -8px var(--flame)}
+.nav.on::after{content:"";position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:3px;background:#fff}
+
+/* ---------- HEADER ---------- */
+header.sticky{background:rgba(255,255,255,.32);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+border-bottom:1px solid var(--edge);box-shadow:0 8px 30px -18px rgba(0,0,0,.5)}
+header #crumb{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+header #crumb .text-red-600{color:var(--crisp)}
+header .lg\:hidden{color:#fff}
+.scorebox{background:rgba(20,8,5,.7);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px)}
+#live-score-box .text-slate-500{color:#ffe7cf}
+#live-score-box .bg-slate-200{background:rgba(255,255,255,.25)}
+.prog{background:linear-gradient(90deg,#22c55e,#ffd166,#ff6a00,#e11d2e);background-size:200% 100%;animation:flow 3s linear infinite;box-shadow:0 0 12px rgba(255,140,40,.8)}
+@keyframes flow{to{background-position:-200% 0}}
+
+/* ---------- HERO ---------- */
+.hero{background:linear-gradient(120deg,rgba(18,6,4,.62),rgba(60,16,8,.42));backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 30px 60px -24px rgba(0,0,0,.7),0 0 70px -30px var(--flame)}
+.hero h2{font-weight:800;text-shadow:0 4px 30px rgba(255,106,0,.35)}
+.hero-img{filter:drop-shadow(0 18px 24px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(255,120,30,.4));transform:translate(calc(var(--px,0)*10px),calc(var(--py,0)*8px))}
+.badge{box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 6px 18px -4px var(--flame)}
+.chip{backdrop-filter:blur(8px);background:rgba(255,255,255,.14)}
+.vpill{backdrop-filter:blur(10px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+.vpill.on{border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 26px -6px var(--flame)}
+
+/* ---------- KARTU KACA ---------- */
+.card{position:relative;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+border:1px solid var(--edge);border-radius:26px;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.2),0 24px 50px -24px rgba(40,8,0,.65)}
+.card::before,.q-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.65),transparent 65%)}
+.card:hover::before,.q-card:hover::before{opacity:1}
+.card-h{background:linear-gradient(90deg,rgba(24,8,5,.78),rgba(70,20,10,.62));border-bottom:1px solid rgba(255,255,255,.2)}
+.card-h.red{background:linear-gradient(90deg,rgba(225,29,46,.88),rgba(255,106,0,.82))}
+.lift:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:inset 0 1px 0 #fff,0 30px 50px -20px rgba(225,29,46,.55)}
+.stat .ic{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px -6px rgba(0,0,0,.45)}
+.sec-h{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55)}.sec-h i{color:var(--crisp)}
+
+/* ---------- FORM ---------- */
+.inp{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 2px 6px rgba(120,40,10,.08)}
+.inp:focus{background:#fff;border-color:var(--flame);box-shadow:0 0 0 4px rgba(255,106,0,.22),0 8px 22px -10px var(--flame)}
+.lbl{color:#4a2012;letter-spacing:.04em}
+.q-card{position:relative;background:rgba(255,255,255,.58);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-left:5px solid rgba(225,29,46,.35)}
+.q-card.done{border-left-color:var(--leaf);background:linear-gradient(90deg,rgba(220,252,231,.78),rgba(255,255,255,.6) 50%);box-shadow:-10px 0 24px -14px var(--leaf)}
+.lr label{background:rgba(255,255,255,.75);backdrop-filter:blur(6px);position:relative;overflow:visible}
+.lr input:checked+label{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 28%,transparent),0 10px 22px -4px var(--c)}
+.ripple{position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;pointer-events:none;animation:ring .6s ease-out forwards}
+@keyframes ring{to{transform:scale(2.4);opacity:0}}
+.q-level{font-family:'Bricolage Grotesque',sans-serif}
+
+/* ---------- TOMBOL ---------- */
+.btn-main{position:relative;overflow:hidden;background:linear-gradient(135deg,#e11d2e,#ff6a00);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 30px -8px rgba(225,29,46,.7)}
+.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s}
+.btn-main:hover::after{transform:translateX(130%)}
+.btn.bg-white{background:rgba(255,255,255,.6);backdrop-filter:blur(10px)}
+
+/* ---------- TABEL ---------- */
+.th{background:rgba(255,255,255,.45);backdrop-filter:blur(8px)}
+.th.vg{background:linear-gradient(90deg,rgba(254,202,202,.7),rgba(254,215,170,.7))}
+tbody tr{transition:background .2s,transform .2s}
+tbody tr:hover{background:rgba(255,255,255,.55)!important}
+.divide-y>*{border-color:rgba(255,255,255,.55)}
+
+/* ---------- MODAL ---------- */
+.modal{background:rgba(20,6,3,.55);backdrop-filter:blur(10px)}
+.modal>div{background:rgba(255,255,255,.72);backdrop-filter:var(--blur);border:1px solid var(--edge);box-shadow:inset 0 1px 0 #fff,0 40px 80px -20px rgba(0,0,0,.7)}
+
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(255,106,0,.55);border-radius:9px;border:2px solid transparent;background-clip:content-box}
+::selection{background:var(--flame);color:#fff}
+@media (prefers-reduced-motion:reduce){.ember,.prog{animation:none}.scene::before{transition:none;transform:scale(1.04)}}
+@supports not (backdrop-filter:blur(1px)){.card,.q-card,.side{background:rgba(255,246,238,.94)}.side{background:#1a0a05}}
+/* ===== MODE RINGAN (HP kentang): tanpa blur, tanpa animasi berat, kaca jadi semi-solid ===== */
+html.lite body{font-family:'Poppins',system-ui,sans-serif}
+html.lite *,html.lite *::before,html.lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;text-shadow:none!important}
+html.lite .blob,html.lite .ember,html.lite body::after,html.lite .hero::before,html.lite .hero::after,html.lite .card::before,html.lite .q-card::before,html.lite .nav::before{display:none!important}
+html.lite .scene::before{inset:0;transform:none;transition:none}
+html.lite .hero-img{filter:none;transform:none}
+html.lite .hero{background:linear-gradient(120deg,#2a0d07,#4a1a0c);box-shadow:none}
+html.lite .side{background:#1a0a05;box-shadow:none}
+html.lite header.sticky{background:rgba(30,10,6,.92);box-shadow:none}
+html.lite .card{background:rgba(255,250,245,.94);box-shadow:0 6px 14px -10px rgba(40,8,0,.5)}
+html.lite .q-card{background:#fff;content-visibility:auto;contain-intrinsic-size:auto 150px}
+html.lite .q-card.done{background:#ecfdf5;box-shadow:none}
+html.lite .inp{background:#fff;box-shadow:none}
+html.lite .th{background:#f8fafc}
+html.lite .modal{background:rgba(20,6,3,.78)}
+html.lite .modal>div{background:#fff}
+html.lite .lr input:checked+label{box-shadow:0 4px 10px -3px var(--c)}
+html.lite .btn-main{box-shadow:0 6px 14px -6px rgba(225,29,46,.7)}
+html.lite .btn-main::after{display:none}
+</style>
+<script id="glass-fx">
+(()=>{
+  const R=document.documentElement,Q=new URLSearchParams(location.search);
+  const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+  const touch=matchMedia('(pointer:coarse)').matches;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // ---- deteksi perangkat lemah (paksa: ?lite=1 atau ?full=1) ----
+  let lite=Q.has('full')?false:(Q.has('lite')||calm||store('gl-lite')==='1'||
+    (navigator.deviceMemory&&navigator.deviceMemory<=4)||
+    (navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4));
+  if(lite)R.classList.add('lite');
+
+  // font dekoratif hanya di mode penuh (hemat kuota & render)
+  if(!lite){
+    const l=document.createElement('link');l.rel='stylesheet';
+    l.href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
+    document.head.appendChild(l);
+  }
+
+  // ---- bara api (sedikit di HP, tidak ada di mode ringan) ----
+  const scene=document.querySelector('.scene');
+  if(scene&&!lite&&!calm){
+    const n=touch?8:22;
+    for(let i=0;i<n;i++){
+      const e=document.createElement('i');e.className='ember';
+      e.style.cssText=`--x:${Math.random()*100}%;--s:${3+Math.random()*5}px;--t:${9+Math.random()*10}s;--d:${-Math.random()*16}s;--dx:${(Math.random()-.5)*140}px`;
+      scene.appendChild(e);
+    }
+  }
+
+  // ---- spotlight + parallax (hanya desktop, di-throttle rAF) ----
+  if(!touch&&!lite&&!calm){
+    let ev=null,busy=false;
+    addEventListener('pointermove',e=>{
+      ev=e;if(busy)return;busy=true;
+      requestAnimationFrame(()=>{
+        busy=false;const t=ev.target.closest&&ev.target.closest('.card,.q-card,.nav');
+        if(t){const b=t.getBoundingClientRect();t.style.setProperty('--mx',(ev.clientX-b.left)+'px');t.style.setProperty('--my',(ev.clientY-b.top)+'px')}
+        R.style.setProperty('--px',(ev.clientX/innerWidth-.5).toFixed(3));
+        R.style.setProperty('--py',(ev.clientY/innerHeight-.5).toFixed(3));
+      });
+    },{passive:true});
+  }
+
+  // ---- ripple level 1-5 ----
+  document.addEventListener('click',e=>{
+    if(R.classList.contains('lite')||calm)return;
+    const l=e.target.closest&&e.target.closest('.lr label');if(!l)return;
+    const r=document.createElement('span');r.className='ripple';
+    r.style.color=getComputedStyle(l.parentElement).getPropertyValue('--c')||'#ff6a00';
+    l.appendChild(r);setTimeout(()=>r.remove(),650);
+  });
+
+  // ---- PATCH PERFORMA untuk script bawaan ----
+  // 1) render dashboard di-debounce (ketik di kolom cari tidak render tiap huruf)
+  if(typeof renderAll==='function'){
+    const ra=renderAll;let t;
+    window.renderAll=function(){clearTimeout(t);t=setTimeout(ra,lite?220:120)};
+  }
+  // 2) filter outlet: debounce + maksimal 120 hasil saat mengetik
+  const CAP=120;let ft;
+  window.filterOutletOptions=function(el){
+    clearTimeout(ft);
+    ft=setTimeout(()=>{
+      const q=(el.value||'').toLowerCase().trim(),sel=$('outlet-select'),info=$('outlet-search-count');
+      if(!sel)return;
+      const cur=sel.value||idBackup.outlet||'';
+      const all=q?OUTLETS.filter(o=>o.toLowerCase().includes(q)):OUTLETS;
+      const capped=q&&all.length>CAP;
+      const show=capped?all.slice(0,CAP):all.slice();
+      if(cur&&!show.includes(cur)&&OUTLETS.includes(cur))show.unshift(cur);
+      sel.innerHTML=`<option value="">-- Pilih Outlet (${all.length} tersedia) --</option>`+show.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');
+      if(cur&&show.includes(cur))sel.value=cur;
+      else if(q&&all.length===1)sel.value=all[0];
+      if(info)info.textContent=q?`${all.length} outlet cocok`+(capped?` (tampil ${CAP} pertama, ketik lebih spesifik)`:''):`${OUTLETS.length} outlet terdaftar`;
+    },lite?250:150);
+  };
+  // 3) confetti dilewati di mode ringan
+  if(typeof confetti==='function'){
+    const cf=confetti;
+    window.confetti=function(){if(!R.classList.contains('lite'))cf()};
+  }
+
+  // ---- uji kelancaran otomatis: kalau <42 fps, pindah ke mode ringan & diingat ----
+  if(!lite){
+    addEventListener('load',()=>setTimeout(()=>{
+      let n=0;const t0=performance.now();
+      (function f(t){
+        n++;
+        if(t-t0<1200)requestAnimationFrame(f);
+        else if(n/((t-t0)/1000)<42){R.classList.add('lite');store('gl-lite','1')}
+      })(t0);
+    },900));
+  }
+})();
+</script>
+
 </body>
 </html>
