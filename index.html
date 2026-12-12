@@ -107,7 +107,13 @@ body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
     </div>
     <div class="px-5 -mt-2 mb-1 text-[11px] text-orange-200 font-semibold">Sistem Validasi Crew GO</div>
     <nav id="nav-menu" class="flex-1 overflow-y-auto px-3 pb-3 space-y-1"></nav>
-    <div class="p-4 bg-white/10 m-3 rounded-2xl border border-white/10 text-xs">
+    <div class="px-3 pb-2">
+      <button id="sidebar-admin-btn" type="button" onclick="handleAdminNavClick()" class="nav border border-amber-400/30 bg-amber-500/10 hover:bg-amber-500/20">
+        <i class="fas fa-user-shield"></i>
+        <span><b id="sidebar-admin-label">Login Admin</b><small id="sidebar-admin-sub">Edit soal &amp; kelola outlet</small></span>
+      </button>
+    </div>
+    <div class="p-4 bg-white/10 m-3 mt-1 rounded-2xl border border-white/10 text-xs">
       <p class="font-bold text-amber-400 mb-2"><i class="fas fa-circle-info mr-1"></i> Panduan Skala Linear</p>
       <ul id="level-guide" class="space-y-1 text-slate-300"></ul>
       <button type="button" onclick="$('level-modal').classList.remove('hidden')" class="mt-3 w-full py-1.5 bg-white/15 hover:bg-white/25 rounded-lg font-medium transition">Lihat Detail Kriteria Level</button>
@@ -128,6 +134,7 @@ body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
         <div class="scorebox"><small>Rata-rata</small><b id="avg-score">0.00</b><span class="text-xs text-slate-400">/5</span></div>
       </div>
       <button id="refresh-btn" type="button" onclick="fetchDashboardData(true)" class="hidden btn btn-main !py-2 !px-4 text-xs sm:text-sm shrink-0"><i id="refresh-icon" class="fas fa-sync-alt mr-1"></i> Refresh Data</button>
+      <button id="header-admin-btn" type="button" onclick="handleAdminNavClick()" class="btn !py-2 !px-3.5 text-xs bg-white/80 border border-slate-200 text-slate-800 hover:bg-white shrink-0"><i class="fas fa-user-shield text-orange-600 mr-1"></i><span id="header-admin-label">Admin</span></button>
     </header>
 
     <div id="stage" class="p-4 sm:p-8 max-w-6xl w-full mx-auto">
@@ -201,6 +208,119 @@ body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
           </table></div>
         </section>
       </main>
+
+      <main id="admin-view" class="hidden space-y-6 pb-12">
+        <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="admin-tab-questions" onclick="switchAdminTab('questions')" class="btn !py-2 !px-4 text-xs sm:text-sm btn-main"><i class="fas fa-list-check mr-1.5"></i> Edit Soal &amp; Materi</button>
+            <button type="button" id="admin-tab-outlets" onclick="switchAdminTab('outlets')" class="btn !py-2 !px-4 text-xs sm:text-sm bg-white border border-slate-200 text-slate-700"><i class="fas fa-store mr-1.5"></i> Kelola Outlet</button>
+            <button type="button" id="admin-tab-settings" onclick="switchAdminTab('settings')" class="btn !py-2 !px-4 text-xs sm:text-sm bg-white border border-slate-200 text-slate-700"><i class="fas fa-gear mr-1.5"></i> Akun &amp; Backup</button>
+          </div>
+          <button type="button" onclick="logoutAdmin()" class="btn !py-2 !px-4 text-xs sm:text-sm bg-red-50 border border-red-200 text-red-700 hover:bg-red-100"><i class="fas fa-right-from-bracket mr-1.5"></i> Logout Admin</button>
+        </div>
+
+        <section id="admin-panel-questions" class="card">
+          <div class="card-h dark">
+            <span><i class="fas fa-pen-to-square text-amber-400 mr-2"></i> Editor Soal Validasi</span>
+            <span id="admin-q-count" class="pill">0 Soal</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-5">
+            <div class="grid md:grid-cols-2 gap-4 items-end">
+              <div>
+                <label class="lbl">Pilih Materi / Modul</label>
+                <select id="admin-module-select" onchange="renderAdminQuestions()" class="inp"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="lbl">Nama Pendek</label>
+                  <input type="text" id="admin-mod-short" class="inp">
+                </div>
+                <div>
+                  <label class="lbl">Poin / Soal</label>
+                  <input type="number" id="admin-mod-pts" min="1" class="inp">
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="lbl">Judul Lengkap Materi</label>
+              <input type="text" id="admin-mod-title" class="inp">
+            </div>
+
+            <div class="border-t border-slate-200 pt-4">
+              <div class="flex items-center justify-between mb-3">
+                <span class="lbl !mb-0">Daftar Soal</span>
+                <button type="button" onclick="saveAdminModuleChanges()" class="btn btn-main !py-2 !px-4 text-xs"><i class="fas fa-save mr-1.5"></i> Simpan Semua Perubahan</button>
+              </div>
+              <div id="admin-questions-list" class="space-y-3"></div>
+            </div>
+
+            <div class="bg-orange-50/80 border border-orange-200 rounded-2xl p-4 space-y-3">
+              <label class="lbl !text-orange-900">Tambah Soal Baru ke Materi Ini</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="admin-new-question" placeholder="Tulis pertanyaan soal baru..." class="inp flex-1">
+                <button type="button" onclick="addAdminQuestion()" class="btn btn-main !py-2.5 !px-5 text-xs sm:text-sm shrink-0"><i class="fas fa-plus mr-1.5"></i> Tambah Soal</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="admin-panel-outlets" class="hidden card">
+          <div class="card-h dark">
+            <span><i class="fas fa-store text-amber-400 mr-2"></i> Kelola Daftar Outlet</span>
+            <span id="admin-outlet-total" class="pill">0 Outlet</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-5">
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 space-y-2">
+              <label class="lbl !text-emerald-900">Tambah Outlet Baru</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="admin-new-outlet" placeholder="Contoh: G. EXPRESS NAMA JALAN, KOTA" class="inp flex-1">
+                <button type="button" onclick="addAdminOutlet()" class="btn btn-main !py-2.5 !px-5 text-xs sm:text-sm shrink-0"><i class="fas fa-plus mr-1.5"></i> Tambah Outlet</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+              <div class="relative w-full sm:flex-1">
+                <i class="fas fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="admin-outlet-search" oninput="renderAdminOutlets()" placeholder="Cari outlet untuk diedit atau dihapus..." class="inp !pl-9">
+              </div>
+              <span id="admin-outlet-info" class="text-xs text-slate-500 font-medium shrink-0"></span>
+            </div>
+
+            <div id="admin-outlets-list" class="space-y-2 max-h-[520px] overflow-y-auto pr-1"></div>
+          </div>
+        </section>
+
+        <section id="admin-panel-settings" class="hidden card">
+          <div class="card-h dark">
+            <span><i class="fas fa-user-gear text-amber-400 mr-2"></i> Pengaturan Akun Admin &amp; Backup</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-6">
+            <form onsubmit="saveAdminCredentials(event)" class="grid md:grid-cols-4 gap-4 items-end">
+              <div>
+                <label class="lbl">Username Baru</label>
+                <input type="text" id="admin-set-user" required class="inp">
+              </div>
+              <div>
+                <label class="lbl">Password Lama</label>
+                <input type="password" id="admin-old-pass" required placeholder="Password saat ini" class="inp">
+              </div>
+              <div>
+                <label class="lbl">Password Baru</label>
+                <input type="password" id="admin-set-pass" required minlength="4" placeholder="Minimal 4 karakter" class="inp">
+              </div>
+              <button type="submit" id="admin-save-creds-btn" class="btn btn-main !py-2.5 !px-5 text-sm"><i class="fas fa-key mr-1.5"></i> Simpan ke Sheet</button>
+            </form>
+
+            <div class="border-t border-slate-200 pt-5 flex flex-wrap gap-3 items-center justify-between">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="exportAdminConfig()" class="btn !py-2.5 !px-4 text-xs bg-slate-900 text-white"><i class="fas fa-download mr-1.5"></i> Export Config (JSON)</button>
+                <label class="btn !py-2.5 !px-4 text-xs bg-white border border-slate-300 text-slate-700 cursor-pointer"><i class="fas fa-upload mr-1.5"></i> Import Config (JSON)<input type="file" accept=".json" onchange="importAdminConfig(event)" class="hidden"></label>
+              </div>
+              <button type="button" onclick="resetAdminDefaults()" class="btn !py-2.5 !px-4 text-xs bg-red-600 text-white"><i class="fas fa-rotate-left mr-1.5"></i> Reset Semua ke Default</button>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
 </div>
@@ -220,6 +340,28 @@ body{font-family:'Poppins',system-ui,sans-serif;color:#1e293b}
   </div>
 </div></div>
 
+<div id="admin-login-modal" class="modal hidden"><div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
+  <div class="flex justify-between items-center border-b pb-3 mb-4">
+    <h3 class="text-lg font-bold text-slate-800"><i class="fas fa-user-shield text-orange-600 mr-2"></i>Login Admin</h3>
+    <button type="button" onclick="closeAdminLogin()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-xl"></i></button>
+  </div>
+  <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+    <div>
+      <label class="lbl">Username</label>
+      <input type="text" id="login-username" required placeholder="Masukkan username admin" class="inp">
+    </div>
+    <div>
+      <label class="lbl">Password</label>
+      <input type="password" id="login-password" required placeholder="Masukkan password admin" class="inp">
+    </div>
+    <p id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+    <div class="flex gap-2 pt-1">
+      <button type="button" onclick="closeAdminLogin()" class="flex-1 py-2.5 bg-slate-200 text-slate-800 rounded-xl font-semibold hover:bg-slate-300">Batal</button>
+      <button type="submit" id="login-submit-btn" class="flex-1 py-2.5 btn-main text-white rounded-xl font-semibold">Masuk</button>
+    </div>
+  </form>
+</div></div>
+
 <script>
 const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbwjOeYLC8BD9072NwxCj9pmDMTUSdDtWkqjgSPaOLiyzHKhmh6NBYGNL7zkn8Kq0O_r/exec";
 const TARGET_TAB="MONITORING VALIDASI V2";
@@ -235,7 +377,7 @@ const LEVELS=[
 ];
 const VMETA={1:"SOP Station",2:"Inisiatif"};
 
-const OUTLETS = [
+const DEFAULT_OUTLETS = [
   "G. EXPRESS NGABLAK, SEMARANG",
   "G. EXPRESS MASANGAN, SIDOARJO",
   "G. EXPRESS PILANG, SIDOARJO",
@@ -1580,7 +1722,7 @@ const OUTLETS = [
 
 const D1="Crew mendemonstrasikan langsung SOP station di depan validator, lalu dinilai dari level 1 sampai 5.";
 const SECT1="Penilaian Praktik & Pemahaman SOP";
-const MODULES=[
+const DEFAULT_MODULES=[
  {id:"kasir",validasi:1,short:"Six Step Kasir",icon:"fa-cash-register",badge:"Validasi Ke-1 • Kasir",title:"VALIDASI SIX STEP KASIR CREW GO",sect:SECT1,desc:D1,pts:10,floor:false,questions:[
   "Demonstrasikan bagaimana Anda menyapa customer yang datang",
   "Demonstrasikan cara Anda menawarkan produk promo dan upselling saat customer memesan 1 paket geprek hemat + extra nasi + extra sambal.",
@@ -1662,6 +1804,15 @@ const MODULES=[
   "Apakah Crew membantu membersihkan area outlet setelah outlet tutup.",
   "Bagaimana Crew melaporkan hasil penjualan , Administrasi dan kondisi outlet kepada Leader dengan tepat waktu"]}
 ];
+
+const ADMIN_KEYS={outlets:"geprekin_admin_outlets_v1",modules:"geprekin_admin_modules_v1",session:"geprekin_admin_session_v1",user:"geprekin_admin_user_v1"};
+const cloneData=v=>JSON.parse(JSON.stringify(v));
+function loadStored(key,fallback){
+ try{const raw=localStorage.getItem(key);if(raw){const p=JSON.parse(raw);if(Array.isArray(p)&&p.length)return p;}}catch(e){}
+ return cloneData(fallback);
+}
+let OUTLETS=loadStored(ADMIN_KEYS.outlets,DEFAULT_OUTLETS);
+let MODULES=loadStored(ADMIN_KEYS.modules,DEFAULT_MODULES);
 
 const MONTHS_ID=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 let activeView="form",cur=0,recs=[],idBackup={},swapTimer=null;
@@ -1776,7 +1927,7 @@ function renderModule(idx){
  $("sect-title").innerHTML=`<i class="fas fa-clipboard-check mr-2"></i>${m.sect}`;
  $("question-count").textContent=`${m.questions.length} Soal (${m.pts} Poin/Soal)`;
  $("submit-btn").innerHTML=`<i class="fas fa-paper-plane mr-2"></i> Simpan ke ${TARGET_TAB}`;
- $("form-view").classList.remove("hidden");$("dashboard-view").classList.add("hidden");
+ $("form-view").classList.remove("hidden");$("dashboard-view").classList.add("hidden");$("admin-view")?.classList.add("hidden");
  $("live-score-box").classList.remove("hidden");$("refresh-btn").classList.add("hidden");
 
  const fld=(l,i)=>`<div><label class="lbl">${l} <span class="text-red-600">*</span></label>${i}</div>`;
@@ -1879,7 +2030,7 @@ function renderDashboardView(){
  $("hero-chips").innerHTML=["4 validasi",`${MODULES.length} materi`,"Sinkron Google Sheets"].map(t=>`<span class="chip">${t}</span>`).join("");
  $("vstepper").innerHTML="";$("modchips").innerHTML="";
  $("crumb").innerHTML=`<i class="fas fa-chart-line text-red-600 mr-1"></i> Dashboard Monitoring`;
- $("form-view").classList.add("hidden");$("dashboard-view").classList.remove("hidden");
+ $("form-view").classList.add("hidden");$("dashboard-view").classList.remove("hidden");$("admin-view")?.classList.add("hidden");
  $("live-score-box").classList.add("hidden");$("refresh-btn").classList.remove("hidden");
  populateMonthFilter();renderAll();fetchDashboardData(false);
 }
@@ -2018,11 +2169,291 @@ function exportCSV(){
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="rekap-nilai-validasi.csv";a.click();
 }
 
+function refreshModuleFilterOptions(){
+ const sel=$("filter-module");if(!sel)return;
+ const prev=sel.value||"ALL";
+ sel.innerHTML=`<option value="ALL">Semua Materi (Riwayat)</option>`+MODULES.map(m=>`<option value="${m.id}">Ke-${m.validasi} · ${esc(m.short)}</option>`).join("")+`<option value="lainnya">Data Lama / Lainnya</option>`;
+ if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+}
+
+function getLoggedAdminUser(){
+ try{return sessionStorage.getItem(ADMIN_KEYS.user)||"admin";}catch(e){return "admin";}
+}
+function isAdminLoggedIn(){
+ try{return sessionStorage.getItem(ADMIN_KEYS.session)==="1";}catch(e){return false;}
+}
+function updateAdminUI(){
+ const on=isAdminLoggedIn();
+ const sLbl=$("sidebar-admin-label"),sSub=$("sidebar-admin-sub"),hLbl=$("header-admin-label"),sBtn=$("sidebar-admin-btn");
+ if(sLbl)sLbl.textContent=on?"Panel Admin (Aktif)":"Login Admin";
+ if(sSub)sSub.textContent=on?`Masuk: ${getLoggedAdminUser()}`:"Masuk via Spreadsheet";
+ if(hLbl)hLbl.textContent=on?"Panel Admin":"Login Admin";
+ if(sBtn)sBtn.classList.toggle("on",activeView==="admin");
+}
+function handleAdminNavClick(){
+ if(isAdminLoggedIn()){openAdminPanel();}
+ else{openAdminLogin();}
+}
+function openAdminLogin(){
+ closeSide();
+ $("login-error").classList.add("hidden");
+ $("login-username").value="";
+ $("login-password").value="";
+ $("admin-login-modal").classList.remove("hidden");
+ setTimeout(()=>$("login-username")?.focus(),60);
+}
+function closeAdminLogin(){
+ $("admin-login-modal").classList.add("hidden");
+}
+async function handleAdminLogin(e){
+ e.preventDefault();
+ const u=$("login-username").value.trim(),p=$("login-password").value;
+ const btn=$("login-submit-btn"),err=$("login-error");
+ err.classList.add("hidden");
+ btn.disabled=true;btn.innerHTML=`<i class="fas fa-spinner fa-spin mr-1"></i> Cek Sheet...`;
+ try{
+  const res=await fetch(APPS_SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"login",username:u,password:p})});
+  const d=await res.json();
+  if(d&&d.status==="success"){
+   try{sessionStorage.setItem(ADMIN_KEYS.session,"1");sessionStorage.setItem(ADMIN_KEYS.user,d.username||u);}catch(er){}
+   closeAdminLogin();
+   updateAdminUI();
+   openAdminPanel();
+  }else{
+   err.textContent=d?.message||"Username atau password admin salah.";
+   err.classList.remove("hidden");
+  }
+ }catch(ex){
+  err.textContent="Gagal menghubungi Google Spreadsheet. Pastikan Apps Script sudah di-deploy ulang (Web App, akses Anyone).";
+  err.classList.remove("hidden");
+ }finally{
+  btn.disabled=false;btn.textContent="Masuk";
+ }
+}
+function logoutAdmin(){
+ try{sessionStorage.removeItem(ADMIN_KEYS.session);sessionStorage.removeItem(ADMIN_KEYS.user);}catch(err){}
+ updateAdminUI();
+ if(activeView==="admin")swap(()=>renderModule(0));
+}
+function openAdminPanel(){
+ if(!isAdminLoggedIn()){openAdminLogin();return;}
+ if(activeView==="admin")return;
+ keepId();closeSide();swap(renderAdminView);
+}
+function renderAdminView(){
+ activeView="admin";renderSidebar();updateAdminUI();
+ $("badge-category").textContent="ADMIN MODE";
+ $("form-title").textContent="PANEL ADMIN VALIDASI";
+ $("hero-desc").textContent="Edit semua soal validasi, kelola daftar outlet (tambah & ganti nama), serta atur akun admin.";
+ $("hero-img").src="geprekin_aja_wallpaper_1920x1080.png";
+ $("hero-chips").innerHTML=[`${MODULES.length} materi`,`${OUTLETS.length} outlet`,"Tersimpan di Browser"].map(t=>`<span class="chip">${t}</span>`).join("");
+ $("vstepper").innerHTML="";$("modchips").innerHTML="";
+ $("crumb").innerHTML=`<i class="fas fa-user-shield text-red-600 mr-1"></i> Panel Admin`;
+ $("form-view").classList.add("hidden");$("dashboard-view").classList.add("hidden");$("admin-view").classList.remove("hidden");
+ $("live-score-box").classList.add("hidden");$("refresh-btn").classList.add("hidden");
+ populateAdminModuleSelect();
+ renderAdminQuestions();
+ renderAdminOutlets();
+ $("admin-set-user").value=getLoggedAdminUser();
+ $("admin-old-pass").value="";
+ $("admin-set-pass").value="";
+ switchAdminTab("questions");
+}
+function switchAdminTab(tab){
+ ["questions","outlets","settings"].forEach(t=>{
+  $("admin-panel-"+t)?.classList.toggle("hidden",t!==tab);
+  const b=$("admin-tab-"+t);
+  if(b){
+   b.classList.toggle("btn-main",t===tab);
+   b.classList.toggle("bg-white",t!==tab);
+   b.classList.toggle("border",t!==tab);
+   b.classList.toggle("border-slate-200",t!==tab);
+   b.classList.toggle("text-slate-700",t!==tab);
+  }
+ });
+}
+function saveModulesStore(){
+ try{localStorage.setItem(ADMIN_KEYS.modules,JSON.stringify(MODULES));}catch(e){}
+ renderSidebar();
+ refreshModuleFilterOptions();
+}
+function saveOutletsStore(){
+ try{localStorage.setItem(ADMIN_KEYS.outlets,JSON.stringify(OUTLETS));}catch(e){}
+ const hc=$("hero-chips");
+ if(activeView==="admin"&&hc){
+  hc.innerHTML=[`${MODULES.length} materi`,`${OUTLETS.length} outlet`,"Tersimpan di Browser"].map(t=>`<span class="chip">${t}</span>`).join("");
+ }
+}
+function populateAdminModuleSelect(){
+ const sel=$("admin-module-select");if(!sel)return;
+ const prev=sel.value;
+ sel.innerHTML=MODULES.map((m,i)=>`<option value="${i}">Validasi Ke-${m.validasi} · ${esc(m.short)} (${m.questions.length} soal)</option>`).join("");
+ if(prev!==""&&MODULES[prev])sel.value=prev;
+}
+function renderAdminQuestions(){
+ const idx=parseInt($("admin-module-select")?.value||"0",10)||0;
+ const m=MODULES[idx];if(!m)return;
+ $("admin-mod-short").value=m.short;
+ $("admin-mod-pts").value=m.pts;
+ $("admin-mod-title").value=m.title;
+ $("admin-q-count").textContent=`${m.questions.length} Soal`;
+ $("admin-questions-list").innerHTML=m.questions.map((q,qi)=>`
+  <div class="flex items-start gap-2 bg-white p-3 rounded-2xl border border-slate-200">
+   <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold grid place-items-center shrink-0 mt-1">${qi+1}</span>
+   <textarea data-qidx="${qi}" rows="2" class="inp !py-2 text-sm flex-1 admin-q-input">${esc(strip(q))}</textarea>
+   <button type="button" onclick="deleteAdminQuestion(${idx},${qi})" title="Hapus soal" class="p-2.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 shrink-0"><i class="fas fa-trash text-xs"></i></button>
+  </div>`).join("");
+}
+function saveAdminModuleChanges(){
+ const idx=parseInt($("admin-module-select")?.value||"0",10)||0;
+ const m=MODULES[idx];if(!m)return;
+ const shortVal=$("admin-mod-short").value.trim();
+ const titleVal=$("admin-mod-title").value.trim();
+ const ptsVal=parseInt($("admin-mod-pts").value,10);
+ if(shortVal)m.short=shortVal;
+ if(titleVal)m.title=titleVal;
+ if(ptsVal>0)m.pts=ptsVal;
+ const inputs=[...document.querySelectorAll(".admin-q-input")];
+ const updated=inputs.map(el=>el.value.trim()).filter(Boolean);
+ if(!updated.length){alert("Minimal harus ada 1 soal pada materi ini.");return;}
+ m.questions=updated;
+ saveModulesStore();
+ populateAdminModuleSelect();
+ $("admin-module-select").value=String(idx);
+ renderAdminQuestions();
+ alert(`Perubahan soal pada "${m.short}" berhasil disimpan!`);
+}
+function addAdminQuestion(){
+ const idx=parseInt($("admin-module-select")?.value||"0",10)||0;
+ const m=MODULES[idx];if(!m)return;
+ const inp=$("admin-new-question");
+ const txt=(inp?.value||"").trim();
+ if(!txt){alert("Tulis teks soal terlebih dahulu.");return;}
+ m.questions.push(txt);
+ inp.value="";
+ saveModulesStore();
+ populateAdminModuleSelect();
+ $("admin-module-select").value=String(idx);
+ renderAdminQuestions();
+}
+function deleteAdminQuestion(modIdx,qIdx){
+ const m=MODULES[modIdx];if(!m)return;
+ if(m.questions.length<=1){alert("Minimal harus tersisa 1 soal.");return;}
+ if(!confirm(`Hapus soal nomor ${qIdx+1} dari ${m.short}?`))return;
+ m.questions.splice(qIdx,1);
+ saveModulesStore();
+ populateAdminModuleSelect();
+ $("admin-module-select").value=String(modIdx);
+ renderAdminQuestions();
+}
+function renderAdminOutlets(){
+ const q=($("admin-outlet-search")?.value||"").toLowerCase().trim();
+ const list=$("admin-outlets-list"),tot=$("admin-outlet-total"),info=$("admin-outlet-info");
+ if(!list)return;
+ if(tot)tot.textContent=`${OUTLETS.length} Outlet`;
+ const matches=[];
+ OUTLETS.forEach((o,i)=>{if(!q||o.toLowerCase().includes(q))matches.push({o,i});});
+ const show=matches.slice(0,100);
+ if(info)info.textContent=q?`${matches.length} cocok`+(matches.length>100?" (tampil 100 pertama)":""):`Menampilkan ${show.length} dari ${OUTLETS.length} outlet (gunakan pencarian)`;
+ list.innerHTML=show.length?show.map(({o,i})=>`
+  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+   <input type="text" id="outlet-edit-${i}" value="${esc(o)}" class="inp !py-1.5 text-xs sm:text-sm flex-1">
+   <div class="flex gap-1.5 shrink-0">
+    <button type="button" onclick="renameAdminOutlet(${i})" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800"><i class="fas fa-check mr-1"></i>Simpan</button>
+    <button type="button" onclick="deleteAdminOutlet(${i})" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100"><i class="fas fa-trash"></i></button>
+   </div>
+  </div>`).join(""):`<div class="py-8 text-center text-slate-400 text-sm">Tidak ada outlet yang cocok dengan pencarian.</div>`;
+}
+function addAdminOutlet(){
+ const inp=$("admin-new-outlet");
+ const name=(inp?.value||"").trim().toUpperCase();
+ if(!name){alert("Masukkan nama outlet terlebih dahulu.");return;}
+ if(OUTLETS.some(o=>o.toUpperCase()===name)){alert("Outlet tersebut sudah ada di daftar.");return;}
+ OUTLETS.unshift(name);
+ inp.value="";
+ saveOutletsStore();
+ renderAdminOutlets();
+ alert(`Outlet "${name}" berhasil ditambahkan!`);
+}
+function renameAdminOutlet(idx){
+ const inp=$("outlet-edit-"+idx);
+ const newName=(inp?.value||"").trim();
+ if(!newName){alert("Nama outlet tidak boleh kosong.");return;}
+ OUTLETS[idx]=newName;
+ saveOutletsStore();
+ renderAdminOutlets();
+ alert("Nama outlet berhasil diperbarui!");
+}
+function deleteAdminOutlet(idx){
+ const name=OUTLETS[idx];
+ if(!confirm(`Hapus outlet "${name}" dari daftar?`))return;
+ OUTLETS.splice(idx,1);
+ saveOutletsStore();
+ renderAdminOutlets();
+}
+async function saveAdminCredentials(e){
+ e.preventDefault();
+ const newU=$("admin-set-user").value.trim(),oldP=$("admin-old-pass").value,newP=$("admin-set-pass").value;
+ if(!newU||!oldP||newP.length<4){alert("Semua kolom wajib diisi dan password baru minimal 4 karakter.");return;}
+ const btn=$("admin-save-creds-btn");
+ btn.disabled=true;btn.innerHTML=`<i class="fas fa-spinner fa-spin mr-1.5"></i> Menyimpan...`;
+ try{
+  const res=await fetch(APPS_SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"update_admin",old_username:getLoggedAdminUser(),old_password:oldP,new_username:newU,new_password:newP})});
+  const d=await res.json();
+  if(d&&d.status==="success"){
+   try{sessionStorage.setItem(ADMIN_KEYS.user,newU);}catch(er){}
+   updateAdminUI();
+   $("admin-old-pass").value="";
+   $("admin-set-pass").value="";
+   alert("Username & password admin di Spreadsheet berhasil diperbarui!");
+  }else{
+   alert(d?.message||"Gagal memperbarui login admin.");
+  }
+ }catch(err){
+  alert("Gagal menghubungi Google Spreadsheet.");
+ }finally{
+  btn.disabled=false;btn.innerHTML=`<i class="fas fa-key mr-1.5"></i> Simpan ke Sheet`;
+ }
+}
+function exportAdminConfig(){
+ const data={outlets:OUTLETS,modules:MODULES};
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ a.download="konfigurasi-validasi-geprekinaja.json";
+ a.click();
+}
+function importAdminConfig(e){
+ const file=e.target.files?.[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const d=JSON.parse(reader.result);
+   if(Array.isArray(d.outlets)&&d.outlets.length)OUTLETS=d.outlets;
+   if(Array.isArray(d.modules)&&d.modules.length)MODULES=d.modules;
+   saveOutletsStore();saveModulesStore();
+   populateAdminModuleSelect();renderAdminQuestions();renderAdminOutlets();
+   alert("Konfigurasi berhasil diimpor!");
+  }catch(err){alert("File JSON tidak valid.");}
+ };
+ reader.readAsText(file);
+ e.target.value="";
+}
+function resetAdminDefaults(){
+ if(!confirm("Kembalikan semua soal dan daftar outlet ke data bawaan awal?"))return;
+ OUTLETS=cloneData(DEFAULT_OUTLETS);
+ MODULES=cloneData(DEFAULT_MODULES);
+ try{localStorage.removeItem(ADMIN_KEYS.outlets);localStorage.removeItem(ADMIN_KEYS.modules);}catch(e){}
+ renderSidebar();refreshModuleFilterOptions();
+ populateAdminModuleSelect();renderAdminQuestions();renderAdminOutlets();
+ alert("Semua soal dan outlet telah dikembalikan ke data default.");
+}
+
 document.addEventListener("DOMContentLoaded",()=>{
  $("level-guide").innerHTML=LEVELS.map(L=>`<li><b style="color:${L.c}">${L.n}:</b> ${L.t}</li>`).join("");
  $("level-list").innerHTML=LEVELS.map(L=>`<div class="p-3 rounded-xl bg-slate-50 border-l-4" style="border-color:${L.c}"><strong>${L.e} Level ${L.n} - ${L.t}</strong><p class="mt-0.5 text-xs">${L.d}</p></div>`).join("");
- $("filter-module").innerHTML=`<option value="ALL">Semua Materi (Riwayat)</option>`+MODULES.map(m=>`<option value="${m.id}">Ke-${m.validasi} · ${m.short}</option>`).join("")+`<option value="lainnya">Data Lama / Lainnya</option>`;
+ refreshModuleFilterOptions();
  populateMonthFilter();
+ updateAdminUI();
  renderModule(0);
  $("stage")?.classList.add("stage-in");
  fetchDashboardData(false);
