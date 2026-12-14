@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Form &amp; Dashboard Validasi Crew GO — Geprekinaja</title>
-<link rel="icon" href="pt-olah-kuliner-nusantara-geprekin.png">
+<link id="app-favicon" rel="icon" href="pt-olah-kuliner-nusantara-geprekin.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,9 +24,9 @@
 }
 html { background: var(--espresso); scroll-behavior: smooth; }
 body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; color: var(--ink); overflow-x: hidden; }
-h1, h2, h3, .badge, .sec-h, .stat-num, .gavg, .card-h { font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; }
+h1, h2, h3, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-big { font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; }
+.stat-num, .gavg, .cell, .scorebox b, .cp-num { font-variant-numeric: tabular-nums; }
 
-/* Screen-reader only (menjaga aksesibilitas keyboard Tab & Arrow pada radio button) */
 .sr-only-input {
   position: absolute;
   width: 1px;
@@ -39,7 +39,7 @@ h1, h2, h3, .badge, .sec-h, .stat-num, .gavg, .card-h { font-family: 'Bricolage 
   border: 0;
 }
 
-/* Latar Tema Api & Bara (Tanpa animasi berat berlebih) */
+/* Latar Tema Api & Bara */
 .scene {
   position: fixed;
   inset: 0;
@@ -51,7 +51,7 @@ h1, h2, h3, .badge, .sec-h, .stat-num, .gavg, .card-h { font-family: 'Bricolage 
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(25,9,4,.76), rgba(58,16,6,.58) 55%, rgba(20,7,3,.88)), url('geprekin_aja_wallpaper_1920x1080.png') center/cover no-repeat;
+  background: linear-gradient(180deg, rgba(25,9,4,.76), rgba(58,16,6,.58) 55%, rgba(20,7,3,.88)), var(--wp-url, url('geprekin_aja_wallpaper_1920x1080.png')) center/cover no-repeat;
   opacity: .85;
 }
 .blob {
@@ -183,7 +183,7 @@ header.top-bar {
   transition: width .35s cubic-bezier(.2,.8,.2,1);
 }
 
-/* Hero Banner (Ergonomis + Mode Ringkas) */
+/* Hero Banner */
 .hero {
   position: relative;
   overflow: hidden;
@@ -270,7 +270,7 @@ header.top-bar {
 .stage-in { animation: stageIn .32s cubic-bezier(.2, .8, .2, 1); }
 @keyframes stageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-/* Cards (Bersih tanpa border berputar terus-menerus yang melelahkan mata) */
+/* Cards */
 .card {
   position: relative;
   background: var(--glass);
@@ -281,9 +281,7 @@ header.top-bar {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 18px 40px -20px rgba(25, 6, 0, .65);
   transition: border-color .25s, box-shadow .25s, transform .2s;
 }
-.card:focus-within {
-  border-color: rgba(255, 106, 0, .55);
-}
+.card:focus-within { border-color: rgba(255, 106, 0, .55); }
 .lift:hover {
   transform: translateY(-3px);
   border-color: rgba(255, 179, 71, .7);
@@ -356,8 +354,15 @@ header.top-bar {
   transition: border-color .2s, box-shadow .2s, background .2s;
 }
 .q-card:hover { box-shadow: 0 10px 22px -14px rgba(0, 0, 0, .22); }
+.q-card.tc-day-card {
+  border-color: #fed7aa;
+  border-left: 5px solid var(--flame);
+  background: linear-gradient(115deg, #fff7ed 0%, #ffffff 55%);
+  box-shadow: 0 10px 24px -18px rgba(234, 88, 12, .45);
+}
 .q-card.done {
   border-left-color: var(--leaf);
+  border-color: #bbf7d0;
   background: linear-gradient(90deg, #f0fdf4 0%, #ffffff 48%);
 }
 .q-card.err {
@@ -366,6 +371,24 @@ header.top-bar {
   background: linear-gradient(90deg, #fef2f2 0%, #ffffff 50%);
 }
 .ptag { font-size: .69rem; font-weight: 700; padding: .2rem .58rem; border-radius: 8px; background: #f1f5f9; color: #475569; white-space: nowrap; }
+
+.q-divider {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .35rem .15rem .1rem;
+  font-size: .69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: #9a3412;
+}
+.q-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #fed7aa, transparent);
+}
 
 .lr label {
   position: relative;
@@ -386,10 +409,7 @@ header.top-bar {
 }
 @media (min-width: 640px) { .lr label { width: 48px; height: 48px; } }
 .lr label:hover { border-color: var(--c); color: var(--c); transform: translateY(-2px); }
-.lr input:focus-visible + label {
-  outline: 3px solid var(--flame);
-  outline-offset: 3px;
-}
+.lr input:focus-visible + label { outline: 3px solid var(--flame); outline-offset: 3px; }
 .lr input:checked + label {
   background: var(--c);
   border-color: var(--c);
@@ -431,10 +451,314 @@ header.top-bar {
 .sec-h { font-weight: 800; font-size: 1.05rem; color: #fff; display: flex; align-items: center; gap: .55rem; margin-bottom: .75rem; }
 .sec-h i { color: var(--gold); }
 
-.modal { position: fixed; inset: 0; background: rgba(18, 6, 3, .68); backdrop-filter: blur(8px); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal { position: fixed; inset: 0; background: rgba(18, 6, 3, .72); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); z-index: 60; display: flex; align-items: center; justify-content: center; padding: .85rem; }
 .modal.hidden { display: none; }
-.modal > div { background: #fffcf9; border: 1px solid rgba(255,255,255,.85); animation: popModal .26s cubic-bezier(.2, .9, .3, 1.15); }
-@keyframes popModal { from { opacity: 0; transform: scale(.92) translateY(12px); } }
+.modal > div { background: #fffcf9; border: 1px solid rgba(255,255,255,.85); animation: popModal .24s cubic-bezier(.2, .9, .3, 1.12); }
+@keyframes popModal { from { opacity: 0; transform: scale(.94) translateY(12px); } }
+
+/* ==================== REDESIGN KARTU PROFIL EVALUASI CREW ==================== */
+.cp-shell {
+  background: #faf6f1 !important;
+  border: 1px solid rgba(255, 206, 154, 0.42) !important;
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+  width: 100%;
+  max-width: 46rem;
+  box-shadow: 0 30px 64px -18px rgba(15, 5, 2, .78), 0 0 0 1px rgba(255, 255, 255, .14);
+}
+.cp-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #240c05 0%, #441508 58%, #1a0803 100%);
+  color: #fff;
+  padding: 1.25rem 1.45rem 1.15rem;
+  border-bottom: 1px solid rgba(255, 179, 71, 0.25);
+  flex-shrink: 0;
+}
+.cp-hero::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -70px;
+  top: -110px;
+  background: radial-gradient(circle, rgba(255, 106, 0, .34), transparent 68%);
+  pointer-events: none;
+}
+.cp-avatar {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, var(--chili), var(--flame));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: .03em;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(255, 179, 71, .55), 0 10px 22px -8px rgba(0, 0, 0, .65);
+}
+.cp-avatar-dot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 99px;
+  border: 2.5px solid #2a0e06;
+}
+.cp-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 237, 213, .88);
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .11);
+  padding: .18rem .58rem;
+  border-radius: 99px;
+  max-width: 100%;
+}
+.cp-tc-strip {
+  position: relative;
+  margin-top: .95rem;
+  padding: .68rem .95rem;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(255, 106, 0, .2), rgba(255, 179, 71, .1));
+  border: 1px solid rgba(255, 179, 71, .35);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+}
+.cp-tc-strip.ontime {
+  background: linear-gradient(90deg, rgba(22, 163, 74, .34), rgba(34, 197, 94, .14));
+  border-color: rgba(74, 222, 128, .55);
+}
+.cp-tc-strip.late {
+  background: linear-gradient(90deg, rgba(225, 29, 46, .3), rgba(244, 63, 94, .12));
+  border-color: rgba(253, 164, 175, .48);
+}
+.cp-tc-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #fbbf24, #ff6a00);
+  color: #1f0c00;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -4px rgba(255, 106, 0, .55);
+}
+.cp-tc-icon.ontime {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  color: #fff;
+  box-shadow: 0 6px 14px -4px rgba(22, 163, 74, .65);
+}
+.cp-tc-icon.late {
+  background: linear-gradient(135deg, #f43f5e, #be123c);
+  color: #fff;
+  box-shadow: 0 6px 14px -4px rgba(225, 29, 46, .6);
+}
+.cp-tc-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .22rem .65rem;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.cp-tc-hero-badge.ontime {
+  background: #16a34a;
+  color: #fff;
+  border: 1px solid #86efac;
+  box-shadow: 0 4px 12px -3px rgba(22, 163, 74, .6);
+}
+.cp-tc-hero-badge.late {
+  background: #e11d2e;
+  color: #fff;
+  border: 1px solid #fda4af;
+  box-shadow: 0 4px 12px -3px rgba(225, 29, 46, .55);
+}
+.cp-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.2rem 1.45rem 1.35rem;
+  scrollbar-gutter: stable;
+}
+.cp-body::-webkit-scrollbar { width: 6px; }
+.cp-body::-webkit-scrollbar-track { background: transparent; }
+.cp-body::-webkit-scrollbar-thumb { background: rgba(180, 120, 75, .38); border-radius: 99px; }
+.cp-body::-webkit-scrollbar-thumb:hover { background: rgba(234, 88, 12, .62); }
+
+.cp-scorecard {
+  background: #fff;
+  border: 1.5px solid #eae0d5;
+  border-radius: 20px;
+  padding: 1.05rem 1.2rem;
+  box-shadow: 0 12px 28px -20px rgba(35, 16, 8, .35);
+}
+.cp-gauge-arc {
+  transition: stroke-dashoffset .72s cubic-bezier(.22, 1, .36, 1);
+}
+.cp-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  padding: .3rem .72rem;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.cp-stamp-ok {
+  background: color-mix(in srgb, #16a34a 13%, #ffffff);
+  color: #15803d;
+  border: 1.5px solid color-mix(in srgb, #16a34a 45%, #ffffff);
+}
+.cp-stamp-warn {
+  background: color-mix(in srgb, #d97706 14%, #ffffff);
+  color: #b45309;
+  border: 1.5px solid color-mix(in srgb, #d97706 45%, #ffffff);
+}
+.cp-kpi {
+  background: #faf6f1;
+  border: 1px solid #ede2d6;
+  border-radius: 14px;
+  padding: .56rem .68rem;
+}
+.cp-kpi-tc {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border-color: #fdba74;
+}
+.cp-kpi-ontime {
+  background: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
+  border-color: #4ade80;
+}
+.cp-kpi-late {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  border-color: #fda4af;
+}
+.cp-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .65rem;
+}
+.cp-sec-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #6b341b;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.cp-mod-card {
+  background: #fff;
+  border: 1.5px solid #ebe1d7;
+  border-radius: 16px;
+  padding: .82rem .92rem;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+.cp-mod-card:hover {
+  border-color: #fdba74;
+  box-shadow: 0 10px 22px -16px rgba(180, 60, 10, .35);
+  transform: translateY(-1px);
+}
+.cp-mod-card.empty {
+  background: #f5efe8;
+  border-style: dashed;
+  border-color: #dcd0c3;
+}
+.cp-mod-card.empty:hover { transform: none; box-shadow: none; border-color: #d6c5b3; }
+.cp-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: #efe7de;
+  overflow: hidden;
+  margin: .55rem 0 .5rem;
+}
+.cp-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  transition: width .55s cubic-bezier(.2, .8, .2, 1);
+}
+.cp-tc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  padding: .16rem .54rem;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  white-space: nowrap;
+}
+.cp-tc-pill.ontime {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #86efac;
+}
+.cp-tc-pill.late {
+  background: #ffe4e6;
+  color: #be123c;
+  border-color: #fda4af;
+}
+.cp-timeline {
+  position: relative;
+  border-left: 2px solid #e7d9ca;
+  margin-left: .45rem;
+  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.cp-tl-item {
+  position: relative;
+  background: #fff;
+  border: 1.5px solid #ece2d8;
+  border-radius: 15px;
+  padding: .75rem .9rem;
+}
+.cp-tl-dot {
+  position: absolute;
+  left: -1.42rem;
+  top: .95rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 99px;
+  border: 2.5px solid #faf6f1;
+  box-shadow: 0 0 0 1.5px rgba(35, 16, 8, .12);
+}
+.cp-footer {
+  background: #fff;
+  border-top: 1px solid #eae0d5;
+  padding: .85rem 1.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  flex-shrink: 0;
+}
 
 /* Toast & Skeleton */
 .toast {
@@ -462,7 +786,6 @@ header.top-bar {
 ::-webkit-scrollbar-thumb { background: rgba(255, 106, 0, .55); border-radius: 8px; }
 ::selection { background: var(--flame); color: #fff; }
 
-/* Mode Ringan (Hemat Baterai / Perangkat Rendah) */
 html.lite *, html.lite *::before, html.lite *::after {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -493,7 +816,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
   <aside id="sidebar" class="side fixed lg:sticky lg:top-0 lg:h-screen inset-y-0 left-0 z-30 w-72 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-300 text-white flex flex-col shadow-2xl">
     <div class="p-4 pb-3 flex items-center justify-between gap-2">
       <div class="logo-chip">
-        <img src="pt-olah-kuliner-nusantara-geprekin.png" alt="Geprekin Aja" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
+        <img src="pt-olah-kuliner-nusantara-geprekin.png" alt="Geprekin Aja" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/pt-olah-kuliner-nusantara-geprekin.png';return;}this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
         <div class="hidden flex items-center gap-2 text-slate-900 font-extrabold text-sm leading-tight">
           <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-orange-500 text-white grid place-items-center shadow"><i class="fas fa-fire-flame-curved text-base"></i></span>
           <div><div class="text-red-600 tracking-tight text-base">GEPREKIN AJA</div><div class="text-[10px] text-slate-500 font-semibold">PT Olah Kuliner Nusantara</div></div>
@@ -536,18 +859,16 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <!-- Indikator Antrean Offline -->
         <button id="offline-queue-btn" type="button" onclick="App.syncOfflineQueue(true)" title="Klik untuk mengirim ulang data validasi yang tertunda" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400 text-amber-950 font-extrabold text-xs shadow hover:bg-amber-300 transition">
           <i id="offline-queue-icon" class="fas fa-cloud-arrow-up"></i>
           <span id="offline-queue-label">0 Antrean</span>
         </button>
 
-        <!-- Skor Live & Tombol Loncat Soal Belum Dijawab -->
-        <button type="button" id="live-score-box" onclick="App.jumpToNextUnanswered()" title="Klik untuk loncat ke soal yang belum dinilai" class="flex items-center gap-2.5 text-left group cursor-pointer">
+        <button type="button" id="live-score-box" onclick="App.jumpToNextUnanswered()" title="Klik untuk loncat ke soal yang belum diisi" class="flex items-center gap-2.5 text-left group cursor-pointer">
           <div class="w-20 sm:w-36">
             <div class="flex justify-between text-[10px] font-bold text-orange-100 uppercase mb-1">
               <span class="group-hover:text-amber-300 transition">Terjawab</span>
-              <span id="prog-text">0/0</span>
+              <span id="prog-text" class="cp-num">0/0</span>
             </div>
             <div class="h-2 rounded-full bg-white/20 overflow-hidden"><div id="prog-bar" class="h-full rounded-full prog" style="width:0"></div></div>
           </div>
@@ -560,7 +881,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     </header>
 
     <div id="stage" class="p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
-      <!-- HERO BANNER (DENGAN MODE RINGKAS ERGONOMIS) -->
+      <!-- HERO BANNER -->
       <section id="hero-banner" class="hero mb-5">
         <button type="button" onclick="App.toggleHeroCompact()" id="hero-compact-btn" class="absolute top-3.5 right-3.5 z-20 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-black/35 hover:bg-black/55 text-orange-100 border border-white/15 transition flex items-center gap-1">
           <i id="hero-compact-icon" class="fas fa-compress"></i><span id="hero-compact-label">Ringkas</span>
@@ -578,11 +899,9 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
             <div id="modchips" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Visual Kanan Hero: Ilustrasi Trainer (Form) ATAU Widget Ringkasan (Dashboard/Admin) -->
           <div class="hero-extra relative min-h-[160px] md:min-h-[230px] flex items-center justify-center p-4">
             <div id="hero-trainer-wrap" class="relative w-full h-full min-h-[160px] md:min-h-[200px] flex items-center justify-center">
-              <img id="hero-img" src="geprekin-aja-trainer-v2.png" alt="Geprekin Aja Trainer" class="max-h-[205px] w-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.6)]" onerror="this.classList.add('hidden');document.getElementById('hero-svg-fallback').classList.remove('hidden')">
-              <!-- Fallback SVG jika gambar PNG lokal tidak tersedia -->
+              <img id="hero-img" src="geprekin-aja-trainer-v2.png" alt="Geprekin Aja Trainer" class="max-h-[205px] w-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.6)]" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/geprekin-aja-trainer-v2.png';return;}this.classList.add('hidden');document.getElementById('hero-svg-fallback').classList.remove('hidden')">
               <div id="hero-svg-fallback" class="hidden w-full max-w-[260px] rounded-2xl bg-gradient-to-br from-orange-500/20 to-red-600/20 border border-amber-400/30 p-4 text-center backdrop-blur-sm">
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-red-600 to-orange-500 grid place-items-center shadow-lg mb-2.5">
                   <i class="fas fa-clipboard-user text-2xl text-white"></i>
@@ -592,7 +911,6 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
               </div>
             </div>
 
-            <!-- Panel Info Kanan khusus Dashboard / Admin (menggantikan gambar wallpaper persegi yang tidak menyatu) -->
             <div id="hero-summary-widget" class="hidden w-full max-w-xs rounded-2xl bg-black/35 border border-amber-400/25 p-4 space-y-2.5 backdrop-blur-sm">
               <div class="flex items-center justify-between text-xs">
                 <span class="text-orange-200 font-semibold"><i class="fas fa-bullseye text-amber-400 mr-1.5"></i>Standar KKM</span>
@@ -638,10 +956,8 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
           </div>
         </form>
       </main>
-
       <!-- ==================== VIEW 2: DASHBOARD MONITORING ==================== -->
       <main id="dashboard-view" class="hidden space-y-6 pb-10">
-        <!-- 5 KPI Cards (termasuk % Kelulusan KKM >= 3.50) -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
           <div class="card stat p-4 sm:p-5 lift">
             <i class="ic fas fa-clipboard-check" style="background:linear-gradient(135deg,#dc2626,#f97316)"></i>
@@ -675,11 +991,10 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
           </div>
         </div>
 
-        <!-- Filter & Export Bar -->
         <div class="card p-3.5 flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center">
           <div class="relative flex-1">
             <i class="fas fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="filter-search" oninput="App.onFilterChange()" placeholder="Cari nama/email crew, trainer, atau outlet..." class="inp !pl-9">
+            <input type="text" id="filter-search" oninput="App.onFilterChange()" placeholder="Cari crew, email, trainer, outlet, atau TC Day..." class="inp !pl-9">
           </div>
           <div class="grid grid-cols-1 sm:flex gap-2.5">
             <select id="filter-month" onchange="App.onFilterChange()" class="inp sm:w-44"></select>
@@ -700,7 +1015,6 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
           </div>
         </div>
 
-        <!-- Grafik SVG Area/Line Tren Bulanan -->
         <section id="trend-chart-card" class="card">
           <div class="card-h dark">
             <span><i class="fas fa-chart-line text-amber-400 mr-2"></i> Grafik Tren Rata-Rata Nilai per Bulan</span>
@@ -709,13 +1023,11 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
           <div id="trend-chart" class="p-4 sm:p-6"></div>
         </section>
 
-        <!-- Rata-Rata Nilai per Materi -->
         <section>
           <h2 class="sec-h"><i class="fas fa-chart-column"></i> Rata-Rata Nilai per Materi</h2>
           <div id="mat-groups" class="grid md:grid-cols-2 gap-4"></div>
         </section>
 
-        <!-- Ringkasan Outlet & Trainer -->
         <section class="card">
           <div class="card-h dark">
             <span><i class="fas fa-store text-amber-400 mr-2"></i> Ringkasan Outlet &amp; Trainer / Validator</span>
@@ -724,12 +1036,11 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
           <div id="outlet-trainer-summary" class="p-4 sm:p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto"></div>
         </section>
 
-        <!-- Matriks Rekap Nilai per Crew (Klik baris untuk drill-down) -->
         <section class="card">
           <div class="card-h dark">
             <div>
               <span><i class="fas fa-ranking-star text-amber-400 mr-2"></i> Rekap Nilai per Crew</span>
-              <small class="block sm:inline sm:ml-2 text-[11px] font-normal text-orange-200/80">(Klik nama crew untuk melihat profil &amp; detail riwayat)</small>
+              <small class="block sm:inline sm:ml-2 text-[11px] font-normal text-orange-200/80">(Klik nama crew untuk membuka Kartu Profil &amp; TC Day)</small>
             </div>
             <span id="dashboard-status" class="pill">Memuat data...</span>
           </div>
@@ -741,7 +1052,6 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
           </div>
         </section>
 
-        <!-- Tabel Riwayat Lengkap (Pagination sudah diperbaiki!) -->
         <section class="card">
           <div class="card-h red">
             <span><i class="fas fa-table mr-2"></i> Riwayat Data Tab MONITORING VALIDASI V2</span>
@@ -756,6 +1066,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
                   <th class="th l">Outlet</th>
                   <th class="th l">Trainer / Validator</th>
                   <th class="th">Val Ke-</th>
+                  <th class="th">TC Day</th>
                   <th class="th">Rata-Rata</th>
                   <th class="th l">Predikat</th>
                   <th class="th">Status</th>
@@ -889,7 +1200,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
 </div>
 
 <!-- MODAL 1: KETERANGAN LEVEL -->
-<div id="level-modal" class="modal hidden" role="dialog" aria-modal="true">
+<div id="level-modal" class="modal hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)App.closeModal('level-modal')">
   <div class="rounded-3xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
       <h3 class="text-lg font-bold text-slate-900">Kriteria Rubrik Penilaian (Level 1–5)</h3>
@@ -901,7 +1212,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
 </div>
 
 <!-- MODAL 2: HASIL SUBMIT & WHATSAPP -->
-<div id="result-modal" class="modal hidden" role="dialog" aria-modal="true">
+<div id="result-modal" class="modal hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)App.closeModal('result-modal')">
   <div class="rounded-3xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] flex flex-col">
     <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-3">
       <h3 id="result-modal-title" class="text-lg font-bold text-emerald-700"><i class="fas fa-circle-check mr-2"></i>Validasi Berhasil Direkap</h3>
@@ -916,23 +1227,17 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
   </div>
 </div>
 
-<!-- MODAL 3: DETAIL & RIWAYAT PER CREW (DRILL-DOWN BARU) -->
-<div id="crew-detail-modal" class="modal hidden" role="dialog" aria-modal="true">
-  <div class="rounded-3xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-    <div class="flex justify-between items-start border-b border-slate-200 pb-3 mb-4 gap-3">
-      <div>
-        <span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-600">Profil Evaluasi Crew</span>
-        <h3 id="crew-modal-name" class="text-xl font-extrabold text-slate-900"></h3>
-        <p id="crew-modal-meta" class="text-xs text-slate-500 mt-0.5"></p>
-      </div>
-      <button type="button" onclick="App.closeModal('crew-detail-modal')" class="text-slate-400 hover:text-slate-700 p-1"><i class="fas fa-times text-xl"></i></button>
-    </div>
-    <div id="crew-modal-body" class="space-y-5"></div>
+<!-- MODAL 3: KARTU PROFIL EVALUASI CREW (REDESIGN UI/UX + TC DAY) -->
+<div id="crew-detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="crew-modal-name" onclick="if(event.target===this)App.closeModal('crew-detail-modal')">
+  <div class="cp-shell">
+    <div id="crew-modal-header" class="cp-hero"></div>
+    <div id="crew-modal-body" class="cp-body space-y-5"></div>
+    <div id="crew-modal-footer" class="cp-footer"></div>
   </div>
 </div>
 
 <!-- MODAL 4: LOGIN ADMIN -->
-<div id="admin-login-modal" class="modal hidden" role="dialog" aria-modal="true">
+<div id="admin-login-modal" class="modal hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)App.closeAdminLogin()">
   <div class="rounded-3xl max-w-md w-full p-6 shadow-2xl">
     <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
       <h3 class="text-lg font-bold text-slate-800"><i class="fas fa-user-shield text-orange-600 mr-2"></i>Autentikasi Admin</h3>
@@ -980,7 +1285,9 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwjOeYLC8BD9072NwxCj9pmDMTUSdDtWkqjgSPaOLiyzHKhmh6NBYGNL7zkn8Kq0O_r/exec";
   const TARGET_TAB = "MONITORING VALIDASI V2";
   const PASSING_SCORE = 3.5;
-  const ADMIN_SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 2 jam auto-expire
+  const ADMIN_SESSION_TTL_MS = 2 * 60 * 60 * 1000;
+  const TC_DAY_QUESTION = "Crew tersebut gabung di TC Day berapa?";
+  const TC_ONTIME_MIN = 6;
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s)
@@ -989,6 +1296,23 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+
+  const SVG_ICONS = {
+    close: `<path d="M18 6 6 18M6 6l12 12"/>`,
+    check: `<path d="M20 6 9 17l-5-5"/>`,
+    alert: `<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>`,
+    calendar: `<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>`,
+    store: `<path d="m2 7 4.4-4.4A2 2 0 0 1 7.8 2h8.4a2 2 0 0 1 1.4.6L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20v3a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2Z"/>`,
+    mail: `<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>`,
+    user: `<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
+    flag: `<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>`,
+    copy: `<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>`,
+    layers: `<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>`,
+    clock: `<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>`,
+    arrowRight: `<path d="M5 12h14m-6-6 6 6-6 6"/>`
+  };
+  const svgIcon = (name, size = 14, cls = "") =>
+    `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${SVG_ICONS[name] || ""}</svg>`;
 
   const LEVELS = [
     { n: 1, c: "#ef4444", e: "🌱", t: "Pemula (Pasukan)", d: "Bisa melakukan pekerjaan namun belum sesuai dengan norma dan masih harus mendapat supervisi yang ketat." },
@@ -2433,6 +2757,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     draft: "geprekin_form_draft_v1",
     idDraft: "geprekin_form_id_v1",
     offlineQueue: "geprekin_offline_queue_v1",
+    tcDayCache: "geprekin_tc_day_cache_v1",
     heroCompact: "geprekin_hero_compact_v1",
     liteMode: "gl-lite"
   };
@@ -2468,13 +2793,104 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     updateOfflineQueueUI();
   }
 
-  // Tanggal hari ini dalam zona waktu lokal (YYYY-MM-DD)
   function getTodayLocalISO() {
     const d = new Date();
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, "0");
     const day = String(d.getDate()).padStart(2, "0");
     return `${y}-${m}-${day}`;
+  }
+
+  // Helper TC Day (isian manual validator -> tampilan rapi di Kartu Profil Crew)
+  function cleanTcDay(val) {
+    const s = String(val == null ? "" : val).trim();
+    if (!s || s === "-" || s.toLowerCase() === "null" || s.toLowerCase() === "undefined") return "";
+    return s;
+  }
+
+  function formatTcDayDisplay(raw) {
+    const s = cleanTcDay(raw);
+    if (!s) return "";
+    if (/^\d+$/.test(s)) return `TC Day ${s}`;
+    if (/^day\b/i.test(s)) return `TC ${s.replace(/^day/i, "Day")}`;
+    return s;
+  }
+
+  function parseTcDayNumber(raw) {
+    const s = cleanTcDay(raw);
+    if (!s) return null;
+    const m = s.match(/(\d+(?:[.,]\d+)?)/);
+    if (!m) return null;
+    const n = parseFloat(m[1].replace(",", "."));
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function getTcDayInfo(raw) {
+    const display = formatTcDayDisplay(raw);
+    if (!display) return { hasValue: false, display: "", num: null, isOnTime: null, statusLabel: "" };
+    const num = parseTcDayNumber(raw);
+    if (num === null) return { hasValue: true, display, num: null, isOnTime: null, statusLabel: "" };
+    const isOnTime = num >= TC_ONTIME_MIN;
+    return {
+      hasValue: true,
+      display,
+      num,
+      isOnTime,
+      statusLabel: isOnTime ? "On Time" : "Tidak On Time"
+    };
+  }
+
+  function renderTcDayBadge(raw, showIcon = true) {
+    const info = getTcDayInfo(raw);
+    if (!info.hasValue) return "";
+    if (info.isOnTime === true) {
+      return `<span class="cp-tc-pill ontime">${showIcon ? svgIcon("check", 10) : ""}${esc(info.display)} · On Time</span>`;
+    }
+    if (info.isOnTime === false) {
+      return `<span class="cp-tc-pill late">${showIcon ? svgIcon("clock", 10) : ""}${esc(info.display)} · Tidak On Time</span>`;
+    }
+    return `<span class="cp-tc-pill">${showIcon ? svgIcon("flag", 10) : ""}${esc(info.display)}</span>`;
+  }
+
+  function saveTcDayLocalCache(crewKey, mid, trainingDate, tcDayVal) {
+    const clean = cleanTcDay(tcDayVal);
+    if (!clean || !crewKey) return;
+    try {
+      const cache = loadObj(STORAGE_KEYS.tcDayCache);
+      const exactKey = `${crewKey}|${mid}|${String(trainingDate || "").trim()}`;
+      cache[exactKey] = { v: clean, t: Date.now() };
+      const keys = Object.keys(cache);
+      if (keys.length > 500) {
+        keys.sort((a, b) => (cache[a]?.t || 0) - (cache[b]?.t || 0))
+          .slice(0, keys.length - 500)
+          .forEach(k => delete cache[k]);
+      }
+      localStorage.setItem(STORAGE_KEYS.tcDayCache, JSON.stringify(cache));
+    } catch (e) {}
+  }
+
+  function lookupTcDayLocalCache(crewKey, mid, trainingDate) {
+    if (!crewKey) return "";
+    const cache = loadObj(STORAGE_KEYS.tcDayCache);
+    const exactKey = `${crewKey}|${mid}|${String(trainingDate || "").trim()}`;
+    return cleanTcDay(cache[exactKey]?.v || "");
+  }
+
+  function extractTcDay(r, mid, crewKey) {
+    const fromSheet = cleanTcDay(
+      r.tc_day ?? r.tcDay ?? r.tc_day_ke ?? r.kandidat_tc_day ?? r.gabung_tc_day ??
+      r["Crew tersebut gabung di TC Day berapa?"] ?? r["crew tersebut gabung di Tc day berapa"] ??
+      r["Kandidat tersebut TC Day Keberapa?"] ?? r["TC Day"] ?? r["tc day"] ?? ""
+    );
+    if (fromSheet) return fromSheet;
+    return lookupTcDayLocalCache(crewKey, mid, r.training_date);
+  }
+
+  function getInitials(name) {
+    const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return "CR";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
   let OUTLETS = loadStoredArray(STORAGE_KEYS.outlets, DEFAULT_OUTLETS);
@@ -2484,17 +2900,16 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
   let recs = [];
   let idBackup = loadObj(STORAGE_KEYS.idDraft);
   if (!idBackup.training_date) idBackup.training_date = getTodayLocalISO();
+  let lastTypedTcDay = "";
 
   let swapTimer = null;
   let filterDebounceTimer = null;
   let historyLimit = 50;
   let isSyncingQueue = false;
-  let lastAggMap = {}; // Menyimpan data detail crew untuk modal drill-down
+  let lastAggMap = {};
   let activeAdminModIdx = 0;
   let adminDirty = false;
   const animFrames = {};
-
-  // Sesi Admin terenkapsulasi di dalam closure privat (tidak dapat di-bypass via sessionStorage.setItem('...', '1'))
   let adminSession = null;
 
   function isAdminAuthenticated() {
@@ -2508,7 +2923,6 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     return true;
   }
 
-  // State Combobox Outlet
   let comboMatches = [];
   let comboHighlightIdx = -1;
 
@@ -2698,10 +3112,28 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     try { localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify(d)); } catch (e) {}
   }
 
+  function saveTcDayDraft(modId, val) {
+    const d = getDrafts();
+    if (!d[modId]) d[modId] = {};
+    const clean = cleanTcDay(val);
+    if (clean) d[modId].__tc_day = clean;
+    else delete d[modId].__tc_day;
+    try { localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify(d)); } catch (e) {}
+  }
+
   function clearModuleDraft(modId) {
     const d = getDrafts();
     delete d[modId];
     try { localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify(d)); } catch (e) {}
+  }
+
+  function countModuleDraftAnswers(modDraft, qLen) {
+    if (!modDraft || typeof modDraft !== "object") return 0;
+    let cnt = parseTcDayNumber(modDraft.__tc_day) !== null ? 1 : 0;
+    for (let i = 0; i < qLen; i++) {
+      if (modDraft[i] != null && modDraft[i] !== "") cnt++;
+    }
+    return cnt;
   }
 
   function confirmLeaveAdminIfDirty() {
@@ -2733,13 +3165,14 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
 
   function renderSidebar() {
     const drafts = getDrafts();
-    let h = `<button type="button" onclick="App.openDashboard()" class="nav ${activeView === "dashboard" ? "on" : ""}"><i class="fas fa-chart-line"></i><span>Dashboard<small>Analitik, tren &amp; rekap crew</small></span></button>`;
+    let h = `<button type="button" onclick="App.openDashboard()" class="nav ${activeView === "dashboard" ? "on" : ""}"><i class="fas fa-chart-line"></i><span>Dashboard<small>Analitik, tren &amp; profil crew</small></span></button>`;
     [1, 2].forEach(v => {
       h += `<p class="nav-h">Validasi Ke-${v} · ${esc(VMETA[v])}</p>`;
       MODULES.forEach((m, i) => {
         if (m.validasi === v) {
-          const ansCount = Object.keys(drafts[m.id] || {}).length;
-          const progSub = ansCount > 0 ? `${ansCount}/${m.questions.length} terjawab` : `${m.questions.length} Pertanyaan`;
+          const totalQ = m.questions.length + 1;
+          const ansCount = countModuleDraftAnswers(drafts[m.id], m.questions.length);
+          const progSub = ansCount > 0 ? `${ansCount}/${totalQ} terjawab` : `${totalQ} Pertanyaan (TC Day + SOP)`;
           h += `<button type="button" onclick="App.goModule(${i})" class="nav ${activeView === "form" && i === cur ? "on" : ""}"><i class="fas ${esc(m.icon)}"></i><span class="flex-1 truncate">${esc(m.short)}<small>${esc(progSub)}</small></span></button>`;
         }
       });
@@ -2760,7 +3193,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     }
   }
 
-  /* ==================== COMBOBOX AUTOCOMPLETE OUTLET (1 LANGKAH CEPAT) ==================== */
+  /* ==================== COMBOBOX AUTOCOMPLETE OUTLET ==================== */
   function highlightMatch(text, tokens) {
     let safe = esc(text);
     if (!tokens.length) return safe;
@@ -2782,20 +3215,13 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     $("outlet-dropdown")?.classList.add("hidden");
     $("outlet-combo-input")?.setAttribute("aria-expanded", "false");
     comboHighlightIdx = -1;
-    // Sinkronisasi teks dengan nilai outlet valid
     const inp = $("outlet-combo-input"), hid = $("outlet-hidden");
     if (!inp || !hid) return;
     const typed = inp.value.trim();
-    if (!typed) {
-      setSelectedOutlet("");
-      return;
-    }
+    if (!typed) { setSelectedOutlet(""); return; }
     const exact = OUTLETS.find(o => o.toLowerCase() === typed.toLowerCase());
-    if (exact) {
-      setSelectedOutlet(exact);
-    } else if (hid.value && OUTLETS.includes(hid.value)) {
-      inp.value = hid.value;
-    }
+    if (exact) setSelectedOutlet(exact);
+    else if (hid.value && OUTLETS.includes(hid.value)) inp.value = hid.value;
   }
 
   function setSelectedOutlet(val) {
@@ -2852,9 +3278,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
 
   function onOutletComboInput() {
     const hid = $("outlet-hidden"), inp = $("outlet-combo-input");
-    if (hid && inp && hid.value && inp.value.trim() !== hid.value) {
-      hid.value = "";
-    }
+    if (hid && inp && hid.value && inp.value.trim() !== hid.value) hid.value = "";
     $("outlet-dropdown")?.classList.remove("hidden");
     updateOutletComboList();
   }
@@ -2877,9 +3301,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
       highlightComboRow();
     } else if (e.key === "Enter") {
       e.preventDefault();
-      if (comboHighlightIdx >= 0 && comboMatches[comboHighlightIdx]) {
-        setSelectedOutlet(comboMatches[comboHighlightIdx]);
-      }
+      if (comboHighlightIdx >= 0 && comboMatches[comboHighlightIdx]) setSelectedOutlet(comboMatches[comboHighlightIdx]);
     } else if (e.key === "Escape") {
       e.preventDefault();
       closeOutletCombo();
@@ -2901,6 +3323,72 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
   }
 
   /* ==================== RENDER FORM VALIDASI ==================== */
+  function renderTcDayReuseChip() {
+    const wrap = $("tc-day-reuse-wrap");
+    if (!wrap) return;
+    const current = cleanTcDay($("tc-day-input")?.value || "");
+    if (!current && lastTypedTcDay) {
+      wrap.innerHTML = `<button type="button" onclick="App.applyLastTcDay()" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-orange-100/90 hover:bg-orange-200/80 text-orange-900 border border-orange-200 transition"><i class="fas fa-bolt text-orange-600 text-[10px]"></i>Pakai terakhir: ${esc(formatTcDayDisplay(lastTypedTcDay))}</button>`;
+    } else {
+      wrap.innerHTML = "";
+    }
+  }
+
+  function onTcDayInput(val, skipSave = false) {
+    const qc = $("qc_tc_day"), st = $("tc-day-status"), clr = $("tc-day-clear-btn");
+    const info = getTcDayInfo(val);
+    const validEntry = info.hasValue && info.num !== null;
+    if (clr) clr.classList.toggle("hidden", !val);
+    if (qc) {
+      qc.classList.remove("err");
+      qc.classList.toggle("done", validEntry);
+    }
+    if (st) {
+      if (!info.hasValue) {
+        st.className = "text-xs font-semibold text-slate-500";
+        st.innerHTML = `<i class="fas fa-id-badge text-orange-500 mr-1"></i>Wajib diisi pertama (&lt; 6 = Tidak On Time · ≥ 6 = <span class="text-emerald-700 font-bold">On Time</span>)`;
+      } else if (info.num === null) {
+        st.className = "text-xs font-bold text-amber-700";
+        st.innerHTML = `<i class="fas fa-circle-exclamation mr-1"></i>Sertakan angka TC Day (contoh: <b>6</b>, <b>Day 6</b>, atau <b>TC Day 4</b>) agar status On Time terbaca otomatis`;
+      } else if (info.isOnTime) {
+        st.className = "text-xs font-bold text-emerald-700 flex flex-wrap items-center gap-1.5";
+        st.innerHTML = `<span><i class="fas fa-circle-check mr-1"></i>Tercatat:</span> ${renderTcDayBadge(val)}`;
+      } else {
+        st.className = "text-xs font-bold text-rose-700 flex flex-wrap items-center gap-1.5";
+        st.innerHTML = `<span><i class="fas fa-clock mr-1"></i>Tercatat:</span> ${renderTcDayBadge(val)}`;
+      }
+    }
+    if (!skipSave && MODULES[cur]) {
+      saveTcDayDraft(MODULES[cur].id, val);
+      if (validEntry) lastTypedTcDay = cleanTcDay(val);
+      renderSidebar();
+    }
+    renderTcDayReuseChip();
+    calculateLiveScore();
+  }
+
+  function onTcDayKeydown(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      $("qc_0")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function clearTcDayInput() {
+    const inp = $("tc-day-input");
+    if (!inp) return;
+    inp.value = "";
+    onTcDayInput("");
+    inp.focus();
+  }
+
+  function applyLastTcDay() {
+    const inp = $("tc-day-input");
+    if (!inp || !lastTypedTcDay) return;
+    inp.value = lastTypedTcDay;
+    onTcDayInput(lastTypedTcDay);
+  }
+
   function renderModule(idx) {
     activeView = "form";
     cur = idx;
@@ -2911,7 +3399,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     $("badge-category").textContent = m.badge;
     $("form-title").textContent = m.title;
     $("hero-desc").textContent = m.desc;
-    $("hero-chips").innerHTML = [`${m.questions.length} soal`, `${m.pts} poin/soal`, "KKM ≥ 3.50"].map(t => `<span class="chip">${esc(t)}</span>`).join("");
+    $("hero-chips").innerHTML = [`1 Isian TC Day`, `${m.questions.length} soal SOP`, `${m.pts} poin/soal`, "KKM ≥ 3.50"].map(t => `<span class="chip">${esc(t)}</span>`).join("");
     $("vstepper").innerHTML = [1, 2].map(v => `<button type="button" onclick="App.selectValidasi(${v})" class="vpill ${v === m.validasi ? "on" : ""}"><b>Validasi Ke-${v}</b><small>${esc(VMETA[v])}</small></button>`).join("");
     const sibs = MODULES.map((x, i) => [x, i]).filter(a => a[0].validasi === m.validasi);
     $("modchips").innerHTML = sibs.length > 1
@@ -2921,7 +3409,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     $("crumb").innerHTML = `Validasi Ke-${m.validasi} <i class="fas fa-chevron-right text-[10px] mx-1 opacity-60"></i> <span class="text-amber-300">${esc(m.short)}</span>`;
     $("identity-validasi-pill").textContent = `Validasi Ke-${m.validasi} · ${VMETA[m.validasi]}`;
     $("sect-title").innerHTML = `<i class="fas fa-clipboard-check mr-2"></i>${esc(m.sect)}`;
-    $("question-count").textContent = `${m.questions.length} Soal (${m.pts} Poin/Soal)`;
+    $("question-count").textContent = `1 Isian TC Day + ${m.questions.length} Soal (${m.pts} Poin/Soal)`;
     $("submit-btn").innerHTML = `<i class="fas fa-paper-plane mr-2"></i> Simpan ke ${TARGET_TAB}`;
 
     $("form-view").classList.remove("hidden");
@@ -2932,7 +3420,6 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
 
     const fld = (l, inputHtml) => `<div><label class="lbl">${l} <span class="text-red-600">*</span></label>${inputHtml}</div>`;
 
-    // Single-step Autocomplete Combobox Outlet (menggantikan input + select 900 baris)
     const outletField = `<div class="relative" id="outlet-combobox">
       <label class="lbl" for="outlet-combo-input">6. Lokasi Outlet <span class="text-red-600">*</span></label>
       <div class="relative">
@@ -2949,7 +3436,6 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
       <div id="outlet-status-text" class="text-[11px] text-slate-500 mt-1">Ketik nama jalan/kota dari ${OUTLETS.length} outlet terdaftar</div>
     </div>`;
 
-    // Catatan: Radio #8 "Validasi Ke-" yang duplikat dan membingungkan di dalam kartu identitas telah dihapus; digantikan informasi modul aktif yang konsisten.
     let h = fld("1. Email Validator", `<input type="email" name="validator_email" required placeholder="email.validator@gmail.com" class="inp">`)
       + fld("2. Nama Lengkap Crew / Trainee", `<input type="text" name="crew_name" required placeholder="Masukkan nama lengkap crew" class="inp">`)
       + `<div><label class="lbl">3. Email Crew / Trainee <span class="text-red-600">*</span></label><input type="email" name="crew_email" required placeholder="email.crew@gmail.com" class="inp"><p class="text-[11px] text-amber-700 font-medium mt-1"><i class="fas fa-key mr-1"></i>Kunci unik rekap crew — pastikan penulisan email benar</p></div>`
@@ -2984,8 +3470,47 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
 
     const savedDraft = getDrafts()[m.id] || {};
 
-    // Tata letak Skala 1-5 yang selaras kiri-ke-kanan di Mobile maupun Desktop + Aksesibel Keyboard
-    $("questions-container").innerHTML = m.questions.map((q, i) => `
+    // Soal Pembuka (PALING ATAS di seluruh materi): "Crew tersebut gabung di TC Day berapa?"
+    const tcDayCardHtml = `
+      <div class="q-card tc-day-card" id="qc_tc_day">
+        <div class="flex flex-wrap justify-between items-start gap-2.5 mb-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-sm mb-2">
+              <i class="fas fa-flag"></i> Soal Pertama · Diisi Pertama
+            </span>
+            <label for="tc-day-input" class="block font-bold text-slate-900 text-sm sm:text-base leading-relaxed cursor-pointer">
+              ${esc(TC_DAY_QUESTION)} <span class="text-red-600">*</span>
+            </label>
+          </div>
+          <span class="ptag !bg-orange-100 !text-orange-900 border border-orange-200/80">Isian Validator</span>
+        </div>
+
+        <div class="relative">
+          <i class="fas fa-calendar-day text-orange-500 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input type="text" id="tc-day-input" name="tc_day" required maxlength="60" autocomplete="off"
+            oninput="App.onTcDayInput(this.value)"
+            onkeydown="App.onTcDayKeydown(event)"
+            placeholder="Isi sendiri oleh validator, contoh: 6, Day 6, TC Day 4..."
+            class="inp !pl-9 !pr-9 font-semibold text-slate-900">
+          <button type="button" id="tc-day-clear-btn" onclick="App.clearTcDayInput()" title="Hapus jawaban TC Day"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 text-xs grid place-items-center">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-orange-100 flex flex-wrap items-center justify-between gap-2">
+          <div id="tc-day-status" class="text-xs font-semibold text-slate-500">
+            <i class="fas fa-id-badge text-orange-500 mr-1"></i>Wajib diisi pertama (&lt; 6 = Tidak On Time · ≥ 6 = <span class="text-emerald-700 font-bold">On Time</span>)
+          </div>
+          <div id="tc-day-reuse-wrap"></div>
+        </div>
+      </div>
+      <div class="q-divider">
+        <i class="fas fa-sliders text-orange-600"></i>
+        <span>Penilaian Praktik Skala 1–5 (${m.questions.length} Soal)</span>
+      </div>`;
+
+    const ratingQuestionsHtml = m.questions.map((q, i) => `
       <div class="q-card" id="qc_${i}">
         <div class="flex justify-between items-start gap-3 mb-3">
           <p class="font-semibold text-slate-800 text-sm sm:text-base leading-relaxed"><span class="text-orange-600 font-extrabold mr-1">${i + 1}.</span> ${esc(strip(q))} <span class="text-red-600">*</span></p>
@@ -3008,7 +3533,19 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
         <div class="mt-3 pt-2.5 border-t border-slate-100 text-xs font-bold text-slate-400" id="lv_${i}">Belum dinilai — pilih angka 1 sampai 5</div>
       </div>`).join("");
 
+    $("questions-container").innerHTML = tcDayCardHtml + ratingQuestionsHtml;
+
+    const savedTcDay = cleanTcDay(savedDraft.__tc_day || "");
+    const tcEl = $("tc-day-input");
+    if (tcEl && savedTcDay) {
+      tcEl.value = savedTcDay;
+      onTcDayInput(savedTcDay, true);
+    } else {
+      renderTcDayReuseChip();
+    }
+
     Object.entries(savedDraft).forEach(([qi, val]) => {
+      if (qi === "__tc_day") return;
       const r = $(`q_${qi}_${val}`);
       if (r) { r.checked = true; onAnswer(parseInt(qi, 10), parseInt(val, 10), true); }
     });
@@ -3019,7 +3556,6 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     const L = LEVELS[v - 1], e = $("lv_" + i), qc = $("qc_" + i);
     if (e) { e.textContent = `${L.e} Level ${v} — ${L.t}`; e.style.color = L.c; }
     if (qc) { qc.classList.remove("err"); qc.classList.add("done"); }
-
     if (!skipSave) {
       saveAnswerDraft(MODULES[cur].id, i, v);
       renderSidebar();
@@ -3035,18 +3571,31 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
       const s = document.querySelector(`input[name="q_${i}"]:checked`);
       if (s) { total += +s.value; n++; }
     });
-    const avg = n ? (total / n) : 0; // Rata-rata real-time dari soal yang sudah dijawab
+    const hasTcDay = parseTcDayNumber($("tc-day-input")?.value || "") !== null;
+    const answeredAll = n + (hasTcDay ? 1 : 0);
+    const totalAll = m.questions.length + 1;
+    const avg = n ? (total / n) : 0;
     const avgEl = $("avg-score");
     if (avgEl) {
       avgEl.textContent = avg.toFixed(2);
       avgEl.style.color = n ? LEVELS[lvOf(avg) - 1].c : "#fbbf24";
     }
-    if ($("prog-text")) $("prog-text").textContent = `${n}/${m.questions.length}`;
-    if ($("prog-bar")) $("prog-bar").style.width = (n / m.questions.length * 100) + "%";
+    if ($("prog-text")) $("prog-text").textContent = `${answeredAll}/${totalAll}`;
+    if ($("prog-bar")) $("prog-bar").style.width = (answeredAll / totalAll * 100) + "%";
   }
 
   function jumpToNextUnanswered() {
     if (activeView !== "form") return;
+    const tcEl = $("tc-day-input");
+    if (parseTcDayNumber(tcEl?.value || "") === null) {
+      const card = $("qc_tc_day");
+      card?.scrollIntoView({ behavior: "smooth", block: "center" });
+      card?.classList.add("err");
+      tcEl?.focus();
+      setTimeout(() => card?.classList.remove("err"), 1500);
+      showToast(`Isi soal pertama "${TC_DAY_QUESTION}" (sertakan angka TC Day) terlebih dahulu.`, "info");
+      return;
+    }
     const m = MODULES[cur];
     for (let i = 0; i < m.questions.length; i++) {
       if (!document.querySelector(`input[name="q_${i}"]:checked`)) {
@@ -3064,6 +3613,11 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
   function clearRenderedQuestionInputs() {
     const f = $("validation-form"), m = MODULES[cur];
     if (!f || !m) return;
+    const tcEl = $("tc-day-input");
+    if (tcEl) {
+      tcEl.value = "";
+      onTcDayInput("", true);
+    }
     m.questions.forEach((_, i) => {
       const e = $("lv_" + i);
       if (e) { e.textContent = "Belum dinilai — pilih angka 1 sampai 5"; e.style.color = ""; }
@@ -3076,7 +3630,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
   }
 
   async function resetCurrentForm() {
-    if (!(await askConfirm("Reset Jawaban", "Reset semua jawaban pada materi ini?"))) return;
+    if (!(await askConfirm("Reset Jawaban", "Reset jawaban TC Day dan semua nilai soal pada materi ini?"))) return;
     const m = MODULES[cur];
     clearRenderedQuestionInputs();
     clearModuleDraft(m.id);
@@ -3158,7 +3712,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     const f = e.target;
     const m = MODULES[cur];
 
-    // 1. Validasi field identitas
+    // 1. Validasi identitas
     const requiredIdentity = [
       ["validator_email", "Email Validator"],
       ["crew_name", "Nama Lengkap Crew"],
@@ -3179,7 +3733,6 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
       }
     }
 
-    // Validasi khusus Combobox Outlet
     const outletHidden = $("outlet-hidden"), outletInput = $("outlet-combo-input");
     let chosenOutlet = (outletHidden?.value || "").trim();
     if (!chosenOutlet && outletInput?.value.trim()) {
@@ -3206,7 +3759,22 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
       }
     }
 
-    // 2. Validasi seluruh pertanyaan skala 1-5
+    // 2. Validasi Soal Pertama: "Crew tersebut gabung di TC Day berapa?"
+    const tcDayEl = $("tc-day-input");
+    const tcDayVal = cleanTcDay(tcDayEl?.value || "");
+    const tcInfo = getTcDayInfo(tcDayVal);
+    if (!tcDayVal || tcInfo.num === null) {
+      const card = $("qc_tc_day");
+      card?.classList.add("err");
+      card?.scrollIntoView({ behavior: "smooth", block: "center" });
+      tcDayEl?.focus();
+      showToast(!tcDayVal
+        ? `Soal pertama "${TC_DAY_QUESTION}" wajib diisi oleh validator.`
+        : `Sertakan angka hari pada jawaban "${TC_DAY_QUESTION}" (contoh: 6, Day 6, atau TC Day 4).`, "err");
+      return;
+    }
+
+    // 3. Validasi seluruh pertanyaan skala 1-5
     const fd = new FormData(f);
     const scores = [];
     let firstMissing = -1;
@@ -3229,6 +3797,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
     }
 
     keepId();
+    lastTypedTcDay = tcDayVal;
     const total = scores.reduce((a, b) => a + b, 0);
     const avg = Number((total / scores.length).toFixed(2));
     const pred = getPredikat(avg);
@@ -3245,12 +3814,18 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
       outlet: chosenOutlet,
       training_date: fd.get("training_date"),
       validasi_ke: String(m.validasi),
+      tc_day: tcDayVal,
+      tc_status: tcInfo.statusLabel,
       training_floor: m.floor ? fd.get("training_floor") : "-",
       total_score: total,
       avg_score: avg,
       predikat: pred,
       scores
     };
+
+    // Simpan cache lokal TC Day agar langsung muncul di Kartu Profil Crew
+    const cKey = normalizeCrewKey(payload);
+    saveTcDayLocalCache(cKey, m.id, payload.training_date, tcDayVal);
 
     const btn = $("submit-btn");
     btn.disabled = true;
@@ -3267,7 +3842,6 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
       renderSidebar();
       setTimeout(() => fetchDashboardData(false), 1200);
     } catch (err) {
-      // Simpan ke Antrean Offline agar data tidak hilang di lapangan!
       const q = loadQueue();
       q.push({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, createdAt: new Date().toISOString(), payload });
       saveQueue(q);
@@ -3280,7 +3854,6 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
       btn.innerHTML = `<i class="fas fa-paper-plane mr-2"></i> Simpan ke ${TARGET_TAB}`;
     }
 
-    // Update tampilan Modal Hasil secara jujur (Hijau = Terkirim, Kuning = Antrean Offline)
     const banner = $("result-sync-banner"), modalTitle = $("result-modal-title");
     if (syncOk) {
       modalTitle.className = "text-lg font-bold text-emerald-700";
@@ -3292,7 +3865,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
       modalTitle.className = "text-lg font-bold text-amber-700";
       modalTitle.innerHTML = `<i class="fas fa-cloud-arrow-up mr-2"></i>Tersimpan di Antrean Perangkat`;
       banner.className = "mb-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-300";
-      banner.innerHTML = `<i class="fas fa-triangle-exclamation mr-1.5"></i>Koneksi ke Google Sheet sedang terganggu. Data <b>aman tersimpan di Antrean Offline</b> dan akan dikirim otomatis saat sinyal stabil (atau klik tombol Kuning di bagian atas).`;
+      banner.innerHTML = `<i class="fas fa-triangle-exclamation mr-1.5"></i>Koneksi ke Google Sheet sedang terganggu. Data <b>aman tersimpan di Antrean Offline</b> dan akan dikirim otomatis saat sinyal stabil.`;
     }
 
     $("result-summary").textContent =
@@ -3305,6 +3878,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
 • Validator     : ${payload.validator_name} (${payload.validator_role})
 • Tanggal       : ${payload.training_date}
 • Validasi Ke-  : ${payload.validasi_ke}
+• Gabung TC Day : ${tcInfo.display} (${tcInfo.statusLabel})
 ${m.floor ? `• Floor         : ${payload.training_floor}\n` : ""}--------------------------------------
 📊 *SKOR RATA-RATA : ${avg.toFixed(2)} / 5.00* (${isPass ? "✅ LULUS KKM (≥ 3.50)" : "⚠️ RE-TRAINING (< 3.50)"})
 🏅 *PREDIKAT       : ${pred}*
@@ -3315,8 +3889,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     openModal("result-modal");
   }
 
-  function copyResultText() {
-    const text = $("result-summary")?.textContent || "";
+  function copyTextRobust(text, successMsg) {
     if (!text) return;
     const fallbackCopy = () => {
       const ta = document.createElement("textarea");
@@ -3328,16 +3901,18 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
       let ok = false;
       try { ok = document.execCommand("copy"); } catch (_) {}
       ta.remove();
-      if (ok) showToast("Rekap hasil validasi berhasil disalin untuk WhatsApp!");
-      else showToast("Gagal menyalin otomatis. Silakan blok teks di atas lalu salin manual.", "err");
+      if (ok) showToast(successMsg);
+      else showToast("Gagal menyalin otomatis. Silakan salin secara manual.", "err");
     };
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      navigator.clipboard.writeText(text)
-        .then(() => showToast("Rekap hasil validasi berhasil disalin untuk WhatsApp!"))
-        .catch(fallbackCopy);
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallbackCopy);
     } else {
       fallbackCopy();
     }
+  }
+
+  function copyResultText() {
+    copyTextRobust($("result-summary")?.textContent || "", "Rekap hasil validasi berhasil disalin untuk WhatsApp!");
   }
 
   function confetti() {
@@ -3372,8 +3947,8 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
 
     $("badge-category").textContent = TARGET_TAB;
     $("form-title").textContent = "DASHBOARD MONITORING VALIDASI";
-    $("hero-desc").textContent = "Analitik kelulusan, grafik tren bulanan, nilai per materi, serta profil lengkap masing-masing crew langsung dari Google Sheets.";
-    $("hero-chips").innerHTML = [`${MODULES.length} materi`, "KKM ≥ 3.50", "Klik Crew untuk Detail"].map(t => `<span class="chip">${esc(t)}</span>`).join("");
+    $("hero-desc").textContent = "Analitik kelulusan, grafik tren bulanan, nilai per materi, serta Kartu Profil Crew lengkap dengan TC Day langsung dari Google Sheets.";
+    $("hero-chips").innerHTML = [`${MODULES.length} materi`, "KKM ≥ 3.50", "Klik Crew untuk Kartu Profil"].map(t => `<span class="chip">${esc(t)}</span>`).join("");
     $("vstepper").innerHTML = "";
     $("modchips").innerHTML = "";
     $("crumb").innerHTML = `<i class="fas fa-chart-line text-amber-400 mr-1.5"></i> Dashboard Monitoring`;
@@ -3424,7 +3999,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
 
   function renderDashboardSkeleton() {
     $("outlet-trainer-summary").innerHTML = Array.from({ length: 3 }, () => `<div class="p-3.5 rounded-2xl bg-white border border-slate-100 space-y-2"><div class="skel w-2/3"></div><div class="skel w-1/2"></div></div>`).join("");
-    $("history-body").innerHTML = Array.from({ length: 4 }, () => `<tr><td colspan="9" class="py-3 px-4"><div class="skel w-full"></div></td></tr>`).join("");
+    $("history-body").innerHTML = Array.from({ length: 4 }, () => `<tr><td colspan="10" class="py-3 px-4"><div class="skel w-full"></div></td></tr>`).join("");
   }
 
   function inferId(r) {
@@ -3447,29 +4022,33 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     const mf = $("filter-module")?.value || "ALL";
     const mKey = $("filter-month")?.value || "ALL";
     const stFilter = $("filter-status")?.value || "ALL";
-    return recs.map((r, i) => ({
-      r, i,
-      mid: inferId(r),
-      score: Number(r.avg_score) || 0,
-      crew: String(r.crew_name || "").trim(),
-      email: String(r.crew_email || "").trim().toLowerCase(),
-      crewKey: normalizeCrewKey(r),
-      mKey: parseMonthKey(r.training_date),
-      date: parseDateTimestamp(r.training_date)
-    })).filter(x => {
+    return recs.map((r, i) => {
+      const mid = inferId(r);
+      const crewKey = normalizeCrewKey(r);
+      const tcDay = extractTcDay(r, mid, crewKey);
+      return {
+        r, i, mid,
+        score: Number(r.avg_score) || 0,
+        crew: String(r.crew_name || "").trim(),
+        email: String(r.crew_email || "").trim().toLowerCase(),
+        crewKey,
+        tcDay,
+        mKey: parseMonthKey(r.training_date),
+        date: parseDateTimestamp(r.training_date)
+      };
+    }).filter(x => {
       if (mKey !== "ALL" && x.mKey !== mKey) return false;
       if (mf !== "ALL" && x.mid !== mf) return false;
       if (stFilter === "PASS" && x.score < PASSING_SCORE) return false;
       if (stFilter === "RETRAIN" && (x.score <= 0 || x.score >= PASSING_SCORE)) return false;
       if (q) {
-        const hay = `${x.crew} ${x.email} ${x.r.validator_name || ""} ${x.r.validator_role || ""} ${x.r.outlet || ""} ${x.r.module_title || ""}`.toLowerCase();
+        const tci = getTcDayInfo(x.tcDay); const hay = `${x.crew} ${x.email} ${x.r.validator_name || ""} ${x.r.validator_role || ""} ${x.r.outlet || ""} ${x.r.module_title || ""} ${x.tcDay} ${tci.display} ${tci.statusLabel}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
   }
 
-  // Agregasi Akurat berbasis Email Crew (mencegah 2 crew bernama sama tertukar / tergabung!)
   function agg(rows) {
     const sorted = rows.filter(x => x.score > 0).sort((a, b) => a.date - b.date || a.i - b.i);
     const mod = {}, crews = {};
@@ -3483,6 +4062,10 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
         name: x.crew || "Tanpa Nama",
         email: x.email || "",
         outlet: "",
+        lastDate: "",
+        tcDayLatest: "",
+        tcDayHistory: [],
+        tcDayByMod: {},
         by: {},
         attempts: {},
         history: []
@@ -3490,6 +4073,15 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
       if (x.crew) c.name = x.crew;
       if (x.email) c.email = x.email;
       if (x.r.outlet) c.outlet = x.r.outlet;
+      if (x.r.training_date) c.lastDate = String(x.r.training_date).trim();
+      if (x.tcDay) {
+        c.tcDayLatest = x.tcDay;
+        c.tcDayByMod[x.mid] = x.tcDay;
+        const disp = formatTcDayDisplay(x.tcDay);
+        if (!c.tcDayHistory.some(v => v.toLowerCase() === disp.toLowerCase())) {
+          c.tcDayHistory.push(disp);
+        }
+      }
       c.by[x.mid] = x.score;
       c.attempts[x.mid] = (c.attempts[x.mid] || 0) + 1;
       c.history.push(x);
@@ -3507,7 +4099,6 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     return { mod, list };
   }
 
-  // Satu fungsi animasi angka tunggal yang bersih (tanpa tabrakan MutationObserver!)
   function animateStat(id, to, decimals, suffix = "") {
     const el = $(id);
     if (!el) return;
@@ -3554,7 +4145,6 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     animateStat("stat-crews", new Set(rows.map(x => x.crewKey).filter(Boolean)).size, 0);
   }
 
-  // Grafik SVG Area & Line Chart Asli untuk Tren Bulanan
   function renderTrendChart(rows) {
     const el = $("trend-chart"), bd = $("trend-badge");
     if (!el) return;
@@ -3680,7 +4270,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
           return `<div>
             <div class="flex justify-between text-xs mb-1">
               <span class="font-semibold text-slate-700"><i class="fas ${esc(m.icon)} text-red-500 mr-1.5"></i>${esc(m.short)}</span>
-              <span class="text-slate-500"><b class="text-slate-800">${a ? a.toFixed(2) : "-"}</b> · ${mod[m.id]?.c || 0} data</span>
+              <span class="text-slate-500"><b class="text-slate-800 cp-num">${a ? a.toFixed(2) : "-"}</b> · ${mod[m.id]?.c || 0} data</span>
             </div>
             <div class="bar"><i class="b-${lvOf(a)}" style="--w:${(a / 5 * 100).toFixed(1)}%"></i></div>
           </div>`;
@@ -3700,14 +4290,17 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     <tr>${MODULES.map(m => `<th class="th" title="${esc(m.title)}">${esc(m.short)}</th>`).join("")}</tr>`;
 
     $("matrix-body").innerHTML = list.length ? list.map((c, i) => `
-      <tr data-crew-key="${esc(c.key)}" onclick="App.openCrewDetail(this.dataset.crewKey)" class="hover:bg-orange-50/90 transition cursor-pointer group" title="Klik untuk melihat detail & riwayat ${esc(c.name)}">
-        <td class="px-4 py-3 min-w-[200px]">
+      <tr data-crew-key="${esc(c.key)}" onclick="App.openCrewDetail(this.dataset.crewKey)" class="hover:bg-orange-50/90 transition cursor-pointer group" title="Klik untuk membuka Kartu Profil & TC Day ${esc(c.name)}">
+        <td class="px-4 py-3 min-w-[215px]">
           <div class="font-bold text-slate-800 group-hover:text-orange-700 transition flex items-center gap-1.5">
             <span>${["🥇", "🥈", "🥉"][i] || ""}</span>
             <span>${esc(c.name)}</span>
             <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-orange-500 ml-0.5"></i>
           </div>
-          <div class="text-[11px] text-slate-500 truncate max-w-[230px]">${esc(c.outlet || "-")}</div>
+          <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+            <span class="text-[11px] text-slate-500 truncate max-w-[180px]">${esc(c.outlet || "-")}</span>
+            ${c.tcDayLatest ? renderTcDayBadge(c.tcDayLatest) : ""}
+          </div>
         </td>
         ${MODULES.map(m => {
           const s = c.by[m.id];
@@ -3730,7 +4323,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
 
     const sortedHistory = [...rows].sort((a, b) => b.date - a.date || b.i - a.i);
     const showRows = sortedHistory.slice(0, historyLimit);
-    $("history-body").innerHTML = showRows.length ? showRows.map(({ r, score }) => {
+    $("history-body").innerHTML = showRows.length ? showRows.map(({ r, score, tcDay }) => {
       const ok = score > 0;
       const vInfo = r.validator_name ? `${r.validator_name}${r.validator_role ? ` (${r.validator_role})` : ""}` : "-";
       const statusBadge = !ok
@@ -3745,11 +4338,12 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
         <td class="py-3 px-4 text-slate-600">${esc(r.outlet || "-")}</td>
         <td class="py-3 px-4 text-slate-700 font-medium">${esc(vInfo)}</td>
         <td class="py-3 px-4 text-center">${esc(r.validasi_ke || "-")}</td>
+        <td class="py-3 px-4 text-center whitespace-nowrap">${tcDay ? renderTcDayBadge(tcDay) : `<span class="text-slate-300">–</span>`}</td>
         <td class="py-3 px-4 text-center">${ok ? `<span class="cell sc-${lvOf(score)}">${score.toFixed(2)}</span>` : "-"}</td>
         <td class="py-3 px-4 whitespace-nowrap text-slate-600">${esc(r.predikat || (ok ? getPredikat(score) : "-"))}</td>
         <td class="py-3 px-4 text-center whitespace-nowrap">${statusBadge}</td>
       </tr>`;
-    }).join("") : `<tr><td colspan="9" class="py-8 text-center text-slate-400">Belum ada data yang sesuai filter.</td></tr>`;
+    }).join("") : `<tr><td colspan="10" class="py-8 text-center text-slate-400">Belum ada data yang sesuai filter.</td></tr>`;
 
     const pg = $("history-pagination");
     if (pg) {
@@ -3764,67 +4358,278 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     renderAll(true);
   }
 
-  // Modal Drill-Down Profil & Riwayat Crew
+  /* ==================== REDESIGN KARTU PROFIL EVALUASI CREW ==================== */
   function openCrewDetail(crewKey) {
     const c = lastAggMap[crewKey];
     if (!c) return;
-    $("crew-modal-name").textContent = c.name;
-    $("crew-modal-meta").textContent = `${c.outlet || "Outlet belum tercatat"}${c.email ? ` · ${c.email}` : ""}`;
 
+    const lv = LEVELS[lvOf(c.avg) - 1];
     const missingMods = MODULES.filter(m => c.by[m.id] == null);
+    const tcInfo = getTcDayInfo(c.tcDayLatest);
+    const tcTone = tcInfo.isOnTime === true ? "ontime" : tcInfo.isOnTime === false ? "late" : "";
+    const hasMultiTc = c.tcDayHistory.length > 1;
+
+    // Semicircle gauge geometry: center (100,100), r=74 => L = pi*74 = 232.48
+    const ARC_LEN = 232.48;
+    const pct = Math.max(0, Math.min(1, c.avg / 5));
+    const targetOffset = (ARC_LEN * (1 - pct)).toFixed(2);
+    const isLite = document.documentElement.classList.contains("lite");
+
+    const heroTcBadge = tcInfo.isOnTime === true
+      ? `<span class="cp-tc-hero-badge ontime">${svgIcon("check", 12)} On Time</span>`
+      : tcInfo.isOnTime === false
+      ? `<span class="cp-tc-hero-badge late">${svgIcon("clock", 12)} Tidak On Time</span>`
+      : "";
+
+    const kpiTcClass = tcInfo.isOnTime === true ? "cp-kpi-ontime" : tcInfo.isOnTime === false ? "cp-kpi-late" : "cp-kpi-tc";
+    const kpiTcLabelColor = tcInfo.isOnTime === true ? "text-emerald-800" : tcInfo.isOnTime === false ? "text-rose-800" : "text-orange-800/80";
+    const kpiTcValColor = tcInfo.isOnTime === true ? "text-emerald-950" : tcInfo.isOnTime === false ? "text-rose-950" : "text-orange-950";
+    const kpiTcSubHtml = tcInfo.isOnTime === true
+      ? `<div class="text-[10px] font-extrabold text-emerald-700 mt-0.5 flex items-center gap-1">${svgIcon("check", 10)}On Time</div>`
+      : tcInfo.isOnTime === false
+      ? `<div class="text-[10px] font-extrabold text-rose-700 mt-0.5 flex items-center gap-1">${svgIcon("clock", 10)}Tidak On Time</div>`
+      : "";
+
+    // 1. HEADER KARTU PROFIL (Espresso-Ember Brand Identity + Avatar + TC Day Spotlight)
+    $("crew-modal-header").innerHTML = `
+      <div class="relative z-10 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3.5 min-w-0">
+          <div class="cp-avatar" aria-hidden="true">
+            ${esc(getInitials(c.name))}
+            <span class="cp-avatar-dot" style="background:${c.passed ? "#22c55e" : "#f59e0b"}"></span>
+          </div>
+          <div class="min-w-0">
+            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-amber-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+              Kartu Profil Evaluasi Crew
+            </div>
+            <h3 id="crew-modal-name" class="cp-title text-xl sm:text-2xl font-extrabold text-white leading-tight truncate mt-0.5">${esc(c.name)}</h3>
+            <div class="flex flex-wrap items-center gap-1.5 mt-2">
+              <span class="cp-meta-chip">${svgIcon("store", 12, "text-amber-300 shrink-0")}<span class="truncate">${esc(c.outlet || "Outlet belum tercatat")}</span></span>
+              ${c.email ? `<span class="cp-meta-chip">${svgIcon("mail", 12, "text-amber-300 shrink-0")}<span class="truncate">${esc(c.email)}</span></span>` : ""}
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="App.closeModal('crew-detail-modal')" aria-label="Tutup profil crew"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-orange-100 hover:text-white grid place-items-center transition shrink-0">
+          ${svgIcon("close", 17)}
+        </button>
+      </div>
+
+      <!-- Spotlight Gabung TC Day (< 6 = Tidak On Time, >= 6 = On Time Hijau) -->
+      <div class="cp-tc-strip ${tcTone}">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="cp-tc-icon ${tcTone}">${svgIcon(tcInfo.isOnTime === true ? "check" : tcInfo.isOnTime === false ? "clock" : "flag", 16)}</div>
+          <div class="min-w-0">
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.1em] ${tcInfo.isOnTime === true ? "text-emerald-200" : tcInfo.isOnTime === false ? "text-rose-200" : "text-amber-200/90"}">Gabung di TC Day</div>
+            <div class="flex flex-wrap items-center gap-2 mt-1">
+              ${tcInfo.hasValue
+                ? `<span class="cp-title text-base sm:text-lg font-extrabold text-white leading-none">${esc(tcInfo.display)}</span>${heroTcBadge}`
+                : `<span class="text-sm font-semibold text-orange-100/70 italic">Belum tercatat</span>`}
+              ${hasMultiTc
+                ? `<span class="text-[11px] font-semibold text-white/90 bg-black/25 px-2 py-0.5 rounded-full border border-white/15 truncate max-w-full">Riwayat: ${c.tcDayHistory.map(t => esc(t)).join(" → ")}</span>`
+                : ""}
+            </div>
+          </div>
+        </div>
+        ${c.lastDate ? `
+        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-orange-100/85 bg-black/25 px-2.5 py-1 rounded-full border border-white/10 shrink-0">
+          ${svgIcon("calendar", 12, "text-amber-300")}
+          <span>Update: <b class="text-white cp-num">${esc(c.lastDate)}</b></span>
+        </div>` : ""}
+      </div>`;
+
+    // 2. BODY KARTU PROFIL
+    const completionPct = Math.round((c.n / Math.max(1, MODULES.length)) * 100);
+
     const modCards = MODULES.map(m => {
       const s = c.by[m.id];
       const att = c.attempts[m.id] || 0;
-      return `<div class="p-3 rounded-2xl border ${s == null ? "bg-slate-50 border-dashed border-slate-200" : "bg-white border-slate-200"} flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="text-xs font-bold text-slate-800 truncate"><i class="fas ${esc(m.icon)} text-orange-600 mr-1.5"></i>${esc(m.short)}</div>
-          <div class="text-[10px] text-slate-400">${s == null ? "Belum divalidasi" : `${getPredikat(s)}${att > 1 ? ` · ${att}x validasi` : ""}`}</div>
+      const modTcBadge = renderTcDayBadge(c.tcDayByMod[m.id] || "");
+      const hasScore = s != null;
+      const mLv = hasScore ? lvOf(s) : 0;
+      const barW = hasScore ? (s / 5 * 100).toFixed(1) : 0;
+
+      return `<div class="cp-mod-card ${hasScore ? "" : "empty"}">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl ${hasScore ? "bg-orange-50 text-orange-600 border border-orange-200/70" : "bg-stone-200/70 text-stone-400"} grid place-items-center shrink-0 text-xs">
+              <i class="fas ${esc(m.icon)}"></i>
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-slate-900 truncate">${esc(m.short)}</div>
+              <div class="text-[10px] font-semibold text-slate-400">Validasi Ke-${m.validasi}</div>
+            </div>
+          </div>
+          ${hasScore
+            ? `<span class="cell sc-${mLv} shrink-0">${s.toFixed(2)}</span>`
+            : `<span class="text-[11px] font-bold text-stone-400 px-2 py-0.5 rounded-lg bg-stone-200/60 shrink-0">Belum</span>`}
         </div>
-        ${s != null ? `<span class="cell sc-${lvOf(s)}">${s.toFixed(2)}</span>` : `<span class="text-xs font-semibold text-slate-400">–</span>`}
+
+        <div class="cp-bar"><i class="${hasScore ? `b-${mLv}` : ""}" style="width:${barW}%"></i></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+          <span class="${hasScore ? "text-slate-600 font-semibold" : "text-stone-400 italic"} truncate">
+            ${hasScore ? `${esc(getPredikat(s))}${att > 1 ? ` · ${att}x uji` : ""}` : "Menunggu validasi"}
+          </span>
+          ${modTcBadge}
+        </div>
       </div>`;
     }).join("");
 
-    const histRows = [...c.history].reverse().map(x => {
+    const histItems = [...c.history].reverse().map(x => {
       const r = x.r;
-      return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="font-bold text-slate-800">${esc(r.module_title || x.mid)}</span>
-          <span class="cell sc-${lvOf(x.score)}">${x.score.toFixed(2)}</span>
-        </div>
-        <div class="text-[11px] text-slate-500 mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
-          <span><i class="far fa-calendar mr-1"></i>${esc(r.training_date || "-")}</span>
-          <span><i class="fas fa-user-check mr-1"></i>${esc(r.validator_name || "-")}${r.validator_role ? ` (${esc(r.validator_role)})` : ""}</span>
+      const hLv = lvOf(x.score);
+      const hColor = LEVELS[hLv - 1].c;
+      const recTcBadge = renderTcDayBadge(x.tcDay);
+      return `<div class="cp-tl-item">
+        <span class="cp-tl-dot" style="background:${hColor}"></span>
+        <div class="flex items-start justify-between gap-2.5">
+          <div class="min-w-0">
+            <div class="font-bold text-slate-900 text-xs sm:text-[13px] leading-snug">${esc(r.module_title || x.mid)}</div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[11px] text-slate-500 font-medium">
+              <span class="inline-flex items-center gap-1 cp-num">${svgIcon("calendar", 11, "text-slate-400")}${esc(r.training_date || "-")}</span>
+              <span class="inline-flex items-center gap-1">${svgIcon("user", 11, "text-slate-400")}${esc(r.validator_name || "-")}${r.validator_role ? ` (${esc(r.validator_role)})` : ""}</span>
+              ${recTcBadge}
+            </div>
+          </div>
+          <span class="cell sc-${hLv} shrink-0">${x.score.toFixed(2)}</span>
         </div>
       </div>`;
     }).join("");
 
     $("crew-modal-body").innerHTML = `
-      <div class="p-4 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 text-white flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Rata-Rata Keseluruhan</div>
-          <div class="text-2xl font-extrabold text-amber-400 mt-0.5">${c.avg.toFixed(2)} <span class="text-xs text-slate-300 font-normal">/ 5.00 · ${esc(getPredikat(c.avg))}</span></div>
-        </div>
-        <div class="text-right">
-          <span class="px-3 py-1 rounded-full text-xs font-bold ${c.passed ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30" : "bg-amber-500/20 text-amber-300 border border-amber-400/30"}">
-            ${c.passed ? "✅ Lulus KKM (≥ 3.50)" : "⚠️ Perlu Re-Training"}
-          </span>
-          <div class="text-[11px] text-slate-300 mt-1">${c.n} dari ${MODULES.length} materi selesai</div>
+      <!-- Kartu Ringkasan Skor (SVG Gauge + KPI Grid) -->
+      <div class="cp-scorecard">
+        <div class="grid grid-cols-1 sm:grid-cols-[175px_1fr] gap-4 items-center">
+          <div class="flex flex-col items-center justify-center">
+            <div class="relative w-[170px] h-[100px]">
+              <svg viewBox="0 0 200 116" class="w-full h-full overflow-visible" aria-hidden="true">
+                <path d="M 26 100 A 74 74 0 0 1 174 100" fill="none" stroke="#efe6dc" stroke-width="14" stroke-linecap="round"/>
+                <path id="cp-gauge-arc" class="cp-gauge-arc" d="M 26 100 A 74 74 0 0 1 174 100" fill="none" stroke="${lv.c}" stroke-width="14" stroke-linecap="round"
+                  stroke-dasharray="${ARC_LEN}" stroke-dashoffset="${isLite ? targetOffset : ARC_LEN}"/>
+                <!-- KKM Threshold Tick Mark (3.50 / 5.00 => 70%) -->
+                <line x1="137.6" y1="48.2" x2="149.4" y2="32.0" stroke="#231008" stroke-width="2.4" stroke-linecap="round"/>
+                <text x="155" y="29" font-size="9.5" font-weight="800" fill="#6b341b">KKM</text>
+              </svg>
+              <div class="absolute inset-x-0 bottom-0.5 text-center leading-none">
+                <div class="cp-score-big cp-num text-3xl font-extrabold text-slate-900">${c.avg.toFixed(2)}</div>
+                <div class="text-[10.5px] font-bold text-slate-400 mt-0.5">dari 5.00</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Predikat Kompetensi</div>
+                <div class="cp-title text-lg font-extrabold text-slate-900 leading-tight mt-0.5">${esc(lv.t)}</div>
+              </div>
+              <span class="cp-stamp ${c.passed ? "cp-stamp-ok" : "cp-stamp-warn"}">
+                ${svgIcon(c.passed ? "check" : "alert", 13)}
+                ${c.passed ? "Lulus KKM ≥ 3.50" : "Re-Training < 3.50"}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div class="cp-kpi ${kpiTcClass}">
+                <div class="text-[9.5px] font-extrabold uppercase tracking-wide ${kpiTcLabelColor}">Gabung TC Day</div>
+                <div class="text-xs sm:text-sm font-extrabold ${kpiTcValColor} truncate mt-0.5" title="${esc(tcInfo.hasValue ? `${tcInfo.display}${tcInfo.statusLabel ? ` (${tcInfo.statusLabel})` : ""}` : "Belum diisi")}">${esc(tcInfo.display || "–")}</div>
+                ${kpiTcSubHtml}
+              </div>
+              <div class="cp-kpi">
+                <div class="text-[9.5px] font-extrabold uppercase tracking-wide text-slate-500">Materi</div>
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 cp-num mt-0.5">${c.n}/${MODULES.length} <span class="text-[10px] font-semibold text-slate-400">(${completionPct}%)</span></div>
+              </div>
+              <div class="cp-kpi">
+                <div class="text-[9.5px] font-extrabold uppercase tracking-wide text-slate-500">Total Uji</div>
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 cp-num mt-0.5">${c.history.length}x</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      ${missingMods.length ? `<div class="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900"><i class="fas fa-circle-exclamation text-amber-600 mr-1.5"></i><b>Materi belum diambil:</b> ${missingMods.map(m => esc(m.short)).join(", ")}</div>` : ""}
+      ${missingMods.length ? `
+      <div class="px-3.5 py-2.5 rounded-2xl bg-amber-50 border border-amber-200/90 text-xs text-amber-950 flex items-start gap-2.5">
+        <span class="text-amber-600 mt-0.5 shrink-0">${svgIcon("alert", 15)}</span>
+        <div>
+          <span class="font-bold">Materi belum divalidasi (${missingMods.length}):</span>
+          <span class="text-amber-900/90">${missingMods.map(m => esc(m.short)).join(", ")}</span>
+        </div>
+      </div>` : ""}
 
+      <!-- Capaian per Materi -->
       <div>
-        <h4 class="lbl mb-2">Capaian per Materi</h4>
+        <div class="cp-sec-head">
+          <h4 class="cp-sec-title">${svgIcon("layers", 13, "text-orange-600")} Capaian per Materi</h4>
+          <span class="text-[11px] font-bold text-slate-500 cp-num">${c.n} dari ${MODULES.length} selesai</span>
+        </div>
         <div class="grid sm:grid-cols-2 gap-2.5">${modCards}</div>
       </div>
 
+      <!-- Riwayat Validasi (Timeline) -->
       <div>
-        <h4 class="lbl mb-2">Riwayat Validasi (${c.history.length})</h4>
-        <div class="space-y-2 max-h-60 overflow-y-auto pr-1">${histRows}</div>
+        <div class="cp-sec-head">
+          <h4 class="cp-sec-title">${svgIcon("clock", 13, "text-orange-600")} Riwayat Validasi</h4>
+          <span class="text-[11px] font-bold text-slate-500 cp-num">${c.history.length} catatan</span>
+        </div>
+        <div class="cp-timeline">${histItems}</div>
       </div>`;
 
+    // 3. FOOTER KARTU PROFIL
+    $("crew-modal-footer").innerHTML = `
+      <button type="button" data-crew-key="${esc(c.key)}" onclick="App.copyCrewProfileText(this.dataset.crewKey)"
+        class="btn !py-2 !px-4 text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5 flex-1 sm:flex-initial">
+        ${svgIcon("copy", 14)} <span>Salin Profil (WhatsApp)</span>
+      </button>
+      <button type="button" onclick="App.closeModal('crew-detail-modal')"
+        class="btn !py-2 !px-5 text-xs sm:text-sm bg-slate-900 hover:bg-slate-800 text-white flex-1 sm:flex-initial">
+        Tutup
+      </button>`;
+
     openModal("crew-detail-modal");
+    const bodyEl = $("crew-modal-body");
+    if (bodyEl) bodyEl.scrollTop = 0;
+
+    if (!isLite) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const arc = $("cp-gauge-arc");
+        if (arc) arc.style.strokeDashoffset = targetOffset;
+      }));
+    }
+  }
+
+  function copyCrewProfileText(crewKey) {
+    const c = lastAggMap[crewKey];
+    if (!c) return;
+    const tcInfo = getTcDayInfo(c.tcDayLatest);
+    const tcLine = tcInfo.hasValue
+      ? `${tcInfo.display}${tcInfo.statusLabel ? ` (${tcInfo.statusLabel})` : ""}`
+      : "Belum tercatat";
+    const modLines = MODULES.map(m => {
+      const s = c.by[m.id];
+      const mInfo = getTcDayInfo(c.tcDayByMod[m.id] || "");
+      const mTcTxt = mInfo.hasValue ? ` · ${mInfo.display}${mInfo.statusLabel ? ` [${mInfo.statusLabel}]` : ""}` : "";
+      return `• ${m.short}: ${s != null ? `${s.toFixed(2)} (${getPredikat(s)})${mTcTxt}` : "Belum divalidasi"}`;
+    }).join("\n");
+
+    const text =
+`🪪 *PROFIL EVALUASI CREW GO — GEPREKINAJA*
+--------------------------------------
+• Nama Crew     : ${c.name}
+• Outlet        : ${c.outlet || "-"}
+• Email         : ${c.email || "-"}
+• Gabung TC Day : ${tcLine}${c.tcDayHistory.length > 1 ? ` | Riwayat: ${c.tcDayHistory.join(" → ")}` : ""}
+--------------------------------------
+📊 *RATA-RATA : ${c.avg.toFixed(2)} / 5.00* (${c.passed ? "✅ LULUS KKM ≥ 3.50" : "⚠️ RE-TRAINING < 3.50"})
+🏅 *PREDIKAT  : ${getPredikat(c.avg)}*
+📚 *KELENGKAPAN : ${c.n}/${MODULES.length} materi (${c.history.length}x validasi)*
+--------------------------------------
+*Capaian per Materi:*
+${modLines}`;
+
+    copyTextRobust(text, "Ringkasan Kartu Profil Crew berhasil disalin untuk WhatsApp!");
   }
 
   function exportCSV(mode = "matrix") {
@@ -3832,26 +4637,32 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     let csvRows, filename;
     if (mode === "history") {
       csvRows = [
-        ["Tanggal", "Validasi Ke", "Modul", "Nama Crew", "Email Crew", "Outlet", "Validator", "Jabatan Validator", "Rata-rata", "Predikat", "Status"],
-        ...rowsData.map(({ r, score }) => [
-          r.training_date || "", r.validasi_ke || "", r.module_title || "",
-          r.crew_name || "", r.crew_email || "", r.outlet || "",
-          r.validator_name || "", r.validator_role || "",
-          score ? score.toFixed(2) : "", r.predikat || (score ? getPredikat(score) : ""),
-          score > 0 ? (score >= PASSING_SCORE ? "LULUS" : "RE-TRAINING") : ""
-        ])
+        ["Tanggal", "Validasi Ke", "Gabung TC Day", "Status TC Day", "Modul", "Nama Crew", "Email Crew", "Outlet", "Validator", "Jabatan Validator", "Rata-rata", "Predikat", "Status"],
+        ...rowsData.map(({ r, score, tcDay }) => {
+          const tci = getTcDayInfo(tcDay);
+          return [
+            r.training_date || "", r.validasi_ke || "", tci.display || "", tci.statusLabel || "", r.module_title || "",
+            r.crew_name || "", r.crew_email || "", r.outlet || "",
+            r.validator_name || "", r.validator_role || "",
+            score ? score.toFixed(2) : "", r.predikat || (score ? getPredikat(score) : ""),
+            score > 0 ? (score >= PASSING_SCORE ? "LULUS" : "RE-TRAINING") : ""
+          ];
+        })
       ];
       filename = `riwayat-validasi-detail-${getTodayLocalISO()}.csv`;
     } else {
       const { list } = agg(rowsData);
       csvRows = [
-        ["Crew", "Email Crew", "Outlet", ...MODULES.map(m => m.short), "Rata-rata", "Status"],
-        ...list.map(c => [
-          c.name, c.email, c.outlet,
-          ...MODULES.map(m => c.by[m.id] != null ? c.by[m.id].toFixed(2) : ""),
-          c.avg.toFixed(2),
-          c.passed ? "LULUS" : "RE-TRAINING"
-        ])
+        ["Crew", "Email Crew", "Outlet", "Gabung TC Day", "Status TC Day", ...MODULES.map(m => m.short), "Rata-rata", "Status"],
+        ...list.map(c => {
+          const tci = getTcDayInfo(c.tcDayLatest);
+          return [
+            c.name, c.email, c.outlet, tci.display || "", tci.statusLabel || "",
+            ...MODULES.map(m => c.by[m.id] != null ? c.by[m.id].toFixed(2) : ""),
+            c.avg.toFixed(2),
+            c.passed ? "LULUS" : "RE-TRAINING"
+          ];
+        })
       ];
       filename = `rekap-matriks-crew-${getTodayLocalISO()}.csv`;
     }
@@ -3874,7 +4685,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
   }
 
-  /* ==================== ADMIN PANEL (AMAN & ANTI KEHILANGAN EDITAN) ==================== */
+  /* ==================== ADMIN PANEL ==================== */
   function updateAdminUI() {
     const on = Boolean(adminSession && adminSession.active && Date.now() <= adminSession.expiresAt);
     const sLbl = $("sidebar-admin-label"), sSub = $("sidebar-admin-sub"), hLbl = $("header-admin-label"), sBtn = $("sidebar-admin-btn");
@@ -4001,7 +4812,6 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     $("admin-dirty-badge")?.classList.toggle("hidden", !state);
   }
 
-  // Menjaga ketikan di textarea soal tidak hilang saat tambah/hapus/urutkan soal!
   function syncCurrentModuleDomEdits(modIdx) {
     const m = MODULES[modIdx];
     if (!m) return;
@@ -4112,7 +4922,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     const sel = $("admin-module-select");
     if (!sel) return;
     const prev = sel.value;
-    sel.innerHTML = MODULES.map((m, i) => `<option value="${i}">Validasi Ke-${m.validasi} · ${esc(m.short)} (${m.questions.length} soal)</option>`).join("");
+    sel.innerHTML = MODULES.map((m, i) => `<option value="${i}">Validasi Ke-${m.validasi} · ${esc(m.short)} (1 TC Day + ${m.questions.length} soal)</option>`).join("");
     if (prev !== "" && MODULES[prev]) sel.value = prev;
   }
 
@@ -4124,8 +4934,19 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     $("admin-mod-short").value = m.short;
     $("admin-mod-pts").value = m.pts;
     $("admin-mod-title").value = m.title;
-    $("admin-q-count").textContent = `${m.questions.length} Soal`;
-    $("admin-questions-list").innerHTML = m.questions.map((q, qi) => `
+    $("admin-q-count").textContent = `1 TC Day + ${m.questions.length} Soal`;
+
+    const pinnedBanner = `
+      <div class="flex items-start gap-3 bg-orange-50/95 p-3.5 rounded-2xl border border-orange-200/90">
+        <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-red-600 to-orange-500 text-white text-xs font-bold grid place-items-center shrink-0 mt-0.5"><i class="fas fa-thumbtack"></i></span>
+        <div class="text-xs leading-relaxed">
+          <div class="font-extrabold text-orange-950">Soal Pembuka Otomatis (Aktif di Seluruh Materi · Posisi Paling Atas)</div>
+          <div class="font-semibold text-slate-800 mt-0.5">"${esc(TC_DAY_QUESTION)}"</div>
+          <div class="text-orange-800/80 mt-0.5">Isian manual validator (&lt; 6 = <b>Tidak On Time</b> · ≥ 6 = <b class="text-emerald-700">On Time [Hijau]</b>) otomatis tampil di Kartu Profil tiap peserta.</div>
+        </div>
+      </div>`;
+
+    $("admin-questions-list").innerHTML = pinnedBanner + m.questions.map((q, qi) => `
       <div class="flex items-start gap-2 bg-white p-3 rounded-2xl border border-slate-200">
         <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold grid place-items-center shrink-0 mt-1">${qi + 1}</span>
         <textarea data-qidx="${qi}" rows="2" oninput="App.markAdminDirty()" class="inp !py-2 text-sm flex-1 admin-q-input">${esc(strip(q))}</textarea>
@@ -4164,7 +4985,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     const inp = $("admin-new-question");
     const txt = (inp?.value || "").trim();
     if (!txt) { showToast("Tulis teks soal terlebih dahulu.", "err"); return; }
-    syncCurrentModuleDomEdits(idx); // Amankan ketikan di soal lain terlebih dahulu!
+    syncCurrentModuleDomEdits(idx);
     m.questions.push(txt);
     inp.value = "";
     markAdminDirty(false);
@@ -4193,7 +5014,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     if (!isAdminAuthenticated()) { openAdminLogin(); return; }
     const m = MODULES[modIdx];
     if (!m) return;
-    syncCurrentModuleDomEdits(modIdx); // Amankan ketikan di soal lain!
+    syncCurrentModuleDomEdits(modIdx);
     if (m.questions.length <= 1) { showToast("Minimal harus tersisa 1 soal.", "err"); return; }
     if (!(await askConfirm("Hapus Soal", `Hapus soal nomor ${qIdx + 1} dari ${m.short}?`))) return;
     m.questions.splice(qIdx, 1);
@@ -4397,11 +5218,16 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     onOutletComboKeydown,
     pickOutletByIndex,
     clearOutletSelection,
+    onTcDayInput,
+    onTcDayKeydown,
+    clearTcDayInput,
+    applyLastTcDay,
     onAnswer,
     jumpToNextUnanswered,
     resetCurrentForm,
     handleFormSubmit,
     copyResultText,
+    copyCrewProfileText,
     syncOfflineQueue,
     fetchDashboardData,
     onFilterChange,
@@ -4432,10 +5258,21 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
   /* ==================== INIT ==================== */
   document.addEventListener("DOMContentLoaded", () => {
     initPerformanceMode();
+    const GH_ASSET_BASE = "https://rfflprdts001.github.io/VALIDASI-CREWW/";
+    const wpProbe = new Image();
+    wpProbe.onerror = () => {
+      document.documentElement.style.setProperty("--wp-url", `url('${GH_ASSET_BASE}geprekin_aja_wallpaper_1920x1080.png')`);
+    };
+    wpProbe.src = "geprekin_aja_wallpaper_1920x1080.png";
+    const favProbe = new Image();
+    favProbe.onerror = () => {
+      const fav = $("app-favicon");
+      if (fav) fav.href = `${GH_ASSET_BASE}pt-olah-kuliner-nusantara-geprekin.png`;
+    };
+    favProbe.src = "pt-olah-kuliner-nusantara-geprekin.png";
     $("level-guide").innerHTML = LEVELS.map(L => `<li><b style="color:${L.c}">${L.n}:</b> ${esc(L.t)}</li>`).join("");
     $("level-list").innerHTML = LEVELS.map(L => `<div class="p-3 rounded-xl bg-slate-50 border-l-4" style="border-color:${L.c}"><strong>${L.e} Level ${L.n} — ${esc(L.t)}</strong><p class="mt-0.5 text-xs text-slate-600">${esc(L.d)}</p></div>`).join("");
 
-    // Tutup dropdown outlet saat klik/sentuh di luar combobox (ramah scroll mobile)
     document.addEventListener("pointerdown", ev => {
       const dd = $("outlet-dropdown");
       if (dd && !dd.classList.contains("hidden") && !ev.target.closest("#outlet-combobox")) {
@@ -4443,7 +5280,6 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
       }
     });
 
-    // Tutup modal dengan tombol Escape
     document.addEventListener("keydown", ev => {
       if (ev.key === "Escape") {
         ["level-modal", "result-modal", "crew-detail-modal", "admin-login-modal"].forEach(id => {
@@ -4453,7 +5289,6 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
       }
     });
 
-    // Auto-retry Antrean Offline saat perangkat kembali online
     window.addEventListener("online", () => syncOfflineQueue(false));
     updateOfflineQueueUI();
 
