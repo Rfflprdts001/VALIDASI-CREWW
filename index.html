@@ -1286,7 +1286,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
   const TARGET_TAB = "MONITORING VALIDASI V2";
   const PASSING_SCORE = 3.5;
   const ADMIN_SESSION_TTL_MS = 2 * 60 * 60 * 1000;
-  const TC_DAY_QUESTION = "Crew tersebut gabung di TC Day berapa?";
+  const TC_DAY_QUESTION = "Crew tersebut sudah menjalani TC Day berapa per hari ini?";
   const TC_ONTIME_MIN = 6;
 
   const $ = id => document.getElementById(id);
@@ -2879,6 +2879,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
   function extractTcDay(r, mid, crewKey) {
     const fromSheet = cleanTcDay(
       r.tc_day ?? r.tcDay ?? r.tc_day_ke ?? r.kandidat_tc_day ?? r.gabung_tc_day ??
+      r[TC_DAY_QUESTION] ?? r["Crew tersebut sudah menjalani TC day berapa per hari ini ?"] ??
       r["Crew tersebut gabung di TC Day berapa?"] ?? r["crew tersebut gabung di Tc day berapa"] ??
       r["Kandidat tersebut TC Day Keberapa?"] ?? r["TC Day"] ?? r["tc day"] ?? ""
     );
@@ -3470,7 +3471,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
 
     const savedDraft = getDrafts()[m.id] || {};
 
-    // Soal Pembuka (PALING ATAS di seluruh materi): "Crew tersebut gabung di TC Day berapa?"
+    // Soal Pembuka (PALING ATAS di seluruh materi): "Crew tersebut sudah menjalani TC Day berapa per hari ini?"
     const tcDayCardHtml = `
       <div class="q-card tc-day-card" id="qc_tc_day">
         <div class="flex flex-wrap justify-between items-start gap-2.5 mb-3">
@@ -3759,7 +3760,7 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
       }
     }
 
-    // 2. Validasi Soal Pertama: "Crew tersebut gabung di TC Day berapa?"
+    // 2. Validasi Soal Pertama: "Crew tersebut sudah menjalani TC Day berapa per hari ini?"
     const tcDayEl = $("tc-day-input");
     const tcDayVal = cleanTcDay(tcDayEl?.value || "");
     const tcInfo = getTcDayInfo(tcDayVal);
@@ -3860,7 +3861,6 @@ html.lite .q-card { content-visibility: auto; contain-intrinsic-size: auto 150px
       modalTitle.innerHTML = `<i class="fas fa-circle-check mr-2"></i>Validasi Berhasil Tersimpan`;
       banner.className = "mb-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
       banner.innerHTML = `<i class="fas fa-check mr-1.5"></i>Data telah diverifikasi masuk ke Google Spreadsheet (<b>${esc(TARGET_TAB)}</b>).`;
-      confetti();
     } else {
       modalTitle.className = "text-lg font-bold text-amber-700";
       modalTitle.innerHTML = `<i class="fas fa-cloud-arrow-up mr-2"></i>Tersimpan di Antrean Perangkat`;
@@ -3913,30 +3913,6 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
 
   function copyResultText() {
     copyTextRobust($("result-summary")?.textContent || "", "Rekap hasil validasi berhasil disalin untuk WhatsApp!");
-  }
-
-  function confetti() {
-    if (document.documentElement.classList.contains("lite")) return;
-    const c = document.createElement("canvas");
-    c.style.cssText = "position:fixed;inset:0;z-index:100;pointer-events:none";
-    c.width = innerWidth; c.height = innerHeight;
-    document.body.appendChild(c);
-    const x = c.getContext("2d"), cols = ["#dc2626", "#ff6a00", "#16a34a", "#fbbf24", "#ffffff"];
-    const P = Array.from({ length: 110 }, () => ({
-      x: innerWidth / 2, y: innerHeight / 2.2,
-      vx: (Math.random() - 0.5) * 16, vy: Math.random() * -14 - 3,
-      s: Math.random() * 7 + 5, c: cols[Math.random() * 5 | 0], r: Math.random() * 6
-    }));
-    let t = 0;
-    (function f() {
-      x.clearRect(0, 0, c.width, c.height);
-      P.forEach(p => {
-        p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.r += 0.18;
-        x.fillStyle = p.c; x.save(); x.translate(p.x, p.y); x.rotate(p.r);
-        x.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6); x.restore();
-      });
-      if (++t < 115) requestAnimationFrame(f); else c.remove();
-    })();
   }
 
   /* ==================== DASHBOARD ANALITIK & VISUALISASI ==================== */
