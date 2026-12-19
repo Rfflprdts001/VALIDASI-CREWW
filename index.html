@@ -2,8 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Form &amp; Dashboard Validasi Crew GO — Geprekinaja</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#D91E18">
+<title>Form &amp; Dashboard Validasi Crew GO — Geprekin Aja</title>
 <link id="app-favicon" rel="icon" href="pt-olah-kuliner-nusantara-geprekin.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,64 +12,72 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   try {
-    const t = localStorage.getItem("geprekin_theme_v1");
-    if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
+    const t = localStorage.getItem("geprekin_theme_v2");
+    if (t === "dark") {
       document.documentElement.dataset.theme = "dark";
+    } else {
+      document.documentElement.dataset.theme = "light";
     }
   } catch (e) {}
 </script>
 <style>
+/* ==================== GEPREKIN AJA BRAND-HARMONIZED TOKENS ==================== */
+/* Sampled directly from Geprekin Aja logo: Chili Red #D91E18, Flame Orange #F36515, Crown Gold #FAC400, AJA Green #0B9B49, Pure White #FFFFFF & Trainer Carbon #05070E */
 :root {
-  --a: #d9381e;
-  --a2: #ea580c;
-  --tx: #1c1410;
-  --mu: #6b5b51;
-  --ink: #1c1410;
-  --bg: #f3ede2;
-  --paper: #fffdf9;
-  --soft: #ece3d5;
-  --field: #ffffff;
-  --line: #d8ccb8;
-  --shad: #1c1410;
-  --ok: #15803d;
-  --bad: #be123c;
-  --warn: #b45309;
-  --info: #1d4ed8;
-  --lv1: #dc2626;
-  --lv2: #ea580c;
-  --lv3: #d97706;
-  --lv4: #2563eb;
-  --lv5: #16a34a;
+  --a: #D91E18;
+  --a2: #F36515;
+  --gold: #F5B800;
+  --tx: #14171F;
+  --mu: #5A6272;
+  --ink: #1E2330;
+  --bg: #F5F4F0;
+  --paper: #FFFFFF;
+  --soft: #EFECE6;
+  --field: #FFFFFF;
+  --line: #DEDAD2;
+  --shad: #1E2330;
+  --ok: #0B9B49;
+  --bad: #D91E18;
+  --warn: #C96A04;
+  --info: #1D4ED8;
+  --lv1: #D91E18;
+  --lv2: #F36515;
+  --lv3: #D98A00;
+  --lv4: #2563EB;
+  --lv5: #0B9B49;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --a: #f97316;
-  --a2: #fb923c;
-  --tx: #f6efe6;
-  --mu: #b5a597;
-  --ink: #5c4b40;
-  --bg: #130f0d;
-  --paper: #1d1714;
-  --soft: #271f1b;
-  --field: #16110f;
-  --line: #3a2f29;
-  --shad: #070504;
-  --ok: #22c55e;
-  --bad: #fb7185;
-  --warn: #f59e0b;
-  --info: #60a5fa;
-  --lv1: #f87171;
-  --lv2: #fb923c;
-  --lv3: #fbbf24;
-  --lv4: #60a5fa;
-  --lv5: #4ade80;
+  --a: #F36515;
+  --a2: #E62E25;
+  --gold: #FAC400;
+  --tx: #F3F5FA;
+  --mu: #98A2B6;
+  --ink: #343D52;
+  --bg: #07090F;
+  --paper: #10141E;
+  --soft: #171D2B;
+  --field: #0B0E16;
+  --line: #242C3E;
+  --shad: #020306;
+  --ok: #17B95C;
+  --bad: #FB5A5A;
+  --warn: #F7A61C;
+  --info: #60A5FA;
+  --lv1: #FB5A5A;
+  --lv2: #FB7E2E;
+  --lv3: #FACC15;
+  --lv4: #60A5FA;
+  --lv5: #22C55E;
   color-scheme: dark;
 }
 
+*, *::before, *::after { box-sizing: border-box; }
 html {
   background: var(--bg);
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -76,17 +85,18 @@ body {
   color: var(--tx);
   overflow-x: hidden;
 }
-/* Subtle Tactile SVG Paper Grain */
+
+/* Subtle Tactile SVG Paper Grain (Anti-Slop Craft) */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 999;
-  opacity: 0.032;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-:root[data-theme="dark"] body::after { opacity: 0.04; }
+:root[data-theme="dark"] body::after { opacity: 0.035; }
 
 h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-big, .stamp {
   font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
@@ -115,6 +125,13 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
 .bdr-line { border-color: var(--line); }
 .bdr-ink { border-color: var(--ink); }
 
+/* 4-Color Geprekin Aja Signature Ribbon */
+.brand-ribbon {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #D91E18 0% 42%, #F36515 42% 72%, #FAC400 72% 84%, #0B9B49 84% 100%);
+}
+
 /* Native View Transitions */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -122,27 +139,86 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
   animation-timing-function: cubic-bezier(.22, 1, .36, 1);
 }
 
-/* Quiet Sidebar + Signature Active State */
-.side {
-  background: var(--paper);
-  color: var(--tx);
-  border-right: 2px solid var(--ink);
-}
+/* ==================== BRAND LOGO CONTAINERS (SEAMLESS BLEND) ==================== */
+/* White-plate logo blends 100% invisibly with pt-olah-kuliner-nusantara-geprekin.png */
 .logo-chip {
-  width: 184px;
-  height: 68px;
+  width: 168px;
+  height: 58px;
   overflow: hidden;
   border-radius: 14px;
-  background: #ffffff;
-  border: 1.5px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--shad);
+  background: #FFFFFF;
+  border: 1.5px solid var(--line);
+  box-shadow: 0 2px 0 var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 10px;
+  padding: 4px 10px;
+}
+:root[data-theme="dark"] .logo-chip {
+  border-color: var(--ink);
+  box-shadow: 0 2px 0 var(--shad);
 }
 .logo-chip img { width: 100%; height: 100%; object-fit: contain; }
 
+.mob-brand-pill {
+  height: 36px;
+  width: 96px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--line);
+  padding: 2px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.mob-brand-pill img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Carbon Crest Stage blends 100% invisibly with geprekin-aja-trainer-v2.png (#05070E) */
+.trainer-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 50%, #101524 0%, #05070E 74%);
+  border: 1.5px solid #1E2538;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.trainer-stage img {
+  width: 100%;
+  height: 100%;
+  max-height: 185px;
+  object-fit: contain;
+  -webkit-mask-image: radial-gradient(ellipse 86% 84% at 50% 50%, #000 62%, transparent 99%);
+  mask-image: radial-gradient(ellipse 86% 84% at 50% 50%, #000 62%, transparent 99%);
+}
+.mob-trainer-crest {
+  width: 78px;
+  height: 46px;
+  border-radius: 11px;
+  background: radial-gradient(circle at 50% 50%, #111627 0%, #05070E 78%);
+  border: 1.5px solid #232B3F;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.mob-trainer-crest img {
+  width: 122%;
+  height: 122%;
+  object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 66%, transparent 100%);
+}
+
+/* ==================== QUIET SIDEBAR + SIGNATURE ACTIVE STATE ==================== */
+.side {
+  background: var(--paper);
+  color: var(--tx);
+  border-right: 1.5px solid var(--line);
+}
 .nav {
   position: relative;
   overflow: hidden;
@@ -150,7 +226,7 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
   align-items: center;
   gap: .65rem;
   width: 100%;
-  padding: .56rem .75rem;
+  padding: .58rem .75rem;
   border-radius: 13px;
   text-align: left;
   font-size: .83rem;
@@ -159,19 +235,19 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
   background: transparent;
   border: 1.5px solid transparent;
   cursor: pointer;
-  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease;
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
 .nav .nav-ic {
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 2rem;
+  height: 2rem;
   display: grid;
   place-items: center;
-  border-radius: 9px;
+  border-radius: 10px;
   background: var(--soft);
   border: 1px solid var(--line);
   color: var(--mu);
   flex-shrink: 0;
-  transition: background .16s ease, color .16s ease, border-color .16s ease;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 .nav small { display: block; font-size: 10.5px; font-weight: 500; color: var(--mu); }
 .nav:hover {
@@ -180,9 +256,9 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
 }
 .nav:hover .nav-ic { color: var(--tx); border-color: var(--ink); }
 .nav.on {
-  background: color-mix(in srgb, var(--a) 13%, var(--paper));
-  border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--a);
+  background: color-mix(in srgb, var(--a) 10%, var(--paper));
+  border: 1.5px solid var(--a);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--a) 45%, var(--shad));
   padding-left: .95rem;
 }
 .nav.on::before {
@@ -191,12 +267,12 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
   left: 0;
   top: 0;
   bottom: 0;
-  width: 5px;
-  background: var(--a);
+  width: 4.5px;
+  background: linear-gradient(180deg, var(--a), var(--a2));
 }
 .nav.on .nav-ic {
-  background: var(--a);
-  border-color: var(--ink);
+  background: linear-gradient(135deg, var(--a), var(--a2));
+  border-color: transparent;
   color: #ffffff;
 }
 .nav.on small { color: var(--tx); opacity: .82; }
@@ -221,11 +297,11 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
   background: var(--a);
 }
 
-/* Sticky Top Bar & Context Strip */
+/* ==================== STICKY TOP BAR & SWIPEABLE MOBILE MODULE RAIL ==================== */
 header.top-bar {
   background: var(--paper);
   color: var(--tx);
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1.5px solid var(--line);
 }
 .sticky-ctx {
   display: inline-flex;
@@ -233,12 +309,12 @@ header.top-bar {
   gap: .45rem;
   padding: .24rem .62rem;
   border-radius: 99px;
-  background: color-mix(in srgb, var(--a) 10%, var(--soft));
+  background: color-mix(in srgb, var(--a) 9%, var(--soft));
   border: 1.5px solid var(--line);
   font-size: 11px;
   font-weight: 700;
   color: var(--tx);
-  max-width: 340px;
+  max-width: 320px;
   opacity: 0;
   transform: translateY(-4px);
   pointer-events: none;
@@ -251,39 +327,88 @@ header.top-bar {
 }
 .scorebox {
   background: var(--soft);
-  border: 1.5px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--shad);
+  border: 1.5px solid var(--line);
   color: var(--tx);
-  border-radius: 12px;
-  padding: .28rem .7rem;
+  border-radius: 11px;
+  padding: .24rem .6rem;
   display: flex;
   align-items: baseline;
-  gap: .3rem;
+  gap: .25rem;
 }
 .scorebox small { font-size: 9px; text-transform: uppercase; color: var(--mu); font-weight: 800; }
-.scorebox b { font-size: 1.15rem; transition: color .2s; }
+.scorebox b { font-size: 1.05rem; font-weight: 800; transition: color .2s; }
+@media (min-width: 640px) {
+  .scorebox { padding: .28rem .7rem; }
+  .scorebox b { font-size: 1.15rem; }
+}
 .prog {
-  background: var(--a);
+  background: linear-gradient(90deg, var(--a), var(--a2));
   transition: width .3s cubic-bezier(.2, .8, .2, 1);
 }
 
-/* Editorial Ledger Hero Masthead */
+/* Swipeable Mobile Module Rail */
+.mod-rail-wrap {
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--line);
+}
+.mod-rail {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  overflow-x: auto;
+  padding: .5rem .85rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x proximity;
+}
+.mod-rail::-webkit-scrollbar { display: none; }
+.rail-pill {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  padding: .38rem .72rem;
+  border-radius: 99px;
+  font-size: .74rem;
+  font-weight: 700;
+  background: var(--soft);
+  color: var(--tx);
+  border: 1.5px solid var(--line);
+  transition: background .15s, border-color .15s, color .15s;
+}
+.rail-pill.on {
+  background: var(--a);
+  color: #FFFFFF;
+  border-color: var(--a);
+}
+.rail-cnt {
+  font-size: 10px;
+  font-weight: 800;
+  padding: .05rem .38rem;
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--mu);
+}
+.rail-pill.on .rail-cnt {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+.rail-cnt.done {
+  background: var(--ok);
+  color: #FFFFFF;
+}
+
+/* ==================== HERO MASTHEAD ==================== */
 .hero {
   position: relative;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 18px;
   background: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--shad);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 3px 0 var(--line);
   color: var(--tx);
   transition: padding .2s ease;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 5px;
-  background: linear-gradient(90deg, var(--a), var(--a2));
 }
 .hero-title {
   font-weight: 800;
@@ -294,49 +419,49 @@ header.top-bar {
 .hero.compact .hero-grid { grid-template-columns: 1fr !important; }
 
 .badge {
-  font-size: .68rem;
+  font-size: .66rem;
   font-weight: 800;
-  letter-spacing: .07em;
+  letter-spacing: .06em;
   text-transform: uppercase;
-  padding: .26rem .75rem;
+  padding: .24rem .68rem;
   border-radius: 99px;
-  background: var(--a);
+  background: linear-gradient(135deg, var(--a), var(--a2));
   color: #ffffff;
-  border: 1.5px solid var(--ink);
 }
 .chip {
-  font-size: .7rem;
+  font-size: .68rem;
   font-weight: 700;
-  padding: .2rem .65rem;
+  padding: .18rem .58rem;
   border-radius: 99px;
   background: var(--soft);
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   color: var(--tx);
 }
 
 .vpill {
-  padding: .45rem .9rem;
+  padding: .45rem .85rem;
   border-radius: 12px;
   background: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--shad);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 2px 0 var(--line);
   color: var(--tx);
   text-align: left;
-  transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+  transition: transform .12s ease, box-shadow .12s ease, background .15s ease, border-color .15s ease;
   line-height: 1.15;
   cursor: pointer;
 }
-.vpill b { display: block; font-size: .86rem; }
+.vpill b { display: block; font-size: .83rem; }
 .vpill small { font-size: .65rem; color: var(--mu); font-weight: 600; }
-.vpill:hover { background: var(--soft); }
+.vpill:hover { background: var(--soft); border-color: var(--ink); }
 .vpill:active, .vpill.on {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 var(--shad);
+  transform: translateY(2px);
+  box-shadow: 0 0 0 transparent;
 }
 .vpill.on {
-  background: color-mix(in srgb, var(--a) 16%, var(--paper));
+  background: color-mix(in srgb, var(--a) 11%, var(--paper));
   border-color: var(--a);
 }
+.vpill.on b { color: var(--a); }
 .vpill.on small { color: var(--tx); opacity: .85; }
 
 .mchip {
@@ -345,94 +470,103 @@ header.top-bar {
   gap: .35rem;
   font-size: .72rem;
   font-weight: 700;
-  padding: .28rem .75rem;
+  padding: .3rem .72rem;
   border-radius: 99px;
   color: var(--tx);
   background: var(--soft);
   border: 1.5px solid var(--line);
-  transition: background .15s ease, border-color .15s ease, transform .12s ease;
+  transition: background .15s ease, border-color .15s ease;
   cursor: pointer;
 }
 .mchip:hover { border-color: var(--ink); background: var(--paper); }
 .mchip.on {
   background: var(--a);
   color: #ffffff;
-  border-color: var(--ink);
-  box-shadow: 2px 2px 0 var(--shad);
+  border-color: var(--a);
 }
 
-/* Tactile Cards */
+/* ==================== CARDS (ZERO MOBILE OVERFLOW) ==================== */
 .card {
   position: relative;
   background: var(--paper);
   color: var(--tx);
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--line);
   border-radius: 18px;
-  box-shadow: 4px 4px 0 var(--shad);
-  transition: border-color .2s, box-shadow .2s, transform .16s;
+  box-shadow: 0 3px 0 var(--line);
+  transition: border-color .18s, box-shadow .18s;
 }
-.card:focus-within { border-color: var(--a); }
+.card:focus-within { border-color: color-mix(in srgb, var(--a) 65%, var(--line)); }
 .lift:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 var(--shad);
+  border-color: var(--ink);
 }
 .card-h {
-  padding: .82rem 1.3rem;
+  padding: .8rem 1rem;
   font-weight: 800;
+  font-size: .92rem;
   color: var(--tx);
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: .5rem;
-  border-radius: 16px 16px 0 0;
-  border-bottom: 1.5px solid var(--ink);
+  gap: .45rem .65rem;
+  border-radius: 16.5px 16.5px 0 0;
+  border-bottom: 1.5px solid var(--line);
 }
+@media (min-width: 640px) {
+  .card-h { padding: .85rem 1.3rem; font-size: .98rem; flex-wrap: nowrap; }
+}
+.card-h svg { flex-shrink: 0; }
 .card-h.dark {
   background: var(--soft);
 }
 .card-h.red {
-  background: color-mix(in srgb, var(--a) 13%, var(--paper));
-  border-bottom: 2px solid var(--ink);
+  background: color-mix(in srgb, var(--a) 9%, var(--paper));
+  border-bottom: 1.5px solid color-mix(in srgb, var(--a) 30%, var(--line));
 }
 .pill {
-  font-size: .71rem;
+  font-size: .68rem;
   background: var(--paper);
   color: var(--tx);
   border: 1.5px solid var(--line);
-  padding: .2rem .68rem;
+  padding: .2rem .6rem;
   border-radius: 99px;
   white-space: nowrap;
   font-weight: 700;
+  max-width: 100%;
 }
 
-/* Inputs & Combobox */
+/* ==================== MOBILE-FIRST INPUTS (NO AUTO-ZOOM ON 16PX) ==================== */
 .lbl {
   display: block;
-  font-size: .71rem;
+  font-size: .72rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: .04em;
+  letter-spacing: .035em;
   color: var(--mu);
-  margin-bottom: .32rem;
+  margin-bottom: .35rem;
 }
 .inp {
   width: 100%;
-  padding: .6rem .88rem;
+  min-height: 46px;
+  padding: .62rem .88rem;
   border-radius: 12px;
   border: 1.5px solid var(--line);
   background: var(--field);
   color: var(--tx);
-  font-size: .875rem;
+  font-size: 16px;
   outline: 0;
   transition: border-color .16s, box-shadow .16s;
 }
+@media (min-width: 640px) {
+  .inp { min-height: 42px; font-size: .875rem; }
+}
 .inp:focus {
   border-color: var(--a);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--a) 22%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--a) 18%, transparent);
 }
 .inp.inp-err {
   border-color: var(--bad);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 22%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 20%, transparent);
 }
 select.inp option {
   background: var(--paper);
@@ -445,16 +579,16 @@ select.inp option {
   right: 0;
   top: calc(100% + 6px);
   z-index: 45;
-  max-height: 250px;
+  max-height: 240px;
   overflow-y: auto;
   background: var(--paper);
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--ink);
   border-radius: 14px;
-  box-shadow: 4px 4px 0 var(--shad);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.25);
 }
 .combo-item {
-  padding: .55rem .85rem;
-  font-size: .82rem;
+  padding: .65rem .85rem;
+  font-size: .84rem;
   color: var(--tx);
   cursor: pointer;
   display: flex;
@@ -464,60 +598,63 @@ select.inp option {
   border-bottom: 1px solid var(--line);
 }
 .combo-item:hover, .combo-item.active {
-  background: color-mix(in srgb, var(--a) 13%, var(--paper));
+  background: color-mix(in srgb, var(--a) 12%, var(--paper));
   color: var(--a);
   font-weight: 700;
 }
 
-/* Question Cards & Mechanical Detent Scale 1-5 */
+/* ==================== QUESTION CARDS & 5-TILE THUMB RATING BAR ==================== */
 .q-card {
   position: relative;
   background: var(--field);
   border: 1.5px solid var(--line);
-  border-left: 5px solid var(--line);
+  border-left: 4.5px solid var(--line);
   border-radius: 15px;
-  padding: 1rem 1.15rem;
+  padding: .95rem 1rem;
   transition: border-color .16s, box-shadow .16s, background .16s;
 }
+@media (min-width: 640px) {
+  .q-card { padding: 1.05rem 1.2rem; }
+}
 .q-card.focused {
-  border-color: var(--ink);
-  box-shadow: 3px 3px 0 color-mix(in srgb, var(--a) 55%, var(--shad));
+  border-color: color-mix(in srgb, var(--a) 60%, var(--line));
 }
 .q-card.tc-day-card {
-  border-color: var(--ink);
+  border-color: color-mix(in srgb, var(--a) 45%, var(--line));
   border-left: 5px solid var(--a);
-  background: color-mix(in srgb, var(--a) 6%, var(--paper));
+  background: color-mix(in srgb, var(--a) 4%, var(--paper));
 }
 .q-card.done {
   border-left-color: var(--ok);
   border-color: color-mix(in srgb, var(--ok) 45%, var(--line));
-  background: color-mix(in srgb, var(--ok) 6%, var(--paper));
+  background: color-mix(in srgb, var(--ok) 4.5%, var(--paper));
 }
 .q-card.err {
   border-left-color: var(--bad);
   border-color: color-mix(in srgb, var(--bad) 55%, var(--line));
-  background: color-mix(in srgb, var(--bad) 8%, var(--paper));
+  background: color-mix(in srgb, var(--bad) 7%, var(--paper));
 }
 .ptag {
-  font-size: .69rem;
+  font-size: .67rem;
   font-weight: 800;
-  padding: .2rem .58rem;
+  padding: .18rem .52rem;
   border-radius: 8px;
   background: var(--soft);
   border: 1px solid var(--line);
   color: var(--mu);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .q-divider {
   display: flex;
   align-items: center;
-  gap: .65rem;
-  padding: .35rem .15rem .1rem;
-  font-size: .69rem;
+  gap: .55rem;
+  padding: .35rem .1rem .1rem;
+  font-size: .68rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: .09em;
+  letter-spacing: .08em;
   color: var(--a);
 }
 .q-divider::after {
@@ -527,48 +664,108 @@ select.inp option {
   background: var(--line);
 }
 
-.lr label {
+/* 5-Segment Ergonomic Mobile Thumb Rating Grid */
+.lr-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .38rem;
+}
+@media (min-width: 640px) {
+  .lr-grid { gap: .55rem; }
+}
+.lr-grid label {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  min-height: 56px;
+  padding: .35rem .15rem;
   border-radius: 12px;
-  border: 2px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--shad);
-  font-weight: 800;
-  font-size: .95rem;
+  border: 1.5px solid var(--line);
+  box-shadow: 0 2px 0 var(--line);
   color: var(--tx);
   cursor: pointer;
-  transition: transform .12s ease, box-shadow .12s ease, background .15s ease, color .15s ease;
+  transition: transform .1s ease, box-shadow .1s ease, background .14s ease, border-color .14s ease, color .14s ease;
   background: var(--paper);
   user-select: none;
+  text-align: center;
 }
-@media (min-width: 640px) { .lr label { width: 48px; height: 48px; } }
-.lr label:hover {
-  background: color-mix(in srgb, var(--c) 14%, var(--paper));
-  color: var(--c);
+.lr-grid label .lr-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.05;
 }
-.lr input:focus-visible + label { outline: 3px solid var(--a); outline-offset: 2px; }
-.lr input:checked + label {
+.lr-grid label .lr-cap {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--mu);
+  margin-top: 2px;
+  line-height: 1.1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .lr-grid label { min-height: 58px; }
+  .lr-grid label .lr-num { font-size: 1.12rem; }
+  .lr-grid label .lr-cap { font-size: 10px; }
+}
+.lr-grid label:hover {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 10%, var(--paper));
+}
+.lr-grid input:focus-visible + label { outline: 3px solid var(--a); outline-offset: 2px; }
+.lr-grid input:checked + label {
   background: var(--c);
-  border-color: var(--ink);
+  border-color: var(--c);
   color: #ffffff;
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 var(--shad);
+  transform: translateY(2px);
+  box-shadow: 0 0 0 transparent;
+}
+.lr-grid input:checked + label .lr-cap {
+  color: rgba(255, 255, 255, 0.94);
 }
 
-/* Tactile Mechanical Buttons */
-.btn {
-  padding: .68rem 1.35rem;
-  border-radius: 12px;
+/* Quick TC Day Preset Chips */
+.tc-preset {
+  padding: .32rem .65rem;
+  border-radius: 99px;
+  font-size: 11px;
   font-weight: 700;
-  border: 2px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--shad);
+  border: 1.5px solid var(--line);
   background: var(--paper);
   color: var(--tx);
-  transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+  transition: background .14s, border-color .14s, color .14s;
+}
+.tc-preset:hover { border-color: var(--a); }
+.tc-preset.on {
+  background: var(--a);
+  border-color: var(--a);
+  color: #FFFFFF;
+}
+.tc-preset.ontime-hint {
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--line));
+}
+.tc-preset.on.ontime-hint {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+
+/* ==================== TACTILE MECHANICAL BUTTONS ==================== */
+.btn {
+  min-height: 44px;
+  padding: .62rem 1.2rem;
+  border-radius: 12px;
+  font-weight: 700;
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 2px 0 var(--shad);
+  background: var(--paper);
+  color: var(--tx);
+  transition: transform .1s ease, box-shadow .1s ease, background .15s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -576,17 +773,24 @@ select.inp option {
 }
 .btn:hover:not(:disabled) { background: var(--soft); }
 .btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 var(--shad);
+  transform: translateY(2px);
+  box-shadow: 0 0 0 transparent;
 }
-.btn:disabled { opacity: .6; cursor: not-allowed; }
+.btn:disabled { opacity: .58; cursor: not-allowed; }
 .btn-main {
-  background: var(--a);
+  background: linear-gradient(135deg, var(--a), var(--a2));
   color: #ffffff;
-  border-color: var(--ink);
+  border-color: color-mix(in srgb, var(--a) 75%, #000000);
+  box-shadow: 0 2.5px 0 color-mix(in srgb, var(--a) 65%, #000000);
 }
 .btn-main:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--a) 88%, #000000);
+  filter: brightness(0.96);
+}
+.btn-green {
+  background: var(--ok);
+  color: #ffffff;
+  border-color: color-mix(in srgb, var(--ok) 72%, #000000);
+  box-shadow: 0 2.5px 0 color-mix(in srgb, var(--ok) 65%, #000000);
 }
 .btn-soft {
   background: var(--soft);
@@ -599,36 +803,36 @@ select.inp option {
   background: var(--paper);
 }
 
-/* Semantic Score Badges via color-mix() */
+/* ==================== SEMANTIC SCORE & STATUS BADGES ==================== */
 .sc-1 { --sc: var(--lv1); }
 .sc-2 { --sc: var(--lv2); }
 .sc-3 { --sc: var(--lv3); }
 .sc-4 { --sc: var(--lv4); }
 .sc-5 { --sc: var(--lv5); }
 .sc-1, .sc-2, .sc-3, .sc-4, .sc-5 {
-  background: color-mix(in srgb, var(--sc) 16%, var(--paper));
-  border: 1.5px solid color-mix(in srgb, var(--sc) 55%, var(--ink));
+  background: color-mix(in srgb, var(--sc) 14%, var(--paper));
+  border: 1.5px solid color-mix(in srgb, var(--sc) 48%, var(--line));
   color: color-mix(in srgb, var(--sc) 86%, var(--tx));
 }
 
 .badge-ok {
-  background: color-mix(in srgb, var(--ok) 15%, var(--paper));
-  border: 1.5px solid color-mix(in srgb, var(--ok) 58%, var(--ink));
-  color: color-mix(in srgb, var(--ok) 85%, var(--tx));
+  background: color-mix(in srgb, var(--ok) 13%, var(--paper));
+  border: 1.5px solid color-mix(in srgb, var(--ok) 48%, var(--line));
+  color: color-mix(in srgb, var(--ok) 86%, var(--tx));
 }
 .badge-warn {
-  background: color-mix(in srgb, var(--warn) 15%, var(--paper));
-  border: 1.5px solid color-mix(in srgb, var(--warn) 58%, var(--ink));
-  color: color-mix(in srgb, var(--warn) 85%, var(--tx));
+  background: color-mix(in srgb, var(--warn) 14%, var(--paper));
+  border: 1.5px solid color-mix(in srgb, var(--warn) 48%, var(--line));
+  color: color-mix(in srgb, var(--warn) 86%, var(--tx));
 }
 .badge-bad {
-  background: color-mix(in srgb, var(--bad) 15%, var(--paper));
-  border: 1.5px solid color-mix(in srgb, var(--bad) 58%, var(--ink));
-  color: color-mix(in srgb, var(--bad) 85%, var(--tx));
+  background: color-mix(in srgb, var(--bad) 13%, var(--paper));
+  border: 1.5px solid color-mix(in srgb, var(--bad) 48%, var(--line));
+  color: color-mix(in srgb, var(--bad) 86%, var(--tx));
 }
 .badge-accent {
-  background: color-mix(in srgb, var(--a) 15%, var(--paper));
-  border: 1.5px solid color-mix(in srgb, var(--a) 55%, var(--ink));
+  background: color-mix(in srgb, var(--a) 12%, var(--paper));
+  border: 1.5px solid color-mix(in srgb, var(--a) 42%, var(--line));
   color: color-mix(in srgb, var(--a) 88%, var(--tx));
 }
 
@@ -637,7 +841,7 @@ select.inp option {
 .bar { height: 9px; border-radius: 99px; background: var(--soft); border: 1px solid var(--line); overflow: hidden; }
 .bar i { display: block; height: 100%; width: var(--w); border-radius: 99px; transition: width .55s cubic-bezier(.2, .8, .2, 1); }
 .b-1 { background: var(--lv1); } .b-2 { background: var(--lv2); } .b-3 { background: var(--lv3); } .b-4 { background: var(--lv4); } .b-5 { background: var(--lv5); }
-.gavg { padding: .45rem .85rem; border-radius: 13px; font-weight: 800; font-size: 1.2rem; text-align: center; line-height: 1; }
+.gavg { padding: .45rem .85rem; border-radius: 13px; font-weight: 800; font-size: 1.18rem; text-align: center; line-height: 1; }
 .gavg small { display: block; font-size: 9px; font-weight: 700; opacity: .8; margin-top: 3px; text-transform: uppercase; }
 
 .rank-pill {
@@ -649,12 +853,12 @@ select.inp option {
   border-radius: 6px;
   font-size: 10.5px;
   font-weight: 800;
-  background: color-mix(in srgb, var(--warn) 18%, var(--paper));
-  border: 1.5px solid color-mix(in srgb, var(--warn) 60%, var(--ink));
-  color: color-mix(in srgb, var(--warn) 88%, var(--tx));
+  background: color-mix(in srgb, var(--gold) 24%, var(--paper));
+  border: 1.5px solid color-mix(in srgb, var(--warn) 55%, var(--line));
+  color: color-mix(in srgb, var(--warn) 90%, var(--tx));
 }
 
-/* Tables & Modals */
+/* ==================== TABLES, MODALS & MOBILE BOTTOM SHEETS ==================== */
 .th {
   padding: .68rem .65rem;
   font-size: 10.5px;
@@ -667,97 +871,172 @@ select.inp option {
   white-space: nowrap;
 }
 .th.vg {
-  background: color-mix(in srgb, var(--a) 13%, var(--soft));
+  background: color-mix(in srgb, var(--a) 10%, var(--soft));
   color: var(--tx);
   border-left: 1.5px solid var(--line);
 }
 .th.l { text-align: left; padding-left: 1rem; }
-.tbl-row:hover { background: color-mix(in srgb, var(--a) 7%, var(--paper)); }
+.tbl-row:hover { background: color-mix(in srgb, var(--a) 6%, var(--paper)); }
 
 .stat-ic {
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 2.25rem;
+  height: 2.25rem;
   display: grid;
   place-items: center;
   border-radius: 11px;
-  background: var(--soft);
-  border: 1.5px solid var(--ink);
+  background: color-mix(in srgb, var(--a) 10%, var(--soft));
+  border: 1.5px solid color-mix(in srgb, var(--a) 28%, var(--line));
   color: var(--a);
 }
 .sec-h {
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--tx);
   display: flex;
   align-items: center;
-  gap: .55rem;
+  gap: .5rem;
   margin-bottom: .75rem;
 }
-.sec-h svg { color: var(--a); }
+.sec-h svg { color: var(--a); flex-shrink: 0; }
 
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(15, 10, 7, 0.72);
+  background: rgba(8, 10, 16, 0.68);
   z-index: 60;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: .85rem;
+  padding: 0;
+}
+@media (min-width: 640px) {
+  .modal { align-items: center; padding: .85rem; }
 }
 .modal.hidden { display: none; }
 .modal > div {
   background: var(--paper);
   color: var(--tx);
-  border: 2px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--shad);
-  animation: popModal .2s cubic-bezier(.2, .9, .3, 1.1);
+  border: 1.5px solid var(--line);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.28);
+  animation: popSheet .22s cubic-bezier(.22, 1, .36, 1);
+  max-height: 92dvh;
 }
+@media (min-width: 640px) {
+  .modal > div {
+    border-radius: 22px;
+    border: 2px solid var(--ink);
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.35);
+    animation: popModal .2s cubic-bezier(.2, .9, .3, 1.08);
+  }
+}
+@keyframes popSheet { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes popModal { from { opacity: 0; transform: scale(.96) translateY(8px); } }
+
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--line);
+  margin: 0 auto .65rem;
+}
+@media (min-width: 640px) { .sheet-handle { display: none; } }
+
+/* ==================== MOBILE BOTTOM NAVIGATION DOCK ==================== */
+.mob-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 48;
+  background: var(--paper);
+  border-top: 1.5px solid var(--line);
+  padding: .35rem .5rem calc(.35rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+}
+.mob-dock-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .25rem;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+.mob-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: .35rem .2rem;
+  border-radius: 12px;
+  color: var(--mu);
+  font-size: 10.5px;
+  font-weight: 700;
+  transition: color .15s, background .15s;
+}
+.mob-tab.on {
+  color: var(--a);
+  background: color-mix(in srgb, var(--a) 10%, var(--paper));
+  font-weight: 800;
+}
+.mob-tab-badge {
+  position: absolute;
+  top: 2px;
+  right: calc(50% - 22px);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 0 4px;
+  min-width: 16px;
+  height: 15px;
+  border-radius: 99px;
+  background: var(--a);
+  color: #FFFFFF;
+  display: inline-grid;
+  place-items: center;
+}
 
 /* ==================== KARTU PROFIL EVALUASI CREW ==================== */
 .cp-shell {
   background: var(--paper) !important;
-  border: 2px solid var(--ink) !important;
-  border-radius: 22px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  max-height: 92vh;
+  max-height: 92dvh;
   width: 100%;
-  max-width: 48rem;
-  box-shadow: 6px 6px 0 var(--shad) !important;
+  max-width: 50rem;
 }
 .cp-hero {
   position: relative;
   overflow: hidden;
   background: var(--soft);
   color: var(--tx);
-  padding: 1.2rem 1.4rem 1.1rem;
-  border-bottom: 2px solid var(--ink);
+  padding: 1rem 1.1rem 1rem;
+  border-bottom: 1.5px solid var(--line);
   flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .cp-hero { padding: 1.2rem 1.4rem 1.1rem; }
 }
 .cp-avatar {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   border-radius: 14px;
-  background: var(--a);
+  background: linear-gradient(135deg, var(--a), var(--a2));
   color: #ffffff;
-  border: 2px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--shad);
   display: grid;
   place-items: center;
   font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   letter-spacing: .03em;
   flex-shrink: 0;
 }
 .cp-avatar-dot {
   position: absolute;
-  right: -4px;
-  bottom: -4px;
+  right: -3px;
+  bottom: -3px;
   width: 14px;
   height: 14px;
   border-radius: 99px;
@@ -771,31 +1050,31 @@ select.inp option {
   font-weight: 600;
   color: var(--tx);
   background: var(--paper);
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   padding: .18rem .56rem;
   border-radius: 99px;
   max-width: 100%;
 }
 .cp-tc-strip {
   position: relative;
-  margin-top: .9rem;
-  padding: .65rem .9rem;
+  margin-top: .85rem;
+  padding: .62rem .85rem;
   border-radius: 14px;
-  background: color-mix(in srgb, var(--a) 10%, var(--paper));
-  border: 1.5px solid var(--ink);
+  background: color-mix(in srgb, var(--a) 9%, var(--paper));
+  border: 1.5px solid color-mix(in srgb, var(--a) 35%, var(--line));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .65rem;
+  gap: .55rem;
 }
 .cp-tc-strip.ontime {
-  background: color-mix(in srgb, var(--ok) 14%, var(--paper));
-  border-color: color-mix(in srgb, var(--ok) 65%, var(--ink));
+  background: color-mix(in srgb, var(--ok) 12%, var(--paper));
+  border-color: color-mix(in srgb, var(--ok) 50%, var(--line));
 }
 .cp-tc-strip.late {
-  background: color-mix(in srgb, var(--bad) 14%, var(--paper));
-  border-color: color-mix(in srgb, var(--bad) 65%, var(--ink));
+  background: color-mix(in srgb, var(--bad) 12%, var(--paper));
+  border-color: color-mix(in srgb, var(--bad) 50%, var(--line));
 }
 .cp-tc-icon {
   width: 34px;
@@ -803,7 +1082,6 @@ select.inp option {
   border-radius: 10px;
   background: var(--a);
   color: #ffffff;
-  border: 1.5px solid var(--ink);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -814,13 +1092,12 @@ select.inp option {
   display: inline-flex;
   align-items: center;
   gap: .3rem;
-  padding: .2rem .62rem;
+  padding: .18rem .58rem;
   border-radius: 99px;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: .03em;
   text-transform: uppercase;
-  border: 1.5px solid var(--ink);
 }
 .cp-tc-hero-badge.ontime { background: var(--ok); color: #ffffff; }
 .cp-tc-hero-badge.late { background: var(--bad); color: #ffffff; }
@@ -828,16 +1105,18 @@ select.inp option {
 .cp-body {
   flex: 1;
   overflow-y: auto;
-  padding: 1.2rem 1.4rem 1.35rem;
+  padding: 1rem 1.1rem 1.2rem;
   scrollbar-gutter: stable;
   background: var(--bg);
 }
+@media (min-width: 640px) {
+  .cp-body { padding: 1.2rem 1.4rem 1.35rem; }
+}
 .cp-scorecard {
   background: var(--paper);
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--line);
   border-radius: 16px;
-  padding: 1rem 1.15rem;
-  box-shadow: 3px 3px 0 var(--shad);
+  padding: 1rem;
 }
 .cp-gauge-arc {
   transition: stroke-dashoffset .65s cubic-bezier(.22, 1, .36, 1);
@@ -845,18 +1124,18 @@ select.inp option {
 .cp-stamp, .stamp {
   display: inline-flex;
   align-items: center;
-  gap: .38rem;
-  padding: .32rem .78rem;
+  gap: .35rem;
+  padding: .28rem .72rem;
   border-radius: 8px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: .05em;
+  letter-spacing: .04em;
   text-transform: uppercase;
-  border: 3px double currentColor;
-  transform: rotate(-2deg);
+  border: 2.5px double currentColor;
+  transform: rotate(-1.5deg);
 }
 .cp-stamp-ok {
-  background: color-mix(in srgb, var(--ok) 14%, var(--paper));
+  background: color-mix(in srgb, var(--ok) 13%, var(--paper));
   color: color-mix(in srgb, var(--ok) 88%, var(--tx));
 }
 .cp-stamp-warn {
@@ -865,28 +1144,28 @@ select.inp option {
 }
 .cp-kpi {
   background: var(--soft);
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  padding: .52rem .65rem;
+  padding: .5rem .6rem;
 }
 .cp-kpi-tc {
-  background: color-mix(in srgb, var(--a) 12%, var(--paper));
-  border-color: color-mix(in srgb, var(--a) 55%, var(--ink));
+  background: color-mix(in srgb, var(--a) 10%, var(--paper));
+  border-color: color-mix(in srgb, var(--a) 40%, var(--line));
 }
 .cp-kpi-ontime {
-  background: color-mix(in srgb, var(--ok) 13%, var(--paper));
-  border-color: color-mix(in srgb, var(--ok) 55%, var(--ink));
+  background: color-mix(in srgb, var(--ok) 12%, var(--paper));
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--line));
 }
 .cp-kpi-late {
-  background: color-mix(in srgb, var(--bad) 13%, var(--paper));
-  border-color: color-mix(in srgb, var(--bad) 55%, var(--ink));
+  background: color-mix(in srgb, var(--bad) 12%, var(--paper));
+  border-color: color-mix(in srgb, var(--bad) 45%, var(--line));
 }
 .cp-sec-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .5rem;
-  margin-bottom: .65rem;
+  margin-bottom: .6rem;
 }
 .cp-sec-title {
   font-size: 11px;
@@ -903,7 +1182,7 @@ select.inp option {
   border: 1.5px solid var(--line);
   border-radius: 14px;
   padding: .8rem .9rem;
-  transition: border-color .16s, transform .16s;
+  transition: border-color .16s;
 }
 .cp-mod-card:hover { border-color: var(--ink); }
 .cp-mod-card.empty {
@@ -927,25 +1206,25 @@ select.inp option {
 .cp-tc-pill {
   display: inline-flex;
   align-items: center;
-  gap: .28rem;
-  padding: .15rem .52rem;
+  gap: .26rem;
+  padding: .15rem .5rem;
   border-radius: 99px;
   font-size: 10.5px;
   font-weight: 700;
-  background: color-mix(in srgb, var(--a) 13%, var(--paper));
+  background: color-mix(in srgb, var(--a) 12%, var(--paper));
   color: color-mix(in srgb, var(--a) 85%, var(--tx));
-  border: 1.5px solid color-mix(in srgb, var(--a) 50%, var(--ink));
+  border: 1px solid color-mix(in srgb, var(--a) 40%, var(--line));
   white-space: nowrap;
 }
 .cp-tc-pill.ontime {
-  background: color-mix(in srgb, var(--ok) 15%, var(--paper));
-  color: color-mix(in srgb, var(--ok) 85%, var(--tx));
-  border-color: color-mix(in srgb, var(--ok) 55%, var(--ink));
+  background: color-mix(in srgb, var(--ok) 14%, var(--paper));
+  color: color-mix(in srgb, var(--ok) 88%, var(--tx));
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--line));
 }
 .cp-tc-pill.late {
-  background: color-mix(in srgb, var(--bad) 15%, var(--paper));
-  color: color-mix(in srgb, var(--bad) 85%, var(--tx));
-  border-color: color-mix(in srgb, var(--bad) 55%, var(--ink));
+  background: color-mix(in srgb, var(--bad) 14%, var(--paper));
+  color: color-mix(in srgb, var(--bad) 88%, var(--tx));
+  border-color: color-mix(in srgb, var(--bad) 45%, var(--line));
 }
 .cp-timeline {
   position: relative;
@@ -971,56 +1250,54 @@ select.inp option {
   height: 11px;
   border-radius: 99px;
   border: 2px solid var(--paper);
-  box-shadow: 0 0 0 1.5px var(--ink);
+  box-shadow: 0 0 0 1.5px var(--line);
 }
 .cp-footer {
   background: var(--paper);
-  border-top: 2px solid var(--ink);
-  padding: .85rem 1.4rem;
+  border-top: 1.5px solid var(--line);
+  padding: .8rem 1.1rem calc(.8rem + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .65rem;
+  gap: .5rem;
   flex-shrink: 0;
 }
 
 /* Printed Validation Ticket */
 .ticket-card {
   background: var(--paper) !important;
-  border: 2px solid var(--ink) !important;
-  border-radius: 22px;
-  padding: 1.35rem 1.5rem;
+  padding: 1.1rem 1.15rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
   overflow: hidden;
-  max-height: 92vh;
+  max-height: 92dvh;
   display: flex;
   flex-direction: column;
 }
+@media (min-width: 640px) {
+  .ticket-card { padding: 1.35rem 1.5rem; }
+}
 .ticket-sep {
   position: relative;
-  margin: 16px -24px;
+  margin: 14px -22px;
   border-top: 2px dashed var(--line);
 }
 .ticket-sep::before,
 .ticket-sep::after {
   content: "";
   position: absolute;
-  top: -11px;
-  width: 20px;
-  height: 20px;
+  top: -10px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  background: rgba(15, 10, 7, 0.72);
-  border: 2px solid var(--ink);
+  background: rgba(8, 10, 16, 0.68);
+  border: 1.5px solid var(--line);
 }
-.ticket-sep::before { left: -12px; }
-.ticket-sep::after { right: -12px; }
+.ticket-sep::before { left: -10px; }
+.ticket-sep::after { right: -10px; }
 
-/* Command Palette */
+/* Command Palette & Module Bottom Sheet */
 .cmd-shell {
   background: var(--paper) !important;
-  border: 2px solid var(--ink) !important;
-  border-radius: 18px;
-  box-shadow: 6px 6px 0 var(--shad) !important;
   width: 100%;
   max-width: 36rem;
   overflow: hidden;
@@ -1031,17 +1308,17 @@ select.inp option {
   justify-content: space-between;
   gap: .65rem;
   width: 100%;
-  padding: .62rem .9rem;
-  border-radius: 11px;
+  padding: .65rem .85rem;
+  border-radius: 12px;
   text-align: left;
-  font-size: .83rem;
+  font-size: .84rem;
   color: var(--tx);
   cursor: pointer;
   border: 1.5px solid transparent;
 }
 .cmd-item:hover, .cmd-item.active {
-  background: color-mix(in srgb, var(--a) 13%, var(--paper));
-  border-color: var(--ink);
+  background: color-mix(in srgb, var(--a) 11%, var(--paper));
+  border-color: var(--a);
 }
 .kbd {
   display: inline-flex;
@@ -1056,7 +1333,13 @@ select.inp option {
   color: var(--mu);
 }
 
-/* Toast & Skeleton */
+/* Toast & Skeleton (Raised above Mobile Bottom Dock!) */
+#toast-container {
+  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1024px) {
+  #toast-container { bottom: 1.25rem; }
+}
 .toast {
   pointer-events: auto;
   display: flex;
@@ -1066,8 +1349,8 @@ select.inp option {
   border-radius: 13px;
   background: var(--paper);
   color: var(--tx);
-  border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--shad);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.22);
   font-size: .81rem;
   font-weight: 700;
   animation: toastIn .2s ease-out;
@@ -1085,13 +1368,13 @@ select.inp option {
 }
 @keyframes skel { to { background-position: -200% 0; } }
 
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--a) 45%, var(--line)); border-radius: 8px; }
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--a) 40%, var(--line)); border-radius: 8px; }
 ::selection { background: var(--a); color: #ffffff; }
 
 @media print {
-  body::after, #sidebar, #sidebar-backdrop, header.top-bar, #stage, #toast-container,
-  #level-modal, #crew-detail-modal, #admin-login-modal, #confirm-modal, #cmd-modal {
+  body::after, #sidebar, #sidebar-backdrop, header.top-bar, #mobile-mod-rail-wrap, #mobile-bottom-nav,
+  #stage, #toast-container, #level-modal, #crew-detail-modal, #admin-login-modal, #confirm-modal, #cmd-modal, #module-sheet-modal {
     display: none !important;
   }
   #result-modal {
@@ -1121,33 +1404,34 @@ select.inp option {
 </head>
 <body>
 <div class="flex min-h-screen">
-  <div id="sidebar-backdrop" onclick="App.toggleSidebar()" class="fixed inset-0 bg-black/60 z-20 hidden lg:hidden"></div>
+  <div id="sidebar-backdrop" onclick="App.toggleSidebar()" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"></div>
 
-  <!-- SIDEBAR -->
-  <aside id="sidebar" class="side fixed lg:sticky lg:top-0 lg:h-screen inset-y-0 left-0 z-30 w-72 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+  <!-- SIDEBAR (DESKTOP & OFF-CANVAS DRAWER) -->
+  <aside id="sidebar" class="side fixed lg:sticky lg:top-0 lg:h-screen inset-y-0 left-0 z-40 w-72 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="brand-ribbon shrink-0"></div>
     <div class="p-4 pb-3 flex items-center justify-between gap-2">
       <div class="logo-chip">
         <img src="pt-olah-kuliner-nusantara-geprekin.png" alt="Geprekin Aja" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/pt-olah-kuliner-nusantara-geprekin.png';return;}this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
         <div class="hidden flex items-center gap-2 text-slate-900 font-extrabold text-sm leading-tight">
-          <span class="w-8 h-8 rounded-lg bg-[#d9381e] text-white grid place-items-center border border-[#1c1410]">
+          <span class="w-8 h-8 rounded-lg bg-[#D91E18] text-white grid place-items-center">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
           </span>
-          <div><div class="text-[#d9381e] tracking-tight text-base">GEPREKIN AJA</div><div class="text-[10px] text-slate-600 font-semibold">PT Olah Kuliner Nusantara</div></div>
+          <div><div class="text-[#D91E18] tracking-tight text-base">GEPREKIN AJA</div><div class="text-[10px] text-slate-600 font-semibold">PT Olah Kuliner Nusantara</div></div>
         </div>
       </div>
-      <button type="button" onclick="App.toggleSidebar()" aria-label="Tutup menu" class="lg:hidden p-2 tx-mu hover:tx-main">
+      <button type="button" onclick="App.toggleSidebar()" aria-label="Tutup menu" class="lg:hidden p-2 rounded-xl surf-soft tx-mu hover:tx-main">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
     <div class="px-4 pb-2.5 flex items-center justify-between gap-2">
       <div class="text-[11px] tx-mu font-bold flex items-center gap-1.5">
-        <span>Sistem Validasi Crew GO</span>
-        <span class="text-[10px] px-2 py-0.5 rounded-full surf-soft border bdr-line tx-main font-extrabold">v2.2</span>
+        <span>Validasi Crew GO</span>
+        <span class="text-[10px] px-2 py-0.5 rounded-full badge-accent font-extrabold">v2.5</span>
       </div>
-      <button type="button" onclick="App.openCommandPalette()" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg surf-soft border bdr-line text-[11px] font-bold tx-mu hover:tx-main" title="Pencarian Cepat (Ctrl+K)">
+      <button type="button" onclick="App.openCommandPalette()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg surf-soft border bdr-line text-[11px] font-bold tx-mu hover:tx-main" title="Pencarian Cepat">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <span class="kbd">Ctrl+K</span>
+        <span>Cari</span>
       </button>
     </div>
 
@@ -1179,83 +1463,103 @@ select.inp option {
 
   <!-- MAIN AREA -->
   <div class="flex-1 flex flex-col min-w-0">
-    <header class="top-bar sticky top-0 z-20 px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <button type="button" onclick="App.toggleSidebar()" aria-label="Buka navigasi" class="lg:hidden p-2 rounded-lg surf-soft border bdr-line tx-main">
+    <!-- STICKY TOP BAR (CLEAN ON MOBILE, FULL CONTEXT ON DESKTOP) -->
+    <header class="top-bar sticky top-0 z-20 px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button type="button" onclick="App.toggleSidebar()" aria-label="Buka navigasi" class="lg:hidden p-2 rounded-xl surf-soft border bdr-line tx-main shrink-0">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
         </button>
-        <div id="crumb" class="text-xs sm:text-sm font-bold tx-main truncate"></div>
-        <div id="sticky-ctx-bar" class="sticky-ctx hidden sm:inline-flex" aria-live="polite"></div>
+        <!-- Mobile Brand Logo Pill (Blends 100% seamlessly with white logo plate) -->
+        <div class="mob-brand-pill lg:hidden">
+          <img src="pt-olah-kuliner-nusantara-geprekin.png" alt="Geprekin Aja" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/pt-olah-kuliner-nusantara-geprekin.png';return;}this.parentElement.style.display='none'">
+        </div>
+        <div id="crumb" class="hidden sm:block text-xs sm:text-sm font-bold tx-main truncate"></div>
+        <div id="sticky-ctx-bar" class="sticky-ctx hidden md:inline-flex" aria-live="polite"></div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <button id="offline-queue-btn" type="button" onclick="App.syncOfflineQueue(true)" title="Klik untuk mengirim ulang data validasi yang tertunda" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl badge-warn font-extrabold text-xs">
-          <span id="offline-queue-icon" class="inline-flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="m16 17-4-4-4 4"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/></svg></span>
-          <span id="offline-queue-label">0 Antrean</span>
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button id="offline-queue-btn" type="button" onclick="App.syncOfflineQueue(true)" title="Klik untuk mengirim ulang data validasi yang tertunda" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl badge-warn font-extrabold text-[11px]">
+          <span id="offline-queue-icon" class="inline-flex"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="m16 17-4-4-4 4"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/></svg></span>
+          <span id="offline-queue-label">0</span>
         </button>
 
-        <button type="button" id="live-score-box" onclick="App.jumpToNextUnanswered()" title="Klik untuk loncat ke soal yang belum diisi" class="flex items-center gap-2.5 text-left group cursor-pointer">
-          <div class="w-20 sm:w-32">
-            <div class="flex justify-between text-[10px] font-extrabold tx-mu uppercase mb-1">
-              <span class="group-hover:tx-main transition">Terjawab</span>
+        <button type="button" id="live-score-box" onclick="App.jumpToNextUnanswered()" title="Ketuk untuk loncat ke soal yang belum diisi" class="flex items-center gap-2 text-left group cursor-pointer">
+          <div class="w-16 sm:w-28">
+            <div class="flex justify-between text-[9.5px] font-extrabold tx-mu uppercase mb-0.5">
+              <span class="hidden sm:inline group-hover:tx-main transition">Terjawab</span>
+              <span class="sm:hidden">Isi</span>
               <span id="prog-text" class="cp-num tx-main">0/0</span>
             </div>
-            <div class="h-2 rounded-full surf-soft border bdr-line overflow-hidden"><div id="prog-bar" class="h-full rounded-full prog" style="width:0"></div></div>
+            <div class="h-1.5 sm:h-2 rounded-full surf-soft border bdr-line overflow-hidden"><div id="prog-bar" class="h-full rounded-full prog" style="width:0"></div></div>
           </div>
-          <div class="scorebox"><small>Skor</small><b id="avg-score">0.00</b><span class="text-[11px] tx-mu">/5</span></div>
+          <div class="scorebox"><small class="hidden sm:inline">Skor</small><b id="avg-score">0.00</b><span class="text-[10.5px] tx-mu">/5</span></div>
         </button>
 
-        <button id="refresh-btn" type="button" onclick="App.fetchDashboardData(true)" class="hidden btn btn-main !py-2 !px-3.5 text-xs shrink-0 gap-1.5">
+        <button id="refresh-btn" type="button" onclick="App.fetchDashboardData(true)" class="hidden btn btn-main !min-h-[36px] !py-1.5 !px-3 text-xs shrink-0 gap-1.5">
           <span id="refresh-icon" class="inline-flex"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>
-          <span>Refresh</span>
+          <span class="hidden sm:inline">Refresh</span>
         </button>
 
-        <button type="button" onclick="App.openCommandPalette()" title="Command Palette (Ctrl+K)" aria-label="Pencarian Cepat" class="hidden sm:inline-flex btn btn-soft !py-2 !px-2.5 text-xs shrink-0 gap-1">
+        <button type="button" onclick="App.openCommandPalette()" title="Pencarian Cepat (Ctrl+K)" aria-label="Pencarian Cepat" class="hidden md:inline-flex btn btn-soft !min-h-[36px] !py-1.5 !px-2.5 text-xs shrink-0 gap-1">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span class="kbd">Ctrl+K</span>
         </button>
 
-        <button type="button" id="header-theme-btn" onclick="App.toggleTheme()" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema" class="btn btn-soft !py-2 !px-2.5 text-xs shrink-0"></button>
+        <button type="button" id="header-theme-btn" onclick="App.toggleTheme()" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema" class="btn btn-soft !min-h-[36px] !py-1.5 !px-2.5 text-xs shrink-0"></button>
 
-        <button id="header-admin-btn" type="button" onclick="App.handleAdminNavClick()" class="btn btn-soft !py-2 !px-3 text-xs shrink-0 gap-1.5">
+        <button id="header-admin-btn" type="button" onclick="App.handleAdminNavClick()" class="hidden sm:inline-flex btn btn-soft !min-h-[36px] !py-1.5 !px-3 text-xs shrink-0 gap-1.5">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-          <span id="header-admin-label" class="hidden sm:inline">Admin</span>
+          <span id="header-admin-label">Admin</span>
         </button>
       </div>
     </header>
 
-    <div id="stage" class="p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
-      <!-- HERO MASTHEAD -->
-      <section id="hero-banner" class="hero mb-5">
-        <button type="button" onclick="App.toggleHeroCompact()" id="hero-compact-btn" class="absolute top-3.5 right-3.5 z-20 text-[11px] font-bold px-2.5 py-1 rounded-full surf-soft hover:bdr-ink tx-main border bdr-line transition flex items-center gap-1">
+    <!-- MOBILE SWIPEABLE MODULE SWITCHER RAIL (THUMB-FRIENDLY ONE-TAP SWITCHING) -->
+    <div id="mobile-mod-rail-wrap" class="mod-rail-wrap lg:hidden sticky top-[53px] z-10">
+      <div id="mobile-mod-rail" class="mod-rail" aria-label="Pilih Materi Cepat"></div>
+    </div>
+
+    <div id="stage" class="p-3 sm:p-6 lg:p-8 pb-28 lg:pb-10 max-w-6xl w-full mx-auto">
+      <!-- HERO MASTHEAD (COMPACT ON MOBILE, SEAMLESS CARBON CREST STAGE ON DESKTOP) -->
+      <section id="hero-banner" class="hero mb-4 sm:mb-5">
+        <div class="brand-ribbon"></div>
+        <button type="button" onclick="App.toggleHeroCompact()" id="hero-compact-btn" class="absolute top-3.5 right-3 z-20 text-[10.5px] font-bold px-2.5 py-1 rounded-full surf-soft hover:bdr-ink tx-main border bdr-line transition flex items-center gap-1">
           <span id="hero-compact-icon" class="inline-flex"></span><span id="hero-compact-label">Ringkas</span>
         </button>
 
-        <div class="hero-grid grid md:grid-cols-[1.35fr_0.85fr] items-center">
-          <div class="relative z-10 p-5 sm:p-7 flex flex-col justify-center gap-2.5">
-            <div class="flex flex-wrap items-center gap-2 pr-20">
-              <span id="badge-category" class="badge"></span>
-              <div id="hero-chips" class="flex flex-wrap gap-1.5"></div>
+        <div class="hero-grid grid md:grid-cols-[1.38fr_0.82fr] items-center">
+          <div class="relative z-10 p-4 sm:p-6 flex flex-col justify-center gap-2">
+            <!-- Mobile inline Trainer Crest + Category Badge (clears top-right Ringkas button) -->
+            <div class="flex items-center gap-2.5 pr-20">
+              <div id="mob-hero-crest" class="mob-trainer-crest md:hidden">
+                <img src="geprekin-aja-trainer-v2.png" alt="Geprekin Trainer" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/geprekin-aja-trainer-v2.png';return;}this.parentElement.style.display='none'">
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                <span id="badge-category" class="badge truncate max-w-full"></span>
+              </div>
             </div>
-            <h1 id="form-title" class="text-xl sm:text-3xl font-extrabold leading-tight hero-title"></h1>
-            <p id="hero-desc" class="hero-extra text-xs sm:text-sm tx-mu max-w-xl"></p>
-            <div id="vstepper" class="flex flex-wrap gap-2 pt-1"></div>
-            <div id="modchips" class="flex flex-wrap gap-1.5"></div>
+            <h1 id="form-title" class="text-lg sm:text-2xl lg:text-3xl font-extrabold leading-snug hero-title"></h1>
+
+            <div id="hero-chips" class="flex flex-wrap gap-1.5"></div>
+            <p id="hero-desc" class="hero-extra text-xs sm:text-sm tx-mu max-w-xl leading-relaxed"></p>
+            <div id="vstepper" class="hidden sm:flex flex-wrap gap-2 pt-1"></div>
+            <div id="modchips" class="hidden lg:flex flex-wrap gap-1.5"></div>
           </div>
 
-          <div class="hero-extra relative min-h-[150px] md:min-h-[210px] flex items-center justify-center p-4">
-            <div id="hero-trainer-wrap" class="relative w-full h-full min-h-[150px] md:min-h-[190px] flex items-center justify-center">
-              <img id="hero-img" src="geprekin-aja-trainer-v2.png" alt="Geprekin Aja Trainer" class="max-h-[190px] w-auto object-contain" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/geprekin-aja-trainer-v2.png';return;}this.classList.add('hidden');document.getElementById('hero-svg-fallback').classList.remove('hidden')">
-              <div id="hero-svg-fallback" class="hidden w-full max-w-[260px] rounded-2xl surf-soft border-2 bdr-ink p-4 text-center">
-                <div class="w-12 h-12 mx-auto rounded-xl bg-[var(--a)] text-white border-2 bdr-ink grid place-items-center mb-2.5">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+          <!-- Desktop Right Column: Seamless Carbon Stage for Trainer Emblem -->
+          <div class="hero-extra hidden md:flex items-center justify-center p-5 pl-0">
+            <div id="hero-trainer-wrap" class="trainer-stage w-full min-h-[178px] p-3">
+              <img id="hero-img" src="geprekin-aja-trainer-v2.png" alt="Geprekin Aja Trainer" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/geprekin-aja-trainer-v2.png';return;}this.classList.add('hidden');document.getElementById('hero-svg-fallback').classList.remove('hidden')">
+              <div id="hero-svg-fallback" class="hidden w-full max-w-[260px] rounded-2xl bg-[#0F1320] border border-[#26304A] p-4 text-center text-white">
+                <div class="w-11 h-11 mx-auto rounded-xl bg-[#D91E18] text-white grid place-items-center mb-2">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
                 </div>
-                <div class="font-extrabold text-sm tx-main">Standar Kualitas SOP GO</div>
-                <div class="text-[11px] tx-mu mt-0.5">Nilai objektif skala 1–5 · KKM minimal 3.50 (Mahir)</div>
+                <div class="font-extrabold text-sm">Standar Kualitas SOP GO</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">Nilai objektif skala 1–5 · KKM ≥ 3.50</div>
               </div>
             </div>
 
-            <div id="hero-summary-widget" class="hidden w-full max-w-xs rounded-2xl surf-soft border-2 bdr-ink p-4 space-y-2.5">
+            <div id="hero-summary-widget" class="hidden w-full max-w-xs rounded-2xl surf-soft border bdr-line p-4 space-y-2.5">
               <div class="flex items-center justify-between text-xs">
                 <span class="tx-mu font-bold flex items-center gap-1.5">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
@@ -1272,10 +1576,10 @@ select.inp option {
               </div>
               <div class="flex items-center justify-between text-xs">
                 <span class="tx-mu font-bold flex items-center gap-1.5">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--ok)]" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>
                   Mode Simpan
                 </span>
-                <span class="text-[11px] tx-main font-bold">Auto-Sync + Offline Queue</span>
+                <span class="text-[11px] tx-main font-bold">Auto-Sync + Offline</span>
               </div>
             </div>
           </div>
@@ -1284,90 +1588,110 @@ select.inp option {
 
       <!-- ==================== VIEW 1: FORM VALIDASI ==================== -->
       <main id="form-view">
-        <form id="validation-form" onsubmit="App.handleFormSubmit(event)" class="space-y-5" novalidate>
+        <form id="validation-form" onsubmit="App.handleFormSubmit(event)" class="space-y-4 sm:space-y-5" novalidate>
+          <!-- CARD IDENTITAS (ZERO OVERFLOW ON MOBILE!) -->
           <div class="card">
             <div class="card-h dark">
-              <span class="flex items-center gap-2">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M15 10h3M15 14h3"/></svg>
-                Data Identitas &amp; Lokasi Outlet
-              </span>
-              <div class="flex items-center gap-2">
-                <span id="identity-validasi-pill" class="pill">Validasi Ke-1</span>
-                <button type="button" id="identity-collapse-btn" onclick="App.toggleIdentityCollapse()" class="pill hover:bdr-ink cursor-pointer flex items-center gap-1" title="Lipat atau buka formulir identitas">
+              <div class="flex items-center gap-2 min-w-0">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)] shrink-0" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M15 10h3M15 14h3"/></svg>
+                <span class="truncate">Data Identitas &amp; Outlet</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="identity-validasi-pill" class="pill hidden sm:inline-block">Ke-1 · SOP</span>
+                <button type="button" id="identity-collapse-btn" onclick="App.toggleIdentityCollapse()" class="pill hover:bdr-ink cursor-pointer inline-flex items-center gap-1 !bg-[var(--soft)]" title="Lipat atau buka formulir identitas">
                   <span id="identity-collapse-label">Lipat</span>
                 </button>
               </div>
             </div>
-            <div id="identity-summary-strip" class="hidden px-5 py-3.5 flex flex-wrap items-center justify-between gap-2.5 surf-soft rounded-b-2xl"></div>
-            <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5" id="identity-fields"></div>
+            <div id="identity-summary-strip" class="hidden px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2.5 surf-soft rounded-b-2xl"></div>
+            <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5" id="identity-fields"></div>
           </div>
 
+          <!-- CARD PERTANYAAN SKALA 1-5 -->
           <div class="card">
             <div class="card-h red">
-              <span id="sect-title" class="flex items-center gap-2"></span>
-              <span id="question-count" class="pill"></span>
+              <span id="sect-title" class="flex items-center gap-2 min-w-0 flex-1"></span>
+              <span id="question-count" class="pill shrink-0"></span>
             </div>
-            <div class="px-4 sm:px-6 pt-3.5 pb-1 flex flex-wrap items-center justify-between gap-2 text-[11px] tx-mu border-b bdr-line surf-soft">
+
+            <!-- Mobile Touch Assist Bar (Filter Unanswered + Auto-Next + Rubrik) -->
+            <div class="px-3.5 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs border-b bdr-line surf-soft">
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="q-filter-all-btn" onclick="App.setQuestionFilter('all')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[var(--a)] text-white transition">Semua</button>
+                <button type="button" id="q-filter-unanswered-btn" onclick="App.setQuestionFilter('unanswered')" class="px-2.5 py-1 rounded-full text-[11px] font-bold surf-paper border bdr-line tx-main transition">Belum Diisi</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="auto-next-btn" onclick="App.toggleAutoNext()" class="px-2.5 py-1 rounded-full text-[11px] font-bold surf-paper border bdr-line tx-main inline-flex items-center gap-1" title="Otomatis gulir ke soal berikutnya setelah memilih nilai">
+                  <span id="auto-next-dot" class="w-2 h-2 rounded-full bg-[var(--ok)]"></span>
+                  <span id="auto-next-label">Auto-Gulir</span>
+                </button>
+                <button type="button" onclick="App.openModal('level-modal')" class="px-2.5 py-1 rounded-full text-[11px] font-bold surf-paper border bdr-line tx-mu hover:tx-main">Rubrik 1–5</button>
+              </div>
+            </div>
+
+            <!-- Desktop-Only Keyboard Hint -->
+            <div class="hidden lg:flex px-6 py-2 items-center justify-between gap-2 text-[11px] tx-mu border-b bdr-line">
               <span class="flex items-center gap-1.5 font-semibold">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
-                Mode Cepat Keyboard: klik kartu soal lalu tekan <span class="kbd">1</span>–<span class="kbd">5</span> · <span class="kbd">↑</span>/<span class="kbd">↓</span> pindah soal
+                Shortcut Keyboard: klik soal lalu tekan <span class="kbd">1</span>–<span class="kbd">5</span> · <span class="kbd">↑</span>/<span class="kbd">↓</span> navigasi soal
               </span>
-              <span class="font-bold">Ctrl+K Command Palette</span>
+              <span class="font-bold"><span class="kbd">Ctrl+K</span> Pencarian Cepat</span>
             </div>
-            <div class="p-4 sm:p-6 space-y-3.5" id="questions-container"></div>
+
+            <div class="p-3.5 sm:p-6 space-y-3.5" id="questions-container"></div>
           </div>
 
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-12">
+          <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1 pb-4">
             <button type="button" onclick="App.resetCurrentForm()" class="btn btn-soft w-full sm:w-auto text-sm gap-2">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-              Reset Jawaban Materi Ini
+              Reset Materi Ini
             </button>
-            <button type="submit" id="submit-btn" class="btn btn-main w-full sm:w-auto text-sm sm:text-base gap-2"></button>
+            <button type="submit" id="submit-btn" class="btn btn-main w-full sm:w-auto text-sm sm:text-base !py-3.5 sm:!py-3 gap-2"></button>
           </div>
         </form>
       </main>
 
       <!-- ==================== VIEW 2: DASHBOARD MONITORING ==================== -->
-      <main id="dashboard-view" class="hidden space-y-6 pb-10">
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-          <div class="card stat p-4 sm:p-5 lift">
+      <main id="dashboard-view" class="hidden space-y-5 pb-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div class="card stat p-3.5 sm:p-5 lift">
             <span class="stat-ic">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
             </span>
-            <div class="text-[11px] font-extrabold uppercase tx-mu mt-2.5">Total Validasi</div>
+            <div class="text-[10.5px] font-extrabold uppercase tx-mu mt-2">Total Validasi</div>
             <div id="stat-total" class="stat-num text-2xl sm:text-3xl font-extrabold tx-main">0</div>
           </div>
-          <div class="card stat p-4 sm:p-5 lift">
+          <div class="card stat p-3.5 sm:p-5 lift">
             <span class="stat-ic">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             </span>
-            <div class="text-[11px] font-extrabold uppercase tx-mu mt-2.5">Rata-Rata Skor</div>
+            <div class="text-[10.5px] font-extrabold uppercase tx-mu mt-2">Rata-Rata Skor</div>
             <div class="flex items-baseline gap-1">
               <span id="stat-avg" class="stat-num text-2xl sm:text-3xl font-extrabold text-[var(--a)]">0.00</span>
-              <span class="text-xs tx-mu font-semibold">/ 5.00</span>
+              <span class="text-xs tx-mu font-semibold">/5</span>
             </div>
           </div>
-          <div class="card stat p-4 sm:p-5 lift">
-            <span class="stat-ic text-[var(--ok)]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <div class="card stat p-3.5 sm:p-5 lift">
+            <span class="stat-ic !text-[var(--ok)] !border-[color-mix(in_srgb,var(--ok)_35%,var(--line))] !bg-[color-mix(in_srgb,var(--ok)_10%,var(--soft))]">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
             </span>
-            <div class="text-[11px] font-extrabold uppercase tx-mu mt-2.5">Lulus KKM (≥3.5)</div>
+            <div class="text-[10.5px] font-extrabold uppercase tx-mu mt-2">Lulus KKM (≥3.5)</div>
             <div class="flex items-baseline gap-1">
               <span id="stat-pass" class="stat-num text-2xl sm:text-3xl font-extrabold text-[var(--ok)]">0%</span>
             </div>
           </div>
-          <div class="card stat p-4 sm:p-5 lift">
+          <div class="card stat p-3.5 sm:p-5 lift">
             <span class="stat-ic">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.4-4.4A2 2 0 0 1 7.8 2h8.4a2 2 0 0 1 1.4.6L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20v3a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2Z"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.4-4.4A2 2 0 0 1 7.8 2h8.4a2 2 0 0 1 1.4.6L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20v3a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2Z"/></svg>
             </span>
-            <div class="text-[11px] font-extrabold uppercase tx-mu mt-2.5">Outlet Tervalidasi</div>
+            <div class="text-[10.5px] font-extrabold uppercase tx-mu mt-2">Outlet</div>
             <div id="stat-outlets" class="stat-num text-2xl sm:text-3xl font-extrabold tx-main">0</div>
           </div>
-          <div class="card stat p-4 sm:p-5 lift col-span-2 sm:col-span-1">
+          <div class="card stat p-3.5 sm:p-5 lift col-span-2 sm:col-span-1">
             <span class="stat-ic">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </span>
-            <div class="text-[11px] font-extrabold uppercase tx-mu mt-2.5">Crew Tervalidasi</div>
+            <div class="text-[10.5px] font-extrabold uppercase tx-mu mt-2">Crew Tervalidasi</div>
             <div id="stat-crews" class="stat-num text-2xl sm:text-3xl font-extrabold tx-main">0</div>
           </div>
         </div>
@@ -1375,9 +1699,9 @@ select.inp option {
         <div class="card p-3.5 flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center">
           <div class="relative flex-1">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tx-mu absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" id="filter-search" oninput="App.onFilterChange()" placeholder="Cari crew, email, trainer, outlet, atau TC Day..." class="inp !pl-9">
+            <input type="text" id="filter-search" oninput="App.onFilterChange()" placeholder="Cari crew, email, trainer, outlet, TC Day..." class="inp !pl-9">
           </div>
-          <div class="grid grid-cols-1 sm:flex gap-2.5">
+          <div class="grid grid-cols-1 sm:flex gap-2">
             <select id="filter-month" onchange="App.onFilterChange()" class="inp sm:w-44"></select>
             <select id="filter-module" onchange="App.onFilterChange()" class="inp sm:w-48"></select>
             <select id="filter-status" onchange="App.onFilterChange()" class="inp sm:w-44">
@@ -1389,7 +1713,7 @@ select.inp option {
           <div class="flex gap-2 shrink-0">
             <button type="button" onclick="App.exportCSV('matrix')" class="btn btn-main !py-2 !px-3.5 text-xs flex-1 sm:flex-initial gap-1.5" title="Unduh matriks nilai rata-rata per crew">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-              CSV Rekap Crew
+              CSV Crew
             </button>
             <button type="button" onclick="App.exportCSV('history')" class="btn btn-soft !py-2 !px-3.5 text-xs flex-1 sm:flex-initial gap-1.5" title="Unduh seluruh baris riwayat validasi sesuai filter">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
@@ -1398,15 +1722,42 @@ select.inp option {
           </div>
         </div>
 
+        <section class="card">
+          <div class="card-h dark">
+            <div class="min-w-0">
+              <span class="inline-flex items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                Rekap Nilai per Crew
+              </span>
+              <small class="block sm:inline sm:ml-2 text-[11px] font-normal tx-mu">(Ketuk crew untuk membuka Kartu Profil &amp; Radar)</small>
+            </div>
+            <span id="dashboard-status" class="pill">Memuat data...</span>
+          </div>
+
+          <!-- Mobile Native Crew Cards (No squinting at wide tables on phones!) -->
+          <div id="mobile-crew-cards" class="md:hidden p-3 space-y-2.5"></div>
+
+          <!-- Desktop Matrix Table (and toggleable on mobile) -->
+          <div id="desktop-matrix-wrap" class="hidden md:block overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead id="matrix-head"></thead>
+              <tbody id="matrix-body" class="divide-y bdr-line"></tbody>
+            </table>
+          </div>
+          <div class="md:hidden px-3 pb-3">
+            <button type="button" id="toggle-mob-matrix-btn" onclick="App.toggleMobileMatrix()" class="w-full py-2 rounded-xl surf-soft border bdr-line text-xs font-bold tx-mu hover:tx-main">Tampilkan Tabel Matriks Lengkap</button>
+          </div>
+        </section>
+
         <section id="trend-chart-card" class="card">
           <div class="card-h dark">
             <span class="flex items-center gap-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-              Grafik Tren Rata-Rata Nilai per Bulan
+              Grafik Tren Rata-Rata Bulanan
             </span>
             <span id="trend-badge" class="pill">0 Bulan</span>
           </div>
-          <div id="trend-chart" class="p-4 sm:p-6"></div>
+          <div id="trend-chart" class="p-3.5 sm:p-6"></div>
         </section>
 
         <section>
@@ -1421,37 +1772,18 @@ select.inp option {
           <div class="card-h dark">
             <span class="flex items-center gap-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><path d="m2 7 4.4-4.4A2 2 0 0 1 7.8 2h8.4a2 2 0 0 1 1.4.6L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20v3a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2Z"/></svg>
-              Ringkasan Outlet &amp; Trainer / Validator
+              Ringkasan Outlet &amp; Validator
             </span>
             <span id="month-outlet-summary-badge" class="pill">Semua Bulan</span>
           </div>
-          <div id="outlet-trainer-summary" class="p-4 sm:p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto"></div>
-        </section>
-
-        <section class="card">
-          <div class="card-h dark">
-            <div>
-              <span class="inline-flex items-center gap-2">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                Rekap Nilai per Crew
-              </span>
-              <small class="block sm:inline sm:ml-2 text-[11px] font-normal tx-mu">(Klik nama crew untuk membuka Kartu Profil &amp; Radar Kompetensi)</small>
-            </div>
-            <span id="dashboard-status" class="pill">Memuat data...</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-sm">
-              <thead id="matrix-head"></thead>
-              <tbody id="matrix-body" class="divide-y bdr-line"></tbody>
-            </table>
-          </div>
+          <div id="outlet-trainer-summary" class="p-3.5 sm:p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto"></div>
         </section>
 
         <section class="card">
           <div class="card-h red">
             <span class="flex items-center gap-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
-              Riwayat Data Tab MONITORING VALIDASI V2
+              Riwayat Data MONITORING VALIDASI V2
             </span>
           </div>
           <div class="overflow-x-auto">
@@ -1478,25 +1810,25 @@ select.inp option {
       </main>
 
       <!-- ==================== VIEW 3: PANEL ADMIN ==================== -->
-      <main id="admin-view" class="hidden space-y-6 pb-12">
-        <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+      <main id="admin-view" class="hidden space-y-5 pb-6">
+        <div class="card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex flex-wrap gap-2">
-            <button type="button" id="admin-tab-questions" onclick="App.switchAdminTab('questions')" class="btn !py-2 !px-4 text-xs sm:text-sm btn-main gap-1.5">
+            <button type="button" id="admin-tab-questions" onclick="App.switchAdminTab('questions')" class="btn !py-2 !px-3.5 text-xs sm:text-sm btn-main gap-1.5">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>
-              Edit Soal &amp; Materi
+              Edit Soal
             </button>
-            <button type="button" id="admin-tab-outlets" onclick="App.switchAdminTab('outlets')" class="btn !py-2 !px-4 text-xs sm:text-sm btn-soft gap-1.5">
+            <button type="button" id="admin-tab-outlets" onclick="App.switchAdminTab('outlets')" class="btn !py-2 !px-3.5 text-xs sm:text-sm btn-soft gap-1.5">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.4-4.4A2 2 0 0 1 7.8 2h8.4a2 2 0 0 1 1.4.6L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg>
-              Kelola Outlet
+              Outlet
             </button>
-            <button type="button" id="admin-tab-settings" onclick="App.switchAdminTab('settings')" class="btn !py-2 !px-4 text-xs sm:text-sm btn-soft gap-1.5">
+            <button type="button" id="admin-tab-settings" onclick="App.switchAdminTab('settings')" class="btn !py-2 !px-3.5 text-xs sm:text-sm btn-soft gap-1.5">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               Akun &amp; Backup
             </button>
           </div>
-          <button type="button" onclick="App.logoutAdmin()" class="btn !py-2 !px-4 text-xs sm:text-sm badge-bad gap-1.5">
+          <button type="button" onclick="App.logoutAdmin()" class="btn !py-2 !px-3.5 text-xs sm:text-sm badge-bad gap-1.5">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-            Logout Admin
+            Logout
           </button>
         </div>
 
@@ -1511,7 +1843,7 @@ select.inp option {
               <span id="admin-q-count" class="pill">0 Soal</span>
             </div>
           </div>
-          <div class="p-5 sm:p-6 space-y-5">
+          <div class="p-4 sm:p-6 space-y-5">
             <div class="grid md:grid-cols-2 gap-4 items-end">
               <div>
                 <label class="lbl">Pilih Materi / Modul</label>
@@ -1535,10 +1867,10 @@ select.inp option {
 
             <div class="border-t bdr-line pt-4">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="lbl !mb-0">Daftar Soal (Perubahan ketikan terjaga otomatis saat tambah/urutkan soal)</span>
+                <span class="lbl !mb-0">Daftar Soal</span>
                 <button type="button" onclick="App.saveAdminModuleChanges()" class="btn btn-main !py-2 !px-4 text-xs gap-1.5">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                  Simpan Semua Perubahan
+                  Simpan Perubahan
                 </button>
               </div>
               <div id="admin-questions-list" class="space-y-2.5"></div>
@@ -1565,7 +1897,7 @@ select.inp option {
             </span>
             <span id="admin-outlet-total" class="pill">0 Outlet</span>
           </div>
-          <div class="p-5 sm:p-6 space-y-5">
+          <div class="p-4 sm:p-6 space-y-5">
             <div class="surf-soft border bdr-line rounded-2xl p-4 space-y-2">
               <label class="lbl">Tambah Outlet Baru</label>
               <div class="flex flex-col sm:flex-row gap-2">
@@ -1596,7 +1928,7 @@ select.inp option {
               Pengaturan Akun Admin &amp; Backup
             </span>
           </div>
-          <div class="p-5 sm:p-6 space-y-6">
+          <div class="p-4 sm:p-6 space-y-6">
             <form onsubmit="App.saveAdminCredentials(event)" class="grid md:grid-cols-4 gap-4 items-end">
               <div>
                 <label class="lbl">Username Baru</label>
@@ -1620,16 +1952,16 @@ select.inp option {
               <div class="flex flex-wrap gap-2">
                 <button type="button" onclick="App.exportAdminConfig()" class="btn btn-soft !py-2.5 !px-4 text-xs gap-1.5">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                  Export Config (JSON)
+                  Export JSON
                 </button>
                 <label class="btn btn-soft !py-2.5 !px-4 text-xs cursor-pointer gap-1.5">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-                  Import Config (JSON)<input type="file" accept=".json" onchange="App.importAdminConfig(event)" class="hidden">
+                  Import JSON<input type="file" accept=".json" onchange="App.importAdminConfig(event)" class="hidden">
                 </label>
               </div>
               <button type="button" onclick="App.resetAdminDefaults()" class="btn !py-2.5 !px-4 text-xs badge-bad gap-1.5">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                Reset Semua ke Default
+                Reset Default
               </button>
             </div>
           </div>
@@ -1639,43 +1971,86 @@ select.inp option {
   </div>
 </div>
 
+<!-- MOBILE BOTTOM NAVIGATION DOCK (THUMB-ZONE NATIVE APP EXPERIENCE) -->
+<nav id="mobile-bottom-nav" class="mob-dock lg:hidden" aria-label="Navigasi Bawah">
+  <div class="mob-dock-grid">
+    <button type="button" id="mob-tab-form" onclick="App.goFormFromDock()" class="mob-tab on">
+      <span id="mob-tab-badge" class="mob-tab-badge">0/0</span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+      <span>Validasi</span>
+    </button>
+    <button type="button" id="mob-tab-modules" onclick="App.openModuleSheet()" class="mob-tab">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span>Modul SOP</span>
+    </button>
+    <button type="button" id="mob-tab-dashboard" onclick="App.openDashboard()" class="mob-tab">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      <span>Dashboard</span>
+    </button>
+    <button type="button" id="mob-tab-more" onclick="App.openCommandPalette()" class="mob-tab">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Cari &amp; Menu</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MODAL 0: MOBILE MODULE PICKER BOTTOM SHEET -->
+<div id="module-sheet-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Pilih Modul Validasi" onclick="if(event.target===this)App.closeModal('module-sheet-modal')">
+  <div class="w-full max-w-lg p-4 sm:p-6 overflow-y-auto">
+    <div class="sheet-handle"></div>
+    <div class="flex justify-between items-center border-b bdr-line pb-3 mb-3">
+      <div>
+        <h3 class="text-base font-extrabold tx-main">Pilih Modul Validasi SOP</h3>
+        <p class="text-[11px] tx-mu">Progres tiap materi tersimpan otomatis di perangkat</p>
+      </div>
+      <button type="button" onclick="App.closeModal('module-sheet-modal')" aria-label="Tutup" class="p-1.5 rounded-lg surf-soft tx-mu hover:tx-main">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="module-sheet-list" class="space-y-2"></div>
+  </div>
+</div>
+
 <!-- MODAL 1: KETERANGAN LEVEL -->
 <div id="level-modal" class="modal hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)App.closeModal('level-modal')">
-  <div class="rounded-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
+  <div class="w-full max-w-lg p-5 sm:p-6 overflow-y-auto">
+    <div class="sheet-handle"></div>
     <div class="flex justify-between items-center border-b bdr-line pb-3 mb-4">
-      <h3 class="text-lg font-extrabold tx-main">Kriteria Rubrik Penilaian (Level 1–5)</h3>
+      <h3 class="text-base sm:text-lg font-extrabold tx-main">Kriteria Rubrik Penilaian (1–5)</h3>
       <button type="button" onclick="App.closeModal('level-modal')" aria-label="Tutup rubrik" class="p-1.5 rounded-lg surf-soft tx-mu hover:tx-main">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
-    <div id="level-list" class="space-y-3 text-sm tx-main"></div>
-    <button type="button" onclick="App.closeModal('level-modal')" class="mt-5 w-full btn btn-main">Tutup</button>
+    <div id="level-list" class="space-y-2.5 text-sm tx-main"></div>
+    <button type="button" onclick="App.closeModal('level-modal')" class="mt-4 w-full btn btn-main">Mengerti &amp; Tutup</button>
   </div>
 </div>
 
-<!-- MODAL 2: PRINTED VALIDATION RECEIPT & WHATSAPP -->
+<!-- MODAL 2: PRINTED VALIDATION RECEIPT & WHATSAPP SHARE -->
 <div id="result-modal" class="modal hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)App.closeModal('result-modal')">
   <div class="ticket-card max-w-xl w-full">
+    <div class="sheet-handle no-print"></div>
+    <div class="brand-ribbon rounded-full mb-3"></div>
     <div class="flex justify-between items-start gap-3 pb-3 border-b bdr-line">
-      <div>
-        <div class="text-[10px] font-extrabold uppercase tracking-[0.12em] tx-mu">Struk Validasi Resmi · Geprekinaja</div>
-        <h3 id="result-modal-title" class="text-lg font-extrabold tx-main mt-0.5">Validasi Berhasil Direkap</h3>
+      <div class="min-w-0">
+        <div class="text-[10px] font-extrabold uppercase tracking-[0.1em] tx-mu">Struk Validasi Resmi · Geprekin Aja</div>
+        <h3 id="result-modal-title" class="text-base sm:text-lg font-extrabold tx-main mt-0.5">Validasi Berhasil Direkap</h3>
       </div>
-      <button type="button" onclick="App.closeModal('result-modal')" aria-label="Tutup struk" class="no-print p-1.5 rounded-lg surf-soft tx-mu hover:tx-main">
+      <button type="button" onclick="App.closeModal('result-modal')" aria-label="Tutup struk" class="no-print p-1.5 rounded-lg surf-soft tx-mu hover:tx-main shrink-0">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
-    <div class="overflow-y-auto flex-1 pr-1 pt-3 space-y-3">
+    <div class="overflow-y-auto flex-1 pr-0.5 pt-3 space-y-3">
       <div id="result-sync-banner" class="px-3.5 py-2.5 rounded-xl text-xs font-bold"></div>
 
-      <div id="result-ticket-meta" class="grid grid-cols-2 gap-2 text-xs surf-soft p-3 rounded-xl border bdr-line"></div>
+      <div id="result-ticket-meta" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs surf-soft p-3 rounded-xl border bdr-line"></div>
 
       <div class="ticket-sep" aria-hidden="true"></div>
 
-      <div class="flex flex-wrap items-center justify-between gap-4 px-1">
-        <div class="flex items-center gap-3.5">
-          <div class="relative w-[132px] h-[78px] shrink-0">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+        <div class="flex items-center gap-3">
+          <div class="relative w-[124px] h-[74px] shrink-0">
             <svg viewBox="0 0 200 116" class="w-full h-full overflow-visible" aria-hidden="true">
               <path d="M 26 100 A 74 74 0 0 1 174 100" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
               <path id="result-gauge-arc" class="cp-gauge-arc" d="M 26 100 A 74 74 0 0 1 174 100" fill="none" stroke="var(--ok)" stroke-width="14" stroke-linecap="round" stroke-dasharray="232.48" stroke-dashoffset="232.48"/>
@@ -1686,9 +2061,9 @@ select.inp option {
               <div class="text-[10px] font-bold tx-mu">dari 5.00</div>
             </div>
           </div>
-          <div>
+          <div class="min-w-0">
             <div class="text-[10px] font-extrabold uppercase tracking-wider tx-mu">Predikat</div>
-            <div id="result-pred-text" class="text-base font-extrabold tx-main"></div>
+            <div id="result-pred-text" class="text-sm sm:text-base font-extrabold tx-main"></div>
             <div id="result-stamp" class="stamp mt-1.5"></div>
           </div>
         </div>
@@ -1697,21 +2072,24 @@ select.inp option {
       <div id="result-q-grid" class="flex flex-wrap gap-1.5 pt-1"></div>
 
       <details class="no-print rounded-xl border bdr-line surf-soft p-2.5">
-        <summary class="text-xs font-bold tx-mu cursor-pointer select-none">Lihat Teks Mentah WhatsApp</summary>
-        <pre id="result-summary" class="mt-2 font-mono text-[11px] whitespace-pre-wrap tx-main max-h-40 overflow-y-auto"></pre>
+        <summary class="text-xs font-bold tx-mu cursor-pointer select-none">Lihat Teks Rekap WhatsApp</summary>
+        <pre id="result-summary" class="mt-2 font-mono text-[11px] whitespace-pre-wrap tx-main max-h-36 overflow-y-auto"></pre>
       </details>
     </div>
 
-    <div class="no-print mt-4 pt-3 border-t bdr-line flex flex-wrap gap-2">
-      <button type="button" onclick="App.copyResultText()" class="btn btn-main flex-1 text-xs sm:text-sm gap-1.5">
+    <div class="no-print mt-3.5 pt-3 border-t bdr-line grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+      <button type="button" onclick="App.shareResultWA()" class="btn btn-green col-span-2 sm:flex-1 text-xs sm:text-sm gap-1.5">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+        Bagikan / Kirim WA
+      </button>
+      <button type="button" onclick="App.copyResultText()" class="btn btn-main text-xs sm:text-sm gap-1.5">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        Salin Rekap (WhatsApp)
+        Salin Teks
       </button>
       <button type="button" onclick="App.printReceipt()" class="btn btn-soft text-xs sm:text-sm gap-1.5">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-        Cetak / PDF
+        PDF / Cetak
       </button>
-      <button type="button" onclick="App.closeModal('result-modal')" class="btn btn-soft text-xs sm:text-sm">Tutup</button>
     </div>
   </div>
 </div>
@@ -1719,6 +2097,7 @@ select.inp option {
 <!-- MODAL 3: KARTU PROFIL EVALUASI CREW -->
 <div id="crew-detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="crew-modal-name" onclick="if(event.target===this)App.closeModal('crew-detail-modal')">
   <div class="cp-shell">
+    <div class="brand-ribbon shrink-0"></div>
     <div id="crew-modal-header" class="cp-hero"></div>
     <div id="crew-modal-body" class="cp-body space-y-5"></div>
     <div id="crew-modal-footer" class="cp-footer"></div>
@@ -1727,7 +2106,8 @@ select.inp option {
 
 <!-- MODAL 4: LOGIN ADMIN -->
 <div id="admin-login-modal" class="modal hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)App.closeAdminLogin()">
-  <div class="rounded-2xl max-w-md w-full p-6">
+  <div class="w-full max-w-md p-5 sm:p-6">
+    <div class="sheet-handle"></div>
     <div class="flex justify-between items-center border-b bdr-line pb-3 mb-4">
       <h3 class="text-lg font-extrabold tx-main flex items-center gap-2">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -1757,7 +2137,8 @@ select.inp option {
 
 <!-- MODAL 5: KONFIRMASI -->
 <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true">
-  <div class="rounded-2xl max-w-md w-full p-6">
+  <div class="w-full max-w-md p-5 sm:p-6">
+    <div class="sheet-handle"></div>
     <div class="flex items-center gap-3 mb-3">
       <div class="w-10 h-10 rounded-xl badge-warn grid place-items-center shrink-0">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
@@ -1772,23 +2153,24 @@ select.inp option {
   </div>
 </div>
 
-<!-- MODAL 6: COMMAND PALETTE (Ctrl+K) -->
-<div id="cmd-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Pencarian Cepat &amp; Perintah" onclick="if(event.target===this)App.closeCommandPalette()">
-  <div class="cmd-shell">
-    <div class="p-3.5 border-b bdr-line flex items-center gap-2.5">
+<!-- MODAL 6: QUICK SEARCH & MENU PALETTE -->
+<div id="cmd-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Pencarian Cepat &amp; Menu" onclick="if(event.target===this)App.closeCommandPalette()">
+  <div class="cmd-shell p-2 sm:p-0">
+    <div class="sheet-handle mt-2"></div>
+    <div class="p-3 border-b bdr-line flex items-center gap-2.5">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)] shrink-0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="cmd-input" autocomplete="off" oninput="App.onCommandInput(this.value)" onkeydown="App.onCommandKeydown(event)" placeholder="Cari modul SOP, nama crew, tema, atau perintah..." class="w-full bg-transparent outline-0 text-sm font-semibold tx-main">
-      <span class="kbd">Esc</span>
+      <input type="text" id="cmd-input" autocomplete="off" oninput="App.onCommandInput(this.value)" onkeydown="App.onCommandKeydown(event)" placeholder="Cari modul SOP, nama crew, tema, rubrik, admin..." class="w-full bg-transparent outline-0 text-base sm:text-sm font-semibold tx-main">
+      <button type="button" onclick="App.closeCommandPalette()" class="px-2 py-1 rounded-lg surf-soft text-xs font-bold tx-mu">Tutup</button>
     </div>
-    <div id="cmd-list" class="p-2 max-h-80 overflow-y-auto space-y-1"></div>
-    <div class="px-3.5 py-2 border-t bdr-line surf-soft text-[11px] tx-mu flex items-center justify-between">
+    <div id="cmd-list" class="p-1.5 max-h-[60dvh] sm:max-h-80 overflow-y-auto space-y-1"></div>
+    <div class="hidden sm:flex px-3.5 py-2 border-t bdr-line surf-soft text-[11px] tx-mu items-center justify-between">
       <span><span class="kbd">↑</span> <span class="kbd">↓</span> Navigasi · <span class="kbd">↵</span> Jalankan</span>
-      <span class="font-bold">Geprekinaja Quick Jump</span>
+      <span class="font-bold">Geprekin Aja Quick Jump</span>
     </div>
   </div>
 </div>
 
-<div id="toast-container" class="fixed bottom-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+<div id="toast-container" class="fixed right-3 left-3 sm:left-auto sm:right-4 z-[90] flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
 
 <script>
 (() => {
@@ -1856,6 +2238,7 @@ select.inp option {
     key: `<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>`,
     clipboardCheck: `<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>`,
     cloudUp: `<path d="M12 13v8"/><path d="m16 17-4-4-4 4"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>`,
+    share: `<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>`,
     spinner: `<path d="M21 12a9 9 0 1 1-6.219-8.56"/>`
   };
   const svgIcon = (name, size = 14, cls = "") =>
@@ -1872,11 +2255,11 @@ select.inp option {
   const modIcon = (faName, size = 15, cls = "") => svgIcon(MOD_ICON_MAP[faName] || "layers", size, cls);
 
   const LEVELS = [
-    { n: 1, c: "var(--lv1)", ic: "sprout", t: "Pemula (Pasukan)", d: "Bisa melakukan pekerjaan namun belum sesuai dengan norma dan masih harus mendapat supervisi yang ketat." },
-    { n: 2, c: "var(--lv2)", ic: "shield", t: "Dasar (Pejuang)", d: "Mampu melakukan tugas, namun belum konsisten dalam memenuhi norma yang ditetapkan." },
-    { n: 3, c: "var(--lv3)", ic: "flame", t: "Terampil (Petarung)", d: "Mampu bekerja sesuai dengan norma yang berlaku dan telah memiliki pengalaman dalam melaksanakan tugas." },
-    { n: 4, c: "var(--lv4)", ic: "star", t: "Mahir (Komandan)", d: "Konsisten bekerja sesuai norma, memiliki pengalaman yang memadai, mampu bertindak sebagai pemecah masalah, serta dapat mengajarkan pengetahuan kepada orang lain." },
-    { n: 5, c: "var(--lv5)", ic: "crown", t: "Ahli (Panglima)", d: "Memiliki kemampuan di atas norma, berperan sebagai penasihat, serta mampu membimbing dan menjadi teladan bagi rekan kerja lainnya." }
+    { n: 1, c: "var(--lv1)", ic: "sprout", s: "Pemula", t: "Pemula (Pasukan)", d: "Bisa melakukan pekerjaan namun belum sesuai dengan norma dan masih harus mendapat supervisi yang ketat." },
+    { n: 2, c: "var(--lv2)", ic: "shield", s: "Dasar", t: "Dasar (Pejuang)", d: "Mampu melakukan tugas, namun belum konsisten dalam memenuhi norma yang ditetapkan." },
+    { n: 3, c: "var(--lv3)", ic: "flame", s: "Terampil", t: "Terampil (Petarung)", d: "Mampu bekerja sesuai dengan norma yang berlaku dan telah memiliki pengalaman dalam melaksanakan tugas." },
+    { n: 4, c: "var(--lv4)", ic: "star", s: "Mahir", t: "Mahir (Komandan)", d: "Konsisten bekerja sesuai norma, memiliki pengalaman yang memadai, mampu bertindak sebagai pemecah masalah, serta dapat mengajarkan pengetahuan kepada orang lain." },
+    { n: 5, c: "var(--lv5)", ic: "crown", s: "Ahli", t: "Ahli (Panglima)", d: "Memiliki kemampuan di atas norma, berperan sebagai penasihat, serta mampu membimbing dan menjadi teladan bagi rekan kerja lainnya." }
   ];
   const VMETA = { 1: "SOP Station", 2: "Inisiatif" };
 
@@ -3316,7 +3699,8 @@ select.inp option {
     offlineQueue: "geprekin_offline_queue_v1",
     tcDayCache: "geprekin_tc_day_cache_v1",
     heroCompact: "geprekin_hero_compact_v1",
-    theme: "geprekin_theme_v1",
+    theme: "geprekin_theme_v2",
+    autoNext: "geprekin_autonext_v1",
     idCollapsed: "geprekin_id_collapsed_v1",
     liteMode: "gl-lite"
   };
@@ -3487,6 +3871,10 @@ select.inp option {
   let comboHighlightIdx = -1;
   let focusedQIdx = 0;
   let identityCollapsed = false;
+  let questionFilter = "all";
+  let autoNextEnabled = true;
+  let mobMatrixVisible = false;
+  let autoNextTimer = null;
   let cmdItems = [];
   let cmdFiltered = [];
   let cmdHighlightIdx = 0;
@@ -3550,12 +3938,32 @@ select.inp option {
     }
   }
 
+  function updateAutoNextUI() {
+    const dot = $("auto-next-dot"), btn = $("auto-next-btn"), lbl = $("auto-next-label");
+    if (dot) dot.className = `w-2 h-2 rounded-full ${autoNextEnabled ? "bg-[var(--ok)]" : "bg-[var(--line)]"}`;
+    if (lbl) lbl.textContent = autoNextEnabled ? "Auto-Gulir: ON" : "Auto-Gulir: OFF";
+    if (btn) btn.classList.toggle("bdr-ink", autoNextEnabled);
+  }
+
+  function toggleAutoNext() {
+    autoNextEnabled = !autoNextEnabled;
+    try { localStorage.setItem(STORAGE_KEYS.autoNext, autoNextEnabled ? "1" : "0"); } catch (e) {}
+    updateAutoNextUI();
+    showToast(autoNextEnabled ? "Auto-Gulir aktif: otomatis geser ke soal berikutnya setelah menilai." : "Auto-Gulir dimatikan.", "info");
+  }
+
   function initTheme() {
     let saved = null;
     try { saved = localStorage.getItem(STORAGE_KEYS.theme); } catch (e) {}
-    const dark = saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+    const dark = saved === "dark";
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     updateThemeUI();
+
+    try {
+      const an = localStorage.getItem(STORAGE_KEYS.autoNext);
+      if (an === "0") autoNextEnabled = false;
+    } catch (e) {}
+    updateAutoNextUI();
 
     let compactPref = false;
     try { compactPref = localStorage.getItem(STORAGE_KEYS.heroCompact) === "1"; } catch (e) {}
@@ -3780,6 +4188,85 @@ select.inp option {
     keepId(); closeSide(); swap(renderDashboardView);
   }
 
+  async function goFormFromDock() {
+    if (activeView === "form") {
+      scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (!(await confirmLeaveAdminIfDirty())) return;
+    adminDirty = false;
+    closeSide();
+    swap(() => renderModule(cur));
+  }
+
+  function openModuleSheet() {
+    const drafts = getDrafts();
+    const list = $("module-sheet-list");
+    if (list) {
+      let html = "";
+      [1, 2].forEach(v => {
+        html += `<div class="text-[10px] font-extrabold uppercase tracking-wider tx-mu pt-2 pb-1 px-1">Validasi Ke-${v} · ${esc(VMETA[v])}</div>`;
+        MODULES.forEach((m, i) => {
+          if (m.validasi !== v) return;
+          const totalQ = m.questions.length + 1;
+          const ansCount = countModuleDraftAnswers(drafts[m.id], m.questions.length);
+          const pct = Math.round((ansCount / totalQ) * 100);
+          const isOn = activeView === "form" && i === cur;
+          html += `
+            <button type="button" onclick="App.pickModuleFromSheet(${i})" class="w-full p-3 rounded-2xl border text-left transition flex items-center justify-between gap-3 ${isOn ? "border-[var(--a)] bg-[color-mix(in_srgb,var(--a)_9%,var(--paper))]" : "bdr-line surf-paper hover:bdr-ink"}">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-xl ${isOn ? "bg-[var(--a)] text-white" : "surf-soft border bdr-line text-[var(--a)]"} grid place-items-center shrink-0">${modIcon(m.icon, 16)}</span>
+                <div class="min-w-0">
+                  <div class="font-extrabold text-sm tx-main truncate">${esc(m.short)}</div>
+                  <div class="text-[11px] tx-mu">${ansCount}/${totalQ} terjawab · ${m.pts} poin/soal</div>
+                  <div class="w-32 h-1.5 rounded-full surf-soft overflow-hidden mt-1"><div class="h-full rounded-full ${ansCount === totalQ ? "bg-[var(--ok)]" : "bg-[var(--a)]"}" style="width:${pct}%"></div></div>
+                </div>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 ${ansCount === totalQ ? "badge-ok" : isOn ? "badge-accent" : "surf-soft tx-mu"}">${ansCount === totalQ ? "Lengkap" : isOn ? "Aktif" : `${ansCount}/${totalQ}`}</span>
+            </button>`;
+        });
+      });
+      list.innerHTML = html;
+    }
+    openModal("module-sheet-modal");
+  }
+
+  function pickModuleFromSheet(i) {
+    closeModal("module-sheet-modal");
+    goModule(i);
+  }
+
+  function renderMobileRail() {
+    const wrap = $("mobile-mod-rail-wrap"), rail = $("mobile-mod-rail");
+    if (!wrap || !rail) return;
+    if (activeView !== "form") {
+      wrap.classList.add("hidden");
+      return;
+    }
+    wrap.classList.remove("hidden");
+    const drafts = getDrafts();
+    rail.innerHTML = MODULES.map((m, i) => {
+      const totalQ = m.questions.length + 1;
+      const ans = countModuleDraftAnswers(drafts[m.id], m.questions.length);
+      const isDone = ans === totalQ;
+      const isOn = i === cur;
+      return `<button type="button" id="rail-mod-${i}" onclick="App.goModule(${i})" class="rail-pill ${isOn ? "on" : ""}">
+        ${modIcon(m.icon, 13)}
+        <span>${esc(m.short)}</span>
+        <span class="rail-cnt ${isDone ? "done" : ""}">${isDone ? "✓" : `${ans}/${totalQ}`}</span>
+      </button>`;
+    }).join("");
+    requestAnimationFrame(() => {
+      $("rail-mod-" + cur)?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    });
+  }
+
+  function updateBottomDock() {
+    $("mob-tab-form")?.classList.toggle("on", activeView === "form");
+    $("mob-tab-dashboard")?.classList.toggle("on", activeView === "dashboard");
+    $("mob-tab-more")?.classList.toggle("on", activeView === "admin");
+  }
+
   function renderSidebar() {
     const drafts = getDrafts();
     let h = `<button type="button" onclick="App.openDashboard()" class="nav ${activeView === "dashboard" ? "on" : ""}"><span class="nav-ic">${svgIcon("dashboard", 15)}</span><span>Dashboard<small>Analitik, tren &amp; profil crew</small></span></button>`;
@@ -3795,18 +4282,22 @@ select.inp option {
       });
     });
     $("nav-menu").innerHTML = h;
+    renderMobileRail();
+    updateBottomDock();
     updateAdminUI();
   }
 
   function setHeroRightMode(mode) {
-    const tr = $("hero-trainer-wrap"), sw = $("hero-summary-widget");
+    const tr = $("hero-trainer-wrap"), sw = $("hero-summary-widget"), mc = $("mob-hero-crest");
     if (!tr || !sw) return;
     if (mode === "form") {
       tr.classList.remove("hidden");
       sw.classList.add("hidden");
+      mc?.classList.remove("hidden");
     } else {
       tr.classList.add("hidden");
       sw.classList.remove("hidden");
+      mc?.classList.add("hidden");
     }
   }
 
@@ -3955,6 +4446,7 @@ select.inp option {
     const qc = $("qc_tc_day"), st = $("tc-day-status"), clr = $("tc-day-clear-btn");
     const info = getTcDayInfo(val);
     const validEntry = info.hasValue && info.num !== null;
+    updateTcPresetChips(val);
     if (clr) clr.classList.toggle("hidden", !val);
     if (qc) {
       qc.classList.remove("err");
@@ -3979,6 +4471,7 @@ select.inp option {
       saveTcDayDraft(MODULES[cur].id, val);
       if (validEntry) lastTypedTcDay = cleanTcDay(val);
       renderSidebar();
+      if (questionFilter === "unanswered") applyQuestionFilterUI();
     }
     renderTcDayReuseChip();
     calculateLiveScore();
@@ -3988,6 +4481,67 @@ select.inp option {
     if (e.key === "Enter") {
       e.preventDefault();
       $("qc_0")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  const TC_PRESET_DAYS = [4, 5, 6, 7, 8, 10, 12, 14];
+
+  function updateTcPresetChips(val) {
+    const num = parseTcDayNumber(val);
+    document.querySelectorAll(".tc-preset").forEach(btn => {
+      const d = Number(btn.dataset.tcday);
+      btn.classList.toggle("on", num !== null && d === num);
+    });
+  }
+
+  function pickTcDayPreset(dayNum) {
+    const inp = $("tc-day-input");
+    if (!inp) return;
+    const val = `TC Day ${dayNum}`;
+    inp.value = val;
+    try { navigator.vibrate?.(10); } catch (e) {}
+    onTcDayInput(val);
+    if (autoNextEnabled) {
+      setTimeout(() => $("qc_0")?.scrollIntoView({ behavior: "smooth", block: "center" }), 160);
+    }
+  }
+
+  function setQuestionFilter(mode) {
+    questionFilter = mode === "unanswered" ? "unanswered" : "all";
+    applyQuestionFilterUI();
+  }
+
+  function applyQuestionFilterUI() {
+    const m = MODULES[cur];
+    if (!m) return;
+    const allBtn = $("q-filter-all-btn"), unBtn = $("q-filter-unanswered-btn");
+    const isUn = questionFilter === "unanswered";
+    if (allBtn) {
+      allBtn.className = isUn
+        ? "px-2.5 py-1 rounded-full text-[11px] font-bold surf-paper border bdr-line tx-main transition"
+        : "px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[var(--a)] text-white transition";
+    }
+    if (unBtn) {
+      unBtn.className = isUn
+        ? "px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[var(--a)] text-white transition"
+        : "px-2.5 py-1 rounded-full text-[11px] font-bold surf-paper border bdr-line tx-main transition";
+    }
+
+    const tcDone = parseTcDayNumber($("tc-day-input")?.value || "") !== null;
+    $("qc_tc_day")?.classList.toggle("hidden", isUn && tcDone);
+
+    let hiddenCount = 0;
+    m.questions.forEach((_, i) => {
+      const answered = Boolean(document.querySelector(`input[name="q_${i}"]:checked`));
+      const hide = isUn && answered;
+      if (hide) hiddenCount++;
+      $("qc_" + i)?.classList.toggle("hidden", hide);
+    });
+
+    if (isUn && tcDone && hiddenCount === m.questions.length) {
+      questionFilter = "all";
+      applyQuestionFilterUI();
+      showToast("Semua soal sudah terisi!", "ok");
     }
   }
 
@@ -4018,6 +4572,7 @@ select.inp option {
     activeView = "form";
     cur = idx;
     focusedQIdx = 0;
+    questionFilter = "all";
     const m = MODULES[idx];
     setHeroRightMode("form");
     renderSidebar();
@@ -4025,7 +4580,7 @@ select.inp option {
     $("badge-category").textContent = m.badge;
     $("form-title").textContent = m.title;
     $("hero-desc").textContent = m.desc;
-    $("hero-chips").innerHTML = [`1 Isian TC Day`, `${m.questions.length} soal SOP`, `${m.pts} poin/soal`, "KKM ≥ 3.50"].map(t => `<span class="chip">${esc(t)}</span>`).join("");
+    $("hero-chips").innerHTML = [`1 TC Day`, `${m.questions.length} Soal`, `${m.pts} Poin/Soal`, "KKM ≥ 3.50"].map(t => `<span class="chip">${esc(t)}</span>`).join("");
     $("vstepper").innerHTML = [1, 2].map(v => `<button type="button" onclick="App.selectValidasi(${v})" class="vpill ${v === m.validasi ? "on" : ""}"><b>Validasi Ke-${v}</b><small>${esc(VMETA[v])}</small></button>`).join("");
     const sibs = MODULES.map((x, i) => [x, i]).filter(a => a[0].validasi === m.validasi);
     $("modchips").innerHTML = sibs.length > 1
@@ -4033,10 +4588,10 @@ select.inp option {
       : "";
 
     $("crumb").innerHTML = `<span class="inline-flex items-center gap-1.5">Validasi Ke-${m.validasi} ${svgIcon("chevronRight", 12, "tx-mu")} <span class="text-[var(--a)] font-extrabold">${esc(m.short)}</span></span>`;
-    $("identity-validasi-pill").textContent = `Validasi Ke-${m.validasi} · ${VMETA[m.validasi]}`;
-    $("sect-title").innerHTML = `${svgIcon("clipboardCheck", 16, "text-[var(--a)]")}<span>${esc(m.sect)}</span>`;
-    $("question-count").textContent = `1 Isian TC Day + ${m.questions.length} Soal (${m.pts} Poin/Soal)`;
-    $("submit-btn").innerHTML = `${svgIcon("send", 15)}<span>Simpan ke ${TARGET_TAB}</span>`;
+    $("identity-validasi-pill").textContent = `Ke-${m.validasi} · ${VMETA[m.validasi]}`;
+    $("sect-title").innerHTML = `${svgIcon("clipboardCheck", 16, "text-[var(--a)]")}<span class="truncate">${esc(m.sect)}</span>`;
+    $("question-count").textContent = `${m.questions.length + 1} Item`;
+    $("submit-btn").innerHTML = `${svgIcon("send", 15)}<span>Simpan Validasi ke Sheet</span>`;
 
     $("form-view").classList.remove("hidden");
     $("dashboard-view").classList.add("hidden");
@@ -4053,7 +4608,7 @@ select.inp option {
         <input type="text" id="outlet-combo-input" autocomplete="off" role="combobox" aria-expanded="false"
           onfocus="App.openOutletCombo()" oninput="App.onOutletComboInput()" onkeydown="App.onOutletComboKeydown(event)"
           placeholder="Ketik nama jalan atau kota outlet..." class="inp !pl-9 !pr-9">
-        <button type="button" id="outlet-clear-btn" onclick="App.clearOutletSelection()" title="Hapus pilihan outlet" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full surf-soft tx-mu hover:tx-main grid place-items-center">
+        <button type="button" id="outlet-clear-btn" onclick="App.clearOutletSelection()" title="Hapus pilihan outlet" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full surf-soft tx-mu hover:tx-main grid place-items-center">
           ${svgIcon("close", 12)}
         </button>
         <input type="hidden" name="outlet" id="outlet-hidden" required>
@@ -4062,17 +4617,17 @@ select.inp option {
       <div id="outlet-status-text" class="text-[11px] tx-mu mt-1">Ketik nama jalan/kota dari ${OUTLETS.length} outlet terdaftar</div>
     </div>`;
 
-    let h = fld("1. Email Validator", `<input type="email" name="validator_email" required placeholder="email.validator@gmail.com" class="inp">`)
-      + fld("2. Nama Lengkap Crew / Trainee", `<input type="text" name="crew_name" required placeholder="Masukkan nama lengkap crew" class="inp">`)
-      + `<div><label class="lbl">3. Email Crew / Trainee <span class="text-[var(--bad)]">*</span></label><input type="email" name="crew_email" required placeholder="email.crew@gmail.com" class="inp"><p class="text-[11px] text-[var(--warn)] font-semibold mt-1 flex items-center gap-1">${svgIcon("key", 11)}Kunci unik rekap crew — pastikan penulisan email benar</p></div>`
+    let h = fld("1. Email Validator", `<input type="email" name="validator_email" inputmode="email" autocomplete="email" required placeholder="email.validator@gmail.com" class="inp">`)
+      + fld("2. Nama Lengkap Crew / Trainee", `<input type="text" name="crew_name" autocomplete="name" required placeholder="Masukkan nama lengkap crew" class="inp">`)
+      + `<div><label class="lbl">3. Email Crew / Trainee <span class="text-[var(--bad)]">*</span></label><input type="email" name="crew_email" inputmode="email" required placeholder="email.crew@gmail.com" class="inp"><p class="text-[11px] text-[var(--warn)] font-semibold mt-1 flex items-center gap-1">${svgIcon("key", 11)}<span>Kunci unik rekap crew — pastikan email benar</span></p></div>`
       + fld("4. Nama Leader Buddy's / Validator", `<input type="text" name="validator_name" required placeholder="Nama validator" class="inp">`)
       + fld("5. Jabatan Buddy's / Validator", `<select name="validator_role" required class="inp"><option value="">-- Pilih Jabatan --</option><option value="TRAINER">TRAINER</option><option value="LEADER">LEADER</option></select>`)
       + outletField
       + fld("7. Tanggal Training / Validasi", `<input type="date" name="training_date" required class="inp">`)
-      + `<div><label class="lbl">8. Materi &amp; Tahap Aktif</label><div class="inp !bg-[var(--soft)] font-bold flex items-center justify-between"><span class="inline-flex items-center gap-2">${modIcon(m.icon, 15, "text-[var(--a)]")}${esc(m.short)}</span><span class="text-xs px-2.5 py-0.5 rounded-full badge-accent font-extrabold">Ke-${m.validasi}</span></div></div>`;
+      + `<div><label class="lbl">8. Materi &amp; Tahap Aktif</label><div class="inp !bg-[var(--soft)] font-bold flex items-center justify-between gap-2"><span class="inline-flex items-center gap-2 truncate">${modIcon(m.icon, 15, "text-[var(--a)]")}<span class="truncate">${esc(m.short)}</span></span><span class="text-xs px-2.5 py-0.5 rounded-full badge-accent font-extrabold shrink-0">Ke-${m.validasi}</span></div></div>`;
 
     if (m.floor) {
-      h = `<div id="training-floor-box" class="md:col-span-2 surf-soft p-4 rounded-2xl border bdr-ink transition"><label class="lbl">Training Floor <span class="text-[var(--bad)]">*</span></label><div class="flex flex-wrap gap-5 mt-1">${["Validasi SOP", "Uji Praktek"].map(x => `<label class="flex items-center gap-2 cursor-pointer text-sm font-bold tx-main"><input type="radio" name="training_floor" value="${esc(x)}" required class="w-4 h-4 accent-[var(--a)]"> ${esc(x)}</label>`).join("")}</div></div>` + h;
+      h = `<div id="training-floor-box" class="md:col-span-2 surf-soft p-3.5 sm:p-4 rounded-2xl border bdr-line transition"><label class="lbl">Training Floor <span class="text-[var(--bad)]">*</span></label><div class="flex flex-wrap gap-4 mt-1">${["Validasi SOP", "Uji Praktek"].map(x => `<label class="flex items-center gap-2 cursor-pointer text-sm font-bold tx-main py-1"><input type="radio" name="training_floor" value="${esc(x)}" required class="w-4 h-4 accent-[var(--a)]"> ${esc(x)}</label>`).join("")}</div></div>` + h;
     }
 
     $("identity-fields").innerHTML = h;
@@ -4097,22 +4652,31 @@ select.inp option {
     if (m.floor) identityCollapsed = false;
     applyIdentityCollapseUI();
     updateStickyContext();
+    updateAutoNextUI();
 
     const savedDraft = getDrafts()[m.id] || {};
 
-    // Soal Pembuka (PALING ATAS di seluruh materi): "Crew tersebut sudah menjalani TC Day berapa per hari ini?"
+    const tcPresetsHtml = TC_PRESET_DAYS.map(d =>
+      `<button type="button" data-tcday="${d}" onclick="App.pickTcDayPreset(${d})" class="tc-preset ${d >= TC_ONTIME_MIN ? "ontime-hint" : ""}">Day ${d}${d >= TC_ONTIME_MIN ? " ✓" : ""}</button>`
+    ).join("");
+
+    // Soal Pembuka (PALING ATAS di seluruh materi)
     const tcDayCardHtml = `
       <div class="q-card tc-day-card" id="qc_tc_day">
-        <div class="flex flex-wrap justify-between items-start gap-2.5 mb-3">
-          <div>
-            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full badge-accent mb-2">
-              ${svgIcon("flag", 11)} Soal Pertama · Diisi Pertama
+        <div class="flex flex-wrap justify-between items-start gap-2 mb-2.5">
+          <div class="min-w-0 flex-1">
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full badge-accent mb-1.5">
+              ${svgIcon("flag", 11)} Soal Pertama · Wajib
             </span>
-            <label for="tc-day-input" class="block font-bold tx-main text-sm sm:text-base leading-relaxed cursor-pointer">
+            <label for="tc-day-input" class="block font-bold tx-main text-sm sm:text-base leading-snug cursor-pointer">
               ${esc(TC_DAY_QUESTION)} <span class="text-[var(--bad)]">*</span>
             </label>
           </div>
-          <span class="ptag">Isian Validator</span>
+          <span class="ptag">TC Day</span>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mb-2.5" aria-label="Pilihan cepat TC Day">
+          ${tcPresetsHtml}
         </div>
 
         <div class="relative">
@@ -4120,17 +4684,17 @@ select.inp option {
           <input type="text" id="tc-day-input" name="tc_day" required maxlength="60" autocomplete="off"
             oninput="App.onTcDayInput(this.value)"
             onkeydown="App.onTcDayKeydown(event)"
-            placeholder="Isi sendiri oleh validator, contoh: 6, Day 6, TC Day 4..."
+            placeholder="Pilih tombol di atas atau ketik manual (cth: Day 6)..."
             class="inp !pl-9 !pr-9 font-semibold">
           <button type="button" id="tc-day-clear-btn" onclick="App.clearTcDayInput()" title="Hapus jawaban TC Day"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full surf-soft tx-mu hover:tx-main grid place-items-center">
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full surf-soft tx-mu hover:tx-main grid place-items-center">
             ${svgIcon("close", 12)}
           </button>
         </div>
 
-        <div class="mt-3 pt-2.5 border-t bdr-line flex flex-wrap items-center justify-between gap-2">
+        <div class="mt-2.5 pt-2.5 border-t bdr-line flex flex-wrap items-center justify-between gap-2">
           <div id="tc-day-status" class="text-xs font-semibold tx-mu flex items-center gap-1.5">
-            ${svgIcon("flag", 12, "text-[var(--a)]")}<span>Wajib diisi pertama (&lt; 6 = Tidak On Time · ≥ 6 = <b class="text-[var(--ok)]">On Time</b>)</span>
+            ${svgIcon("flag", 12, "text-[var(--a)]")}<span>&lt; 6 = Tidak On Time · ≥ 6 = <b class="text-[var(--ok)]">On Time</b></span>
           </div>
           <div id="tc-day-reuse-wrap"></div>
         </div>
@@ -4142,25 +4706,22 @@ select.inp option {
 
     const ratingQuestionsHtml = m.questions.map((q, i) => `
       <div class="q-card ${i === 0 ? "focused" : ""}" id="qc_${i}" onclick="App.setFocusedQuestion(${i})">
-        <div class="flex justify-between items-start gap-3 mb-3">
-          <p class="font-semibold tx-main text-sm sm:text-base leading-relaxed"><span class="text-[var(--a)] font-extrabold mr-1">${i + 1}.</span> ${esc(strip(q))} <span class="text-[var(--bad)]">*</span></p>
-          <span class="ptag">${m.pts} poin</span>
+        <div class="flex justify-between items-start gap-2.5 mb-3">
+          <p class="font-semibold tx-main text-[13.5px] sm:text-base leading-relaxed"><span class="text-[var(--a)] font-extrabold mr-1">${i + 1}.</span>${esc(strip(q))} <span class="text-[var(--bad)]">*</span></p>
+          <span class="ptag">${m.pts}p</span>
         </div>
 
-        <div class="max-w-md mx-auto">
-          <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wide px-1 mb-2">
-            <span class="text-[var(--lv1)]">1 · Pemula</span>
-            <span class="text-[var(--lv5)]">5 · Ahli</span>
-          </div>
-          <div class="flex items-center justify-between sm:justify-center gap-2 sm:gap-4 lr" role="radiogroup" aria-label="Soal ${i + 1}">
-            ${LEVELS.map(L => `<div style="--c:${L.c}">
-              <input class="sr-only-input" type="radio" id="q_${i}_${L.n}" name="q_${i}" value="${L.n}" onchange="App.onAnswer(${i},${L.n})">
-              <label for="q_${i}_${L.n}" title="Level ${L.n}: ${esc(L.t)}">${L.n}</label>
-            </div>`).join("")}
-          </div>
+        <div class="lr-grid" role="radiogroup" aria-label="Soal ${i + 1}">
+          ${LEVELS.map(L => `<div style="--c:${L.c}">
+            <input class="sr-only-input" type="radio" id="q_${i}_${L.n}" name="q_${i}" value="${L.n}" onchange="App.onAnswer(${i},${L.n})">
+            <label for="q_${i}_${L.n}" title="Level ${L.n}: ${esc(L.t)}">
+              <span class="lr-num">${L.n}</span>
+              <span class="lr-cap">${esc(L.s)}</span>
+            </label>
+          </div>`).join("")}
         </div>
 
-        <div class="mt-3 pt-2.5 border-t bdr-line text-xs font-bold tx-mu flex items-center gap-1.5" id="lv_${i}">Belum dinilai — pilih angka 1 sampai 5</div>
+        <div class="mt-2.5 pt-2 border-t bdr-line text-xs font-bold tx-mu flex items-center gap-1.5" id="lv_${i}">Ketuk angka 1 (Pemula) s/d 5 (Ahli)</div>
       </div>`).join("");
 
     $("questions-container").innerHTML = tcDayCardHtml + ratingQuestionsHtml;
@@ -4179,6 +4740,7 @@ select.inp option {
       const r = $(`q_${qi}_${val}`);
       if (r) { r.checked = true; onAnswer(parseInt(qi, 10), parseInt(val, 10), true); }
     });
+    applyQuestionFilterUI();
     calculateLiveScore();
   }
 
@@ -4188,8 +4750,24 @@ select.inp option {
     if (qc) { qc.classList.remove("err"); qc.classList.add("done"); }
     setFocusedQuestion(i);
     if (!skipSave) {
+      try { navigator.vibrate?.(10); } catch (err) {}
       saveAnswerDraft(MODULES[cur].id, i, v);
       renderSidebar();
+      if (questionFilter === "unanswered") applyQuestionFilterUI();
+      if (autoNextEnabled) {
+        if (autoNextTimer) clearTimeout(autoNextTimer);
+        autoNextTimer = setTimeout(() => {
+          const m = MODULES[cur];
+          if (!m) return;
+          for (let j = i + 1; j < m.questions.length; j++) {
+            if (!document.querySelector(`input[name="q_${j}"]:checked`)) {
+              setFocusedQuestion(j);
+              $("qc_" + j)?.scrollIntoView({ behavior: "smooth", block: "center" });
+              return;
+            }
+          }
+        }, 180);
+      }
     }
     calculateLiveScore();
   }
@@ -4205,6 +4783,7 @@ select.inp option {
     const hasTcDay = parseTcDayNumber($("tc-day-input")?.value || "") !== null;
     const answeredAll = n + (hasTcDay ? 1 : 0);
     const totalAll = m.questions.length + 1;
+    const missingAll = Math.max(0, totalAll - answeredAll);
     const avg = n ? (total / n) : 0;
     const avgEl = $("avg-score");
     if (avgEl) {
@@ -4213,6 +4792,12 @@ select.inp option {
     }
     if ($("prog-text")) $("prog-text").textContent = `${answeredAll}/${totalAll}`;
     if ($("prog-bar")) $("prog-bar").style.width = (answeredAll / totalAll * 100) + "%";
+    if ($("mob-tab-badge")) {
+      $("mob-tab-badge").textContent = `${answeredAll}/${totalAll}`;
+      $("mob-tab-badge").style.background = answeredAll === totalAll ? "var(--ok)" : "var(--a)";
+    }
+    const unBtn = $("q-filter-unanswered-btn");
+    if (unBtn) unBtn.textContent = missingAll > 0 ? `Belum Diisi (${missingAll})` : "Lengkap ✓";
   }
 
   function jumpToNextUnanswered() {
@@ -4220,6 +4805,7 @@ select.inp option {
     const tcEl = $("tc-day-input");
     if (parseTcDayNumber(tcEl?.value || "") === null) {
       const card = $("qc_tc_day");
+      card?.classList.remove("hidden");
       card?.scrollIntoView({ behavior: "smooth", block: "center" });
       card?.classList.add("err");
       tcEl?.focus();
@@ -4231,6 +4817,8 @@ select.inp option {
     for (let i = 0; i < m.questions.length; i++) {
       if (!document.querySelector(`input[name="q_${i}"]:checked`)) {
         const card = $("qc_" + i);
+        card?.classList.remove("hidden");
+        setFocusedQuestion(i);
         card?.scrollIntoView({ behavior: "smooth", block: "center" });
         card?.classList.add("err");
         setTimeout(() => card?.classList.remove("err"), 1400);
@@ -4244,19 +4832,23 @@ select.inp option {
   function clearRenderedQuestionInputs() {
     const f = $("validation-form"), m = MODULES[cur];
     if (!f || !m) return;
+    questionFilter = "all";
     const tcEl = $("tc-day-input");
     if (tcEl) {
       tcEl.value = "";
       onTcDayInput("", true);
+    } else {
+      updateTcPresetChips("");
     }
     m.questions.forEach((_, i) => {
       const e = $("lv_" + i);
-      if (e) { e.textContent = "Belum dinilai — pilih angka 1 sampai 5"; e.style.color = ""; }
-      $("qc_" + i)?.classList.remove("done", "err");
+      if (e) { e.textContent = "Ketuk angka 1 (Pemula) s/d 5 (Ahli)"; e.style.color = ""; }
+      $("qc_" + i)?.classList.remove("done", "err", "hidden");
       f.querySelectorAll(`input[name="q_${i}"]`).forEach(r => { r.checked = false; });
     });
     f.querySelectorAll('input[name="training_floor"]').forEach(r => { r.checked = false; });
     $("training-floor-box")?.classList.remove("border-red-500", "ring-2", "ring-red-200");
+    applyQuestionFilterUI();
     calculateLiveScore();
   }
 
@@ -4588,6 +5180,26 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     copyTextRobust($("result-summary")?.textContent || "", "Rekap hasil validasi berhasil disalin untuk WhatsApp!");
   }
 
+  async function shareTextNativeOrWA(text, title = "Validasi Crew GO — Geprekin Aja") {
+    if (!text) return;
+    const isTouchDevice = matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isTouchDevice && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title, text });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+    copyTextRobust(text, "Membuka WhatsApp & menyalin teks rekap!");
+  }
+
+  function shareResultWA() {
+    shareTextNativeOrWA($("result-summary")?.textContent || "", "Hasil Validasi Crew GO — Geprekin Aja");
+  }
+
   /* ==================== DASHBOARD ANALITIK & VISUALISASI ==================== */
   function renderDashboardView() {
     activeView = "dashboard";
@@ -4648,8 +5260,23 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
   }
 
   function renderDashboardSkeleton() {
+    const mobCards = $("mobile-crew-cards");
+    if (mobCards) {
+      mobCards.innerHTML = Array.from({ length: 3 }, () => `<div class="p-3.5 rounded-2xl surf-soft border bdr-line space-y-2.5"><div class="skel w-1/2"></div><div class="skel w-3/4"></div><div class="skel w-full"></div></div>`).join("");
+    }
     $("outlet-trainer-summary").innerHTML = Array.from({ length: 3 }, () => `<div class="p-3.5 rounded-2xl surf-soft border bdr-line space-y-2"><div class="skel w-2/3"></div><div class="skel w-1/2"></div></div>`).join("");
     $("history-body").innerHTML = Array.from({ length: 4 }, () => `<tr><td colspan="10" class="py-3 px-4"><div class="skel w-full"></div></td></tr>`).join("");
+  }
+
+  function toggleMobileMatrix() {
+    mobMatrixVisible = !mobMatrixVisible;
+    const wrap = $("desktop-matrix-wrap"), btn = $("toggle-mob-matrix-btn");
+    if (wrap) {
+      wrap.classList.toggle("hidden", !mobMatrixVisible);
+    }
+    if (btn) {
+      btn.textContent = mobMatrixVisible ? "Sembunyikan Tabel Matriks Lengkap" : "Tampilkan Tabel Matriks Lengkap";
+    }
   }
 
   function inferId(r) {
@@ -4837,8 +5464,8 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
         <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[460px] h-auto select-none" role="img" aria-label="Grafik tren rata-rata skor validasi per bulan">
           <defs>
             <linearGradient id="fireAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ff6a00" stop-opacity="0.34"/>
-              <stop offset="100%" stop-color="#ff6a00" stop-opacity="0.02"/>
+              <stop offset="0%" stop-color="var(--a)" stop-opacity="0.30"/>
+              <stop offset="100%" stop-color="var(--a)" stop-opacity="0.02"/>
             </linearGradient>
           </defs>
           ${[1, 2, 3, 4, 5].map(v => {
@@ -4931,6 +5558,52 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
 
   function renderTable(rows, aggregated) {
     const { list } = aggregated;
+
+    const mobCrewEl = $("mobile-crew-cards");
+    if (mobCrewEl) {
+      mobCrewEl.innerHTML = list.length ? list.map((c, i) => `
+        <div role="button" tabindex="0" data-crew-key="${esc(c.key)}" onclick="App.openCrewDetail(this.dataset.crewKey)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCrewDetail(this.dataset.crewKey);}" class="p-3.5 rounded-2xl surf-paper border bdr-line hover:bdr-ink active:scale-[0.99] transition cursor-pointer space-y-2.5">
+          <div class="flex items-start justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--a)] to-[var(--a2)] text-white font-extrabold text-xs grid place-items-center shrink-0">
+                ${esc(getInitials(c.name))}
+              </div>
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm tx-main flex items-center gap-1.5">
+                  ${i < 3 ? `<span class="rank-pill">#${i + 1}</span>` : ""}
+                  <span class="truncate">${esc(c.name)}</span>
+                </div>
+                <div class="text-[11px] tx-mu truncate mt-0.5">${esc(c.outlet || "-")}</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="cell big sc-${lvOf(c.avg)}">${c.avg.toFixed(2)}</span>
+              <div class="text-[10px] font-bold mt-0.5 ${c.passed ? "text-[var(--ok)]" : "text-[var(--warn)]"}">${c.passed ? "Lulus KKM" : "Re-Training"}</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t bdr-line text-[11px]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${c.tcDayLatest ? renderTcDayBadge(c.tcDayLatest) : `<span class="tx-mu text-[10.5px]">TC Day belum diisi</span>`}
+              <span class="tx-mu font-semibold cp-num">· ${c.n}/${MODULES.length} materi</span>
+            </div>
+            <span class="text-[var(--a)] font-extrabold inline-flex items-center gap-0.5 text-[11px]">Profil ${svgIcon("arrowUpRight", 11)}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            ${MODULES.map(m => {
+              const s = c.by[m.id];
+              const shortLbl = m.short.replace(/^SOP\s+/i, "");
+              return `<div class="px-2 py-1 rounded-lg surf-soft border bdr-line flex items-center justify-between gap-1 text-[10.5px]">
+                <span class="tx-mu font-semibold truncate">${esc(shortLbl)}</span>
+                ${s != null
+                  ? `<b class="cp-num font-extrabold" style="color:${LEVELS[lvOf(s) - 1].c}">${s.toFixed(1)}</b>`
+                  : `<span class="tx-mu opacity-45">–</span>`}
+              </div>`;
+            }).join("")}
+          </div>
+        </div>`).join("")
+        : `<div class="py-8 text-center tx-mu text-xs flex flex-col items-center gap-2">${svgIcon("inbox", 22, "opacity-50")}<span>Belum ada nilai crew yang sesuai filter.</span></div>`;
+    }
+
     $("matrix-head").innerHTML = `<tr>
       <th rowspan="2" class="th l">Crew / Outlet</th>
       ${[1, 2].map(v => `<th colspan="${MODULES.filter(m => m.validasi === v).length}" class="th vg">Validasi Ke-${v}</th>`).join("")}
@@ -5278,14 +5951,20 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
 
     // 3. FOOTER KARTU PROFIL
     $("crew-modal-footer").innerHTML = `
-      <button type="button" data-crew-key="${esc(c.key)}" onclick="App.copyCrewProfileText(this.dataset.crewKey)"
-        class="btn btn-main !py-2 !px-4 text-xs sm:text-sm gap-1.5 flex-1 sm:flex-initial">
-        ${svgIcon("copy", 14)} <span>Salin Profil (WhatsApp)</span>
-      </button>
-      <button type="button" onclick="App.closeModal('crew-detail-modal')"
-        class="btn btn-soft !py-2 !px-5 text-xs sm:text-sm flex-1 sm:flex-initial">
-        Tutup
-      </button>`;
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full">
+        <button type="button" data-crew-key="${esc(c.key)}" onclick="App.shareCrewProfileWA(this.dataset.crewKey)"
+          class="btn btn-green col-span-2 sm:flex-1 !py-2 !px-4 text-xs sm:text-sm gap-1.5">
+          ${svgIcon("share", 14)} <span>Bagikan / Kirim WA</span>
+        </button>
+        <button type="button" data-crew-key="${esc(c.key)}" onclick="App.copyCrewProfileText(this.dataset.crewKey)"
+          class="btn btn-main !py-2 !px-4 text-xs sm:text-sm gap-1.5 sm:flex-initial">
+          ${svgIcon("copy", 14)} <span>Salin Teks</span>
+        </button>
+        <button type="button" onclick="App.closeModal('crew-detail-modal')"
+          class="btn btn-soft !py-2 !px-5 text-xs sm:text-sm sm:flex-initial">
+          Tutup
+        </button>
+      </div>`;
 
     openModal("crew-detail-modal");
     const bodyEl = $("crew-modal-body");
@@ -5299,9 +5978,9 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     }
   }
 
-  function copyCrewProfileText(crewKey) {
+  function buildCrewProfileText(crewKey) {
     const c = lastAggMap[crewKey];
-    if (!c) return;
+    if (!c) return "";
     const tcInfo = getTcDayInfo(c.tcDayLatest);
     const tcLine = tcInfo.hasValue
       ? `${tcInfo.display}${tcInfo.statusLabel ? ` (${tcInfo.statusLabel})` : ""}`
@@ -5313,8 +5992,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
       return `• ${m.short}: ${s != null ? `${s.toFixed(2)} (${getPredikat(s)})${mTcTxt}` : "Belum divalidasi"}`;
     }).join("\n");
 
-    const text =
-`🪪 *PROFIL EVALUASI CREW GO — GEPREKINAJA*
+    return `🪪 *PROFIL EVALUASI CREW GO — GEPREKINAJA*
 --------------------------------------
 • Nama Crew     : ${c.name}
 • Outlet        : ${c.outlet || "-"}
@@ -5327,8 +6005,16 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
 --------------------------------------
 *Capaian per Materi:*
 ${modLines}`;
+  }
 
-    copyTextRobust(text, "Ringkasan Kartu Profil Crew berhasil disalin untuk WhatsApp!");
+  function copyCrewProfileText(crewKey) {
+    const text = buildCrewProfileText(crewKey);
+    if (text) copyTextRobust(text, "Ringkasan Kartu Profil Crew berhasil disalin untuk WhatsApp!");
+  }
+
+  function shareCrewProfileWA(crewKey) {
+    const text = buildCrewProfileText(crewKey);
+    if (text) shareTextNativeOrWA(text, "Profil Evaluasi Crew GO — Geprekin Aja");
   }
 
   function exportCSV(mode = "matrix") {
@@ -5916,7 +6602,8 @@ ${modLines}`;
       });
     });
     items.push(
-      { group: "Aksi Cepat", label: "Ganti Tema (Terang / Gelap)", sub: "Toggle Light & Dark Mode", ic: document.documentElement.dataset.theme === "dark" ? "sun" : "moon", run: () => toggleTheme() },
+      { group: "Aksi Cepat", label: "Ganti Tema (Terang / Gelap)", sub: "Toggle Light & Carbon Dark Mode", ic: document.documentElement.dataset.theme === "dark" ? "sun" : "moon", run: () => toggleTheme() },
+      { group: "Aksi Cepat", label: autoNextEnabled ? "Matikan Auto-Gulir Soal" : "Aktifkan Auto-Gulir Soal", sub: "Otomatis pindah ke soal kosong berikutnya", ic: "bolt", run: () => toggleAutoNext() },
       { group: "Aksi Cepat", label: "Buka Panduan Rubrik Skala 1–5", sub: "Kriteria Pemula hingga Ahli", ic: "info", run: () => openModal("level-modal") },
       { group: "Aksi Cepat", label: "Panel Admin", sub: isAdminAuthenticated() ? "Kelola soal & outlet" : "Login admin", ic: "shield", run: () => handleAdminNavClick() }
     );
@@ -6031,6 +6718,9 @@ ${modLines}`;
     openModal,
     closeModal,
     goModule,
+    goFormFromDock,
+    openModuleSheet,
+    pickModuleFromSheet,
     selectValidasi,
     openDashboard,
     openOutletCombo,
@@ -6041,18 +6731,24 @@ ${modLines}`;
     clearOutletSelection,
     onTcDayInput,
     onTcDayKeydown,
+    pickTcDayPreset,
     clearTcDayInput,
     applyLastTcDay,
+    setQuestionFilter,
+    toggleAutoNext,
     onAnswer,
     jumpToNextUnanswered,
     resetCurrentForm,
     handleFormSubmit,
     copyResultText,
+    shareResultWA,
     printReceipt,
     copyCrewProfileText,
+    shareCrewProfileWA,
     syncOfflineQueue,
     fetchDashboardData,
     onFilterChange,
+    toggleMobileMatrix,
     loadMoreHistory,
     openCrewDetail,
     exportCSV,
@@ -6122,7 +6818,7 @@ ${modLines}`;
         const cfm = $("confirm-modal");
         if (cfm && !cfm.classList.contains("hidden")) { $("confirm-cancel-btn")?.click(); return; }
         let closedModal = false;
-        ["level-modal", "result-modal", "crew-detail-modal", "admin-login-modal"].forEach(id => {
+        ["module-sheet-modal", "level-modal", "result-modal", "crew-detail-modal", "admin-login-modal"].forEach(id => {
           const m = $(id);
           if (m && !m.classList.contains("hidden")) { m.classList.add("hidden"); closedModal = true; }
         });
@@ -6134,7 +6830,7 @@ ${modLines}`;
 
       // Keyboard-First Rapid Scoring (1-5, ArrowUp/Down, J/K)
       if (activeView !== "form") return;
-      const anyModalOpen = ["level-modal", "result-modal", "crew-detail-modal", "admin-login-modal", "confirm-modal", "cmd-modal"]
+      const anyModalOpen = ["module-sheet-modal", "level-modal", "result-modal", "crew-detail-modal", "admin-login-modal", "confirm-modal", "cmd-modal"]
         .some(id => !$(id)?.classList.contains("hidden"));
       if (anyModalOpen) return;
       if (!$("outlet-dropdown")?.classList.contains("hidden")) return;
