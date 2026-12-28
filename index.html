@@ -4,12 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#D91E18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Form &amp; Dashboard Validasi Crew GO — Geprekin Aja</title>
-<link id="app-favicon" rel="icon" href="pt-olah-kuliner-nusantara-geprekin.png">
+<link id="app-favicon" rel="icon" href="https://rfflprdts001.github.io/VALIDASI-CREWW/pt-olah-kuliner-nusantara-geprekin.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
+<style id="tw-preflight">
+/* Tailwind v3 Preflight */
+*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:var(--line)}
+html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4}
+body{margin:0;line-height:inherit}
+hr{height:0;color:inherit;border-top-width:1px}
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}
+a{color:inherit;text-decoration:inherit}
+b,strong{font-weight:bolder}
+code,kbd,samp,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:1em}
+small{font-size:80%}
+table{text-indent:0;border-color:inherit;border-collapse:collapse}
+button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;color:inherit;margin:0;padding:0}
+button,select{text-transform:none}
+button,[type='button'],[type='reset'],[type='submit']{-webkit-appearance:button;background-color:transparent;background-image:none}
+button,[role='button']{cursor:pointer}
+blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin:0}
+fieldset{margin:0;padding:0}
+legend{padding:0}
+summary{display:list-item}
+ol,ul,menu{list-style:none;margin:0;padding:0}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{opacity:1;color:var(--mu)}
+img,svg,video,canvas{display:block;vertical-align:middle}
+img,video{max-width:100%;height:auto}
+[hidden]{display:none}
+</style>
 <script>
   try {
     const t = localStorage.getItem("geprekin_theme_v2");
@@ -21,21 +49,20 @@
   } catch (e) {}
 </script>
 <style>
-/* ==================== GEPREKIN AJA BRAND-HARMONIZED TOKENS ==================== */
-/* Sampled directly from Geprekin Aja logo: Chili Red #D91E18, Flame Orange #F36515, Crown Gold #FAC400, AJA Green #0B9B49, Pure White #FFFFFF & Trainer Carbon #05070E */
+/* ================= GEPREKIN AJA ==================== */
 :root {
   --a: #D91E18;
   --a2: #F36515;
-  --gold: #F5B800;
-  --tx: #14171F;
-  --mu: #5A6272;
-  --ink: #1E2330;
-  --bg: #F5F4F0;
-  --paper: #FFFFFF;
-  --soft: #EFECE6;
+  --gold: #EAB308;
+  --tx: #161412;
+  --mu: #63584E;
+  --ink: #1F1A17;
+  --bg: #F4EFE6;
+  --paper: #FFFDF9;
+  --soft: #EDE5D8;
   --field: #FFFFFF;
-  --line: #DEDAD2;
-  --shad: #1E2330;
+  --line: #D8CEBE;
+  --shad: #1F1A17;
   --ok: #0B9B49;
   --bad: #D91E18;
   --warn: #C96A04;
@@ -52,15 +79,15 @@
   --a: #F36515;
   --a2: #E62E25;
   --gold: #FAC400;
-  --tx: #F3F5FA;
-  --mu: #98A2B6;
-  --ink: #343D52;
-  --bg: #07090F;
-  --paper: #10141E;
-  --soft: #171D2B;
-  --field: #0B0E16;
-  --line: #242C3E;
-  --shad: #020306;
+  --tx: #F4F6FB;
+  --mu: #9AA5BC;
+  --ink: #3E4D6E;
+  --bg: #090C14;
+  --paper: #111623;
+  --soft: #182032;
+  --field: #0C101B;
+  --line: #27324A;
+  --shad: #030509;
   --ok: #17B95C;
   --bad: #FB5A5A;
   --warn: #F7A61C;
@@ -76,27 +103,16 @@
 *, *::before, *::after { box-sizing: border-box; }
 html {
   background: var(--bg);
-  scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
 }
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(color-mix(in srgb, var(--tx) 7%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
   color: var(--tx);
   overflow-x: hidden;
 }
-
-/* Subtle Tactile SVG Paper Grain (Anti-Slop Craft) */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 999;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-:root[data-theme="dark"] body::after { opacity: 0.035; }
 
 h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-big, .stamp {
   font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
@@ -125,11 +141,11 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
 .bdr-line { border-color: var(--line); }
 .bdr-ink { border-color: var(--ink); }
 
-/* 4-Color Geprekin Aja Signature Ribbon */
+/* Geprekin Aja Validasi Leader */
 .brand-ribbon {
-  height: 4px;
+  height: 5px;
   width: 100%;
-  background: linear-gradient(90deg, #D91E18 0% 42%, #F36515 42% 72%, #FAC400 72% 84%, #0B9B49 84% 100%);
+  background: linear-gradient(90deg, #D91E18 0% 42%, #F36515 42% 72%, #FAC400 72% 85%, #0B9B49 85% 100%);
 }
 
 /* Native View Transitions */
@@ -140,7 +156,6 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
 }
 
 /* ==================== BRAND LOGO CONTAINERS (SEAMLESS BLEND) ==================== */
-/* White-plate logo blends 100% invisibly with pt-olah-kuliner-nusantara-geprekin.png */
 .logo-chip {
   width: 168px;
   height: 58px;
@@ -174,7 +189,7 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
 }
 .mob-brand-pill img { width: 100%; height: 100%; object-fit: contain; }
 
-/* Carbon Crest Stage blends 100% invisibly with geprekin-aja-trainer-v2.png (#05070E) */
+/* Carbon Glasss */
 .trainer-stage {
   position: relative;
   overflow: hidden;
@@ -213,7 +228,7 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
   mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 66%, transparent 100%);
 }
 
-/* ==================== QUIET SIDEBAR + SIGNATURE ACTIVE STATE ==================== */
+/* side bar = */
 .side {
   background: var(--paper);
   color: var(--tx);
@@ -276,6 +291,8 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
   color: #ffffff;
 }
 .nav.on small { color: var(--tx); opacity: .82; }
+.nav.bdr-line { border-color: var(--line); }
+.nav.bdr-line:hover { border-color: var(--ink); }
 
 .nav-h {
   position: relative;
@@ -297,7 +314,6 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
   background: var(--a);
 }
 
-/* ==================== STICKY TOP BAR & SWIPEABLE MOBILE MODULE RAIL ==================== */
 header.top-bar {
   background: var(--paper);
   color: var(--tx);
@@ -403,10 +419,13 @@ header.top-bar {
 .hero {
   position: relative;
   overflow: hidden;
-  border-radius: 18px;
-  background: var(--paper);
-  border: 1.5px solid var(--line);
-  box-shadow: 0 3px 0 var(--line);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 92% 12%, color-mix(in srgb, var(--gold) 14%, transparent) 0%, transparent 42%),
+    radial-gradient(circle at 6% 90%, color-mix(in srgb, var(--a) 10%, transparent) 0%, transparent 46%),
+    var(--paper);
+  border: 1.5px solid color-mix(in srgb, var(--a) 26%, var(--line));
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--a) 18%, var(--line));
   color: var(--tx);
   transition: padding .2s ease;
 }
@@ -679,8 +698,8 @@ select.inp option {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 56px;
-  padding: .35rem .15rem;
+  min-height: 58px;
+  padding: .55rem .15rem .35rem;
   border-radius: 12px;
   border: 1.5px solid var(--line);
   box-shadow: 0 2px 0 var(--line);
@@ -690,6 +709,42 @@ select.inp option {
   background: var(--paper);
   user-select: none;
   text-align: center;
+}
+.lr-grid label::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 24%;
+  right: 24%;
+  height: 3.5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--c) 65%, var(--line));
+  transition: background .14s ease;
+}
+.lr-grid input:checked + label::before {
+  background: rgba(255, 255, 255, 0.45);
+}
+.q-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--a) 11%, var(--soft));
+  color: var(--a);
+  border: 1px solid color-mix(in srgb, var(--a) 30%, var(--line));
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: .76rem;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.q-card.done .q-num {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #ffffff;
 }
 .lr-grid label .lr-num {
   font-family: 'Bricolage Grotesque', sans-serif;
@@ -857,6 +912,35 @@ select.inp option {
   border: 1.5px solid color-mix(in srgb, var(--warn) 55%, var(--line));
   color: color-mix(in srgb, var(--warn) 90%, var(--tx));
 }
+.rank-pill.rank-1 {
+  background: linear-gradient(135deg, #FACC15, #EAB308);
+  border-color: #CA8A04;
+  color: #422006;
+}
+.rank-pill.rank-2 {
+  background: color-mix(in srgb, var(--info) 16%, var(--paper));
+  border-color: color-mix(in srgb, var(--info) 48%, var(--line));
+  color: color-mix(in srgb, var(--info) 90%, var(--tx));
+}
+.rank-pill.rank-3 {
+  background: color-mix(in srgb, var(--a2) 16%, var(--paper));
+  border-color: color-mix(in srgb, var(--a2) 48%, var(--line));
+  color: color-mix(in srgb, var(--a2) 90%, var(--tx));
+}
+.tbl-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--a) 16%, var(--soft)), color-mix(in srgb, var(--a2) 16%, var(--soft)));
+  border: 1.5px solid color-mix(in srgb, var(--a) 32%, var(--line));
+  color: var(--a);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: .74rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
 
 /* ==================== TABLES, MODALS & MOBILE BOTTOM SHEETS ==================== */
 .th {
@@ -878,15 +962,40 @@ select.inp option {
 .th.l { text-align: left; padding-left: 1rem; }
 .tbl-row:hover { background: color-mix(in srgb, var(--a) 6%, var(--paper)); }
 
+.stat {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--stat-c, var(--a)) 12%, transparent) 0%, transparent 58%),
+    var(--paper);
+}
+.stat::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--stat-c, var(--a));
+}
 .stat-ic {
   width: 2.25rem;
   height: 2.25rem;
   display: grid;
   place-items: center;
   border-radius: 11px;
-  background: color-mix(in srgb, var(--a) 10%, var(--soft));
-  border: 1.5px solid color-mix(in srgb, var(--a) 28%, var(--line));
-  color: var(--a);
+  background: color-mix(in srgb, var(--stat-c, var(--a)) 12%, var(--soft));
+  border: 1.5px solid color-mix(in srgb, var(--stat-c, var(--a)) 32%, var(--line));
+  color: var(--stat-c, var(--a));
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent);
+  display: inline-block;
+  flex-shrink: 0;
 }
 .sec-h {
   font-weight: 800;
@@ -1372,12 +1481,247 @@ select.inp option {
 ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--a) 40%, var(--line)); border-radius: 8px; }
 ::selection { background: var(--a); color: #ffffff; }
 
+.nav-done-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .22rem;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: .1rem .44rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ok) 14%, var(--paper));
+  color: color-mix(in srgb, var(--ok) 88%, var(--tx));
+  border: 1px solid color-mix(in srgb, var(--ok) 45%, var(--line));
+  white-space: nowrap;
+}
+
+.floating-submit-bar {
+  position: fixed;
+  left: .75rem;
+  right: .75rem;
+  bottom: calc(4.55rem + env(safe-area-inset-bottom, 0px));
+  z-index: 44;
+  max-width: 36rem;
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--tx);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 4px 0 var(--shad), 0 12px 28px rgba(0, 0, 0, 0.18);
+  border-radius: 16px;
+  padding: .6rem .85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  animation: toastIn .18s ease-out;
+}
+.floating-submit-bar.hidden { display: none; }
+@media (min-width: 1024px) {
+  .floating-submit-bar {
+    bottom: 1.25rem;
+    left: 18rem;
+  }
+}
+
+.th-sort {
+  cursor: pointer;
+  user-select: none;
+  transition: color .14s ease, background .14s ease;
+}
+.th-sort:hover {
+  color: var(--tx);
+  background: color-mix(in srgb, var(--a) 8%, var(--soft));
+}
+.th-sort.active {
+  color: var(--a);
+}
+
+.triage-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  background: var(--soft);
+  color: var(--tx);
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  padding: .32rem .72rem;
+  font-size: .73rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .14s ease, border-color .14s ease, color .14s ease;
+}
+.triage-chip:hover { border-color: var(--ink); }
+.triage-chip.on {
+  background: var(--a);
+  border-color: var(--a);
+  color: #ffffff;
+}
+.triage-cnt {
+  font-size: 10px;
+  font-weight: 800;
+  padding: .05rem .38rem;
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--mu);
+}
+.triage-chip.on .triage-cnt {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* ===== Efek Interaktif Tambahan ===== */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--a), var(--a2), var(--gold));
+  z-index: 95;
+  pointer-events: none;
+}
+#back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px));
+  z-index: 43;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--a);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--shad);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease, box-shadow .1s ease;
+}
+#back-to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+#back-to-top:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--shad); }
+@media (min-width: 1024px) { #back-to-top { bottom: 1.5rem; right: 1.5rem; } }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+#dashboard-view > *, #form-view .card, #admin-view > * {
+  animation: riseIn .42s cubic-bezier(.22, 1, .36, 1) both;
+}
+#dashboard-view > :nth-child(2), #form-view .card:nth-of-type(2) { animation-delay: .05s; }
+#dashboard-view > :nth-child(3) { animation-delay: .1s; }
+#dashboard-view > :nth-child(4) { animation-delay: .15s; }
+#dashboard-view > :nth-child(n+5) { animation-delay: .2s; }
+.stat-num { transition: color .2s; }
+.stat { transition: transform .18s ease, box-shadow .18s ease; }
+.stat:hover { transform: translateY(-3px); box-shadow: 0 6px 0 color-mix(in srgb, var(--stat-c, var(--a)) 35%, var(--line)); }
+.pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
+@keyframes pulseDot { 0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--ok) 6%, transparent); } }
+.prog { background-size: 200% 100%; animation: progShift 3s linear infinite; }
+@keyframes progShift { to { background-position: -200% 0; } }
+.q-card:hover { border-color: color-mix(in srgb, var(--a) 40%, var(--line)); }
+.cell { transition: transform .15s ease; }
+.tbl-row:hover .cell { transform: scale(1.06); }
+.brand-ribbon { background-size: 200% 100%; }
+
+/* Scrollable Numbered Pagination ("Slide Angka") */
+.pg-wrap {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+}
+.pg-controls {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  max-width: 100%;
+  min-width: 0;
+}
+.pg-rail {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  overflow-x: auto;
+  max-width: min(100%, 22rem);
+  padding: 3px;
+  border-radius: 13px;
+  background: var(--soft);
+  border: 1.5px solid var(--line);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x proximity;
+}
+.pg-rail::-webkit-scrollbar { display: none; }
+.pg-btn {
+  scroll-snap-align: center;
+  flex-shrink: 0;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 .55rem;
+  border-radius: 10px;
+  font-size: .76rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  border: 1.5px solid var(--line);
+  background: var(--soft);
+  color: var(--tx);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  cursor: pointer;
+  transition: background .14s, border-color .14s, color .14s;
+}
+.pg-rail .pg-btn {
+  border-color: transparent;
+  background: transparent;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 9px;
+}
+.pg-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+.pg-rail .pg-btn:hover:not(.on):not(:disabled) {
+  background: var(--paper);
+  border-color: var(--line);
+}
+.pg-btn.on, .pg-rail .pg-btn.on {
+  background: linear-gradient(135deg, var(--a), var(--a2));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--a) 55%, var(--shad));
+}
+.pg-btn:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+
 @media print {
-  body::after, #sidebar, #sidebar-backdrop, header.top-bar, #mobile-mod-rail-wrap, #mobile-bottom-nav,
-  #stage, #toast-container, #level-modal, #crew-detail-modal, #admin-login-modal, #confirm-modal, #cmd-modal, #module-sheet-modal {
+  #sidebar, #sidebar-backdrop, header.top-bar, #mobile-mod-rail-wrap, #mobile-bottom-nav,
+  #stage, #floating-submit-bar, #toast-container, #level-modal, #admin-login-modal, #confirm-modal,
+  #cmd-modal, #module-sheet-modal, #offline-queue-modal {
     display: none !important;
   }
-  #result-modal {
+  body:not([data-print-target="crew"]) #crew-detail-modal {
+    display: none !important;
+  }
+  body:not([data-print-target="crew"]) #result-modal {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  body[data-print-target="crew"] #result-modal {
+    display: none !important;
+  }
+  body[data-print-target="crew"] #crew-detail-modal {
     position: static !important;
     background: #ffffff !important;
     padding: 0 !important;
@@ -1387,6 +1731,22 @@ select.inp option {
     box-shadow: none !important;
     max-height: none !important;
     border: 2px solid #000000 !important;
+  }
+  .cp-shell {
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: 2px solid #000000 !important;
+    background: #ffffff !important;
+    max-width: 100% !important;
+  }
+  .cp-body {
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  .cp-footer {
+    display: none !important;
   }
   .ticket-sep::before, .ticket-sep::after { background: #ffffff !important; }
   .no-print { display: none !important; }
@@ -1401,8 +1761,109 @@ select.inp option {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
 </style>
+<style id="tw-utilities">
+/* Static Tailwind Utility Layer (Replaces Runtime CDN MutationObserver) */
+.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}
+.flex-col{flex-direction:column}.flex-col-reverse{flex-direction:column-reverse}.flex-wrap{flex-wrap:wrap}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}
+.items-center{align-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}
+.justify-between{justify-content:space-between}.justify-center{justify-content:center}
+.place-items-center{place-items:center}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.col-span-2{grid-column:span 2 / span 2}.col-span-full{grid-column:1 / -1}
+.min-h-screen{min-height:100vh}.min-w-0{min-width:0}.min-w-\[215px\]{min-width:215px}.min-w-\[460px\]{min-width:460px}.min-h-\[178px\]{min-height:178px}
+.\!min-h-\[32px\]{min-height:32px !important}.\!min-h-\[34px\]{min-height:34px !important}.\!min-h-\[36px\]{min-height:36px !important}.\!min-h-\[38px\]{min-height:38px !important}
+.\!min-w-0{min-width:0 !important}
+.w-full{width:100%}.w-auto{width:auto}.w-1\.5{width:.375rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-3{width:.75rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-16{width:4rem}.w-32{width:8rem}.w-72{width:18rem}
+.w-1\/2{width:50%}.w-2\/3{width:66.666667%}.w-3\/4{width:75%}.w-\[124px\]{width:124px}.w-\[170px\]{width:170px}
+.h-full{height:100%}.h-auto{height:auto}.h-1\.5{height:.375rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-\[74px\]{height:74px}.h-\[100px\]{height:100px}
+.max-w-xs{max-width:20rem}.max-w-md{max-width:28rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.max-w-6xl{max-width:72rem}.max-w-full{max-width:100%}
+.max-w-\[150px\]{max-width:150px}.max-w-\[180px\]{max-width:180px}.max-w-\[230px\]{max-width:230px}.max-w-\[260px\]{max-width:260px}
+.max-h-36{max-height:9rem}.max-h-\[60dvh\]{max-height:60dvh}.max-h-\[90dvh\]{max-height:90dvh}.max-h-\[420px\]{max-height:420px}.max-h-\[520px\]{max-height:520px}
+.mx-auto{margin-left:auto;margin-right:auto}.m-3{margin:.75rem}.ml-0\.5{margin-left:.125rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mr-1\.5{margin-right:.375rem}
+.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.-mt-1{margin-top:-.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-3\.5{margin-top:.875rem}.mt-4{margin-top:1rem}
+.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}
+.\!mb-0{margin-bottom:0 !important}
+.relative{position:relative}.absolute{position:absolute}.fixed{position:fixed}.sticky{position:sticky}
+.inset-0{inset:0}.inset-x-0{left:0;right:0}.inset-y-0{top:0;bottom:0}.left-0{left:0}.left-3{left:.75rem}.left-3\.5{left:.875rem}.right-2\.5{right:.625rem}.right-3{right:.75rem}.top-0{top:0}.top-1\/2{top:50%}.top-3\.5{top:.875rem}.top-\[53px\]{top:53px}.bottom-0{bottom:0}.bottom-0\.5{bottom:.125rem}
+.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-\[90\]{z-index:90}
+.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-x-3{column-gap:.75rem}.gap-y-1{row-gap:.25rem}
+.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}
+.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}
+.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}
+.pb-1{padding-bottom:.25rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pb-28{padding-bottom:7rem}
+.pl-0{padding-left:0}.pr-0\.5{padding-right:.125rem}.pr-1{padding-right:.25rem}.pr-20{padding-right:5rem}
+.\!pl-9{padding-left:2.25rem !important}.\!pr-9{padding-right:2.25rem !important}
+.\!px-2\.5{padding-left:.625rem !important;padding-right:.625rem !important}.\!px-3{padding-left:.75rem !important;padding-right:.75rem !important}.\!px-3\.5{padding-left:.875rem !important;padding-right:.875rem !important}.\!px-4{padding-left:1rem !important;padding-right:1rem !important}.\!px-5{padding-left:1.25rem !important;padding-right:1.25rem !important}
+.\!py-1{padding-top:.25rem !important;padding-bottom:.25rem !important}.\!py-1\.5{padding-top:.375rem !important;padding-bottom:.375rem !important}.\!py-2{padding-top:.5rem !important;padding-bottom:.5rem !important}.\!py-2\.5{padding-top:.625rem !important;padding-bottom:.625rem !important}.\!py-3\.5{padding-top:.875rem !important;padding-bottom:.875rem !important}
+.space-y-1>:not([hidden])~:not([hidden]){margin-top:.25rem}.space-y-1\.5>:not([hidden])~:not([hidden]){margin-top:.375rem}.space-y-2>:not([hidden])~:not([hidden]){margin-top:.5rem}.space-y-2\.5>:not([hidden])~:not([hidden]){margin-top:.625rem}.space-y-3>:not([hidden])~:not([hidden]){margin-top:.75rem}.space-y-3\.5>:not([hidden])~:not([hidden]){margin-top:.875rem}.space-y-4>:not([hidden])~:not([hidden]){margin-top:1rem}.space-y-5>:not([hidden])~:not([hidden]){margin-top:1.25rem}.space-y-6>:not([hidden])~:not([hidden]){margin-top:1.5rem}
+.divide-y>:not([hidden])~:not([hidden]){border-top-width:1px;border-bottom-width:0;border-style:solid;border-color:var(--line)}
+.border{border-width:1px;border-style:solid}.border-t{border-top-width:1px;border-top-style:solid}.border-t-2{border-top-width:2px;border-top-style:solid}.border-b{border-bottom-width:1px;border-bottom-style:solid}.border-l-4{border-left-width:4px;border-left-style:solid}
+.border-dashed{border-style:dashed}.border-collapse{border-collapse:collapse}
+.border-\[\#26304A\]{border-color:#26304A}.border-\[var\(--a\)\]{border-color:var(--a)}.border-\[var\(--ok\)\]{border-color:var(--ok)}.border-red-500{border-color:#ef4444}
+.\!border-\[color-mix\(in_srgb\,var\(--ok\)_35\%\,var\(--line\)\)\]{border-color:color-mix(in srgb,var(--ok) 35%,var(--line)) !important}
+.ring-2{box-shadow:0 0 0 2px rgba(239,68,68,.35)}.ring-red-200{box-shadow:0 0 0 3px rgba(254,202,202,.85)}
+.rounded{border-radius:.25rem}.rounded-sm{border-radius:.125rem}.rounded-md{border-radius:.375rem}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-b-2xl{border-bottom-left-radius:1rem;border-bottom-right-radius:1rem}.rounded-full{border-radius:9999px}
+.bg-transparent{background-color:transparent}.bg-black\/60{background-color:rgba(0,0,0,.6)}.bg-\[\#0F1320\]{background-color:#0F1320}.bg-\[\#D91E18\]{background-color:#D91E18}.bg-\[var\(--a\)\]{background-color:var(--a)}.bg-\[var\(--ok\)\]{background-color:var(--ok)}.bg-\[var\(--line\)\]{background-color:var(--line)}.bg-amber-200{background-color:#fde68a}
+.bg-\[color-mix\(in_srgb\,var\(--a\)_9\%\,var\(--paper\)\)\]{background-color:color-mix(in srgb,var(--a) 9%,var(--paper))}
+.\!bg-\[var\(--paper\)\]{background-color:var(--paper) !important}.\!bg-\[var\(--soft\)\]{background-color:var(--soft) !important}
+.\!bg-\[color-mix\(in_srgb\,var\(--ok\)_10\%\,var\(--soft\)\)\]{background-color:color-mix(in srgb,var(--ok) 10%,var(--soft)) !important}
+.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-from,var(--a)),var(--tw-gradient-to,var(--a2)))}.from-\[var\(--a\)\]{--tw-gradient-from:var(--a)}.to-\[var\(--a2\)\]{--tw-gradient-to:var(--a2)}
+.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}
+.text-\[9px\]{font-size:9px}.text-\[9\.5px\]{font-size:9.5px}.text-\[10px\]{font-size:10px}.text-\[10\.5px\]{font-size:10.5px}.text-\[11px\]{font-size:11px}.text-\[13\.5px\]{font-size:13.5px}
+.text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.font-normal{font-weight:400}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}
+.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.leading-relaxed{line-height:1.625}
+.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-\[0\.1em\]{letter-spacing:.1em}.tracking-\[0\.12em\]{letter-spacing:.12em}
+.text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}
+.text-white{color:#fff}.text-slate-300{color:#cbd5e1}.text-slate-600{color:#475569}.text-slate-900{color:#0f172a}.text-amber-950{color:#451a03}
+.text-\[\#D91E18\]{color:#D91E18}.text-\[var\(--a\)\]{color:var(--a)}.text-\[var\(--bad\)\]{color:var(--bad)}.text-\[var\(--ok\)\]{color:var(--ok)}.text-\[var\(--warn\)\]{color:var(--warn)}
+.\!text-\[var\(--ok\)\]{color:var(--ok) !important}
+.accent-\[var\(--a\)\]{accent-color:var(--a)}
+.opacity-40{opacity:.4}.opacity-45{opacity:.45}.opacity-50{opacity:.5}
+.outline-0{outline:2px solid transparent;outline-offset:2px}
+.cursor-pointer{cursor:pointer}.select-none{user-select:none}.pointer-events-none{pointer-events:none}
+.-translate-x-full{transform:translateX(-100%)}.-translate-y-1\/2{transform:translateY(-50%)}
+.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}
+.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}
+@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}
+.hover\:bdr-ink:hover{border-color:var(--ink)}.hover\:tx-main:hover{color:var(--tx)}.hover\:opacity-90:hover{opacity:.9}.hover\:underline:hover{text-decoration:underline}
+.active\:scale-\[0\.99\]:active{transform:scale(.99)}
+.disabled\:opacity-30:disabled{opacity:.3}
+.group:hover .group-hover\:text-\[var\(--a\)\]{color:var(--a)}.group:hover .group-hover\:tx-main{color:var(--tx)}
+@media(min-width:640px){
+  .sm\:block{display:block}.sm\:inline{display:inline}.sm\:inline-block{display:inline-block}.sm\:inline-flex{display:inline-flex}.sm\:flex{display:flex}.sm\:hidden{display:none}
+  .sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:flex-1{flex:1 1 0%}.sm\:flex-initial{flex:0 1 auto}
+  .sm\:items-center{align-items:center}
+  .sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:col-span-1{grid-column:span 1 / span 1}
+  .sm\:w-auto{width:auto}.sm\:w-28{width:7rem}.sm\:w-40{width:10rem}.sm\:w-44{width:11rem}.sm\:w-48{width:12rem}.sm\:h-2{height:.5rem}
+  .sm\:max-w-sm{max-width:24rem}.sm\:max-h-80{max-height:20rem}
+  .sm\:p-0{padding:0}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}
+  .sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:\!py-3{padding-top:.75rem !important;padding-bottom:.75rem !important}
+  .sm\:left-auto{left:auto}.sm\:right-4{right:1rem}.sm\:ml-2{margin-left:.5rem}.sm\:mb-5{margin-bottom:1.25rem}
+  .sm\:gap-2\.5{gap:.625rem}.sm\:gap-5{gap:1.25rem}.sm\:space-y-5>:not([hidden])~:not([hidden]){margin-top:1.25rem}
+  .sm\:text-\[13px\]{font-size:13px}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}
+}
+@media(min-width:768px){
+  .md\:block{display:block}.md\:inline-flex{display:inline-flex}.md\:flex{display:flex}.md\:hidden{display:none}
+  .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .md\:grid-cols-\[1\.38fr_0\.82fr\]{grid-template-columns:1.38fr .82fr}.md\:grid-cols-\[175px_1fr_220px\]{grid-template-columns:175px 1fr 220px}
+  .md\:col-span-2{grid-column:span 2 / span 2}
+}
+@media(min-width:1024px){
+  .lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:sticky{position:sticky}.lg\:top-0{top:0}.lg\:h-screen{height:100vh}.lg\:translate-x-0{transform:none}
+  .lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}
+  .lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .lg\:p-8{padding:2rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:pb-10{padding-bottom:2.5rem}
+  .lg\:text-3xl{font-size:1.875rem;line-height:2.25rem}
+}
+</style>
 </head>
 <body>
+<div id="scroll-progress" aria-hidden="true"></div>
+<button type="button" id="back-to-top" aria-label="Kembali ke atas" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
 <div class="flex min-h-screen">
   <div id="sidebar-backdrop" onclick="App.toggleSidebar()" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"></div>
 
@@ -1411,7 +1872,7 @@ select.inp option {
     <div class="brand-ribbon shrink-0"></div>
     <div class="p-4 pb-3 flex items-center justify-between gap-2">
       <div class="logo-chip">
-        <img src="pt-olah-kuliner-nusantara-geprekin.png" alt="Geprekin Aja" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/pt-olah-kuliner-nusantara-geprekin.png';return;}this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
+        <img src="https://rfflprdts001.github.io/VALIDASI-CREWW/pt-olah-kuliner-nusantara-geprekin.png" alt="Geprekin Aja" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
         <div class="hidden flex items-center gap-2 text-slate-900 font-extrabold text-sm leading-tight">
           <span class="w-8 h-8 rounded-lg bg-[#D91E18] text-white grid place-items-center">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
@@ -1471,14 +1932,18 @@ select.inp option {
         </button>
         <!-- Mobile Brand Logo Pill (Blends 100% seamlessly with white logo plate) -->
         <div class="mob-brand-pill lg:hidden">
-          <img src="pt-olah-kuliner-nusantara-geprekin.png" alt="Geprekin Aja" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/pt-olah-kuliner-nusantara-geprekin.png';return;}this.parentElement.style.display='none'">
+          <img src="https://rfflprdts001.github.io/VALIDASI-CREWW/pt-olah-kuliner-nusantara-geprekin.png" alt="Geprekin Aja" onerror="this.parentElement.style.display='none'">
         </div>
         <div id="crumb" class="hidden sm:block text-xs sm:text-sm font-bold tx-main truncate"></div>
         <div id="sticky-ctx-bar" class="sticky-ctx hidden md:inline-flex" aria-live="polite"></div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <button id="offline-queue-btn" type="button" onclick="App.syncOfflineQueue(true)" title="Klik untuk mengirim ulang data validasi yang tertunda" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl badge-warn font-extrabold text-[11px]">
+        <span id="net-offline-pill" class="hidden items-center gap-1 px-2.5 py-1 rounded-full badge-bad font-extrabold text-[10.5px]">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" x2="22" y1="2" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 12.86a10 10 0 0 1 5.17-2.89"/><line x1="12" x2="12.01" y1="20" y2="20"/></svg>
+          <span>Offline</span>
+        </span>
+        <button id="offline-queue-btn" type="button" onclick="App.openOfflineQueueModal()" title="Kelola antrean validasi offline" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl badge-warn font-extrabold text-[11px]">
           <span id="offline-queue-icon" class="inline-flex"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="m16 17-4-4-4 4"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/></svg></span>
           <span id="offline-queue-label">0</span>
         </button>
@@ -1532,7 +1997,7 @@ select.inp option {
             <!-- Mobile inline Trainer Crest + Category Badge (clears top-right Ringkas button) -->
             <div class="flex items-center gap-2.5 pr-20">
               <div id="mob-hero-crest" class="mob-trainer-crest md:hidden">
-                <img src="geprekin-aja-trainer-v2.png" alt="Geprekin Trainer" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/geprekin-aja-trainer-v2.png';return;}this.parentElement.style.display='none'">
+                <img src="https://rfflprdts001.github.io/VALIDASI-CREWW/geprekin-aja-trainer-v2.png" alt="Geprekin Trainer" onerror="this.parentElement.style.display='none'">
               </div>
               <div class="flex flex-wrap items-center gap-1.5 min-w-0">
                 <span id="badge-category" class="badge truncate max-w-full"></span>
@@ -1549,7 +2014,7 @@ select.inp option {
           <!-- Desktop Right Column: Seamless Carbon Stage for Trainer Emblem -->
           <div class="hero-extra hidden md:flex items-center justify-center p-5 pl-0">
             <div id="hero-trainer-wrap" class="trainer-stage w-full min-h-[178px] p-3">
-              <img id="hero-img" src="geprekin-aja-trainer-v2.png" alt="Geprekin Aja Trainer" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/geprekin-aja-trainer-v2.png';return;}this.classList.add('hidden');document.getElementById('hero-svg-fallback').classList.remove('hidden')">
+              <img id="hero-img" src="https://rfflprdts001.github.io/VALIDASI-CREWW/geprekin-aja-trainer-v2.png" alt="Geprekin Aja Trainer" onerror="this.classList.add('hidden');document.getElementById('hero-svg-fallback').classList.remove('hidden')">
               <div id="hero-svg-fallback" class="hidden w-full max-w-[260px] rounded-2xl bg-[#0F1320] border border-[#26304A] p-4 text-center text-white">
                 <div class="w-11 h-11 mx-auto rounded-xl bg-[#D91E18] text-white grid place-items-center mb-2">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
@@ -1560,12 +2025,15 @@ select.inp option {
             </div>
 
             <div id="hero-summary-widget" class="hidden w-full max-w-xs rounded-2xl surf-soft border bdr-line p-4 space-y-2.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="tx-mu font-bold flex items-center gap-1.5">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                  Standar KKM
-                </span>
-                <span class="px-2 py-0.5 rounded-full badge-ok font-extrabold text-[11px]">Skor ≥ 3.50</span>
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="tx-mu font-bold flex items-center gap-1.5">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    Standar KKM
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full badge-ok font-extrabold text-[11px]">Skor ≥ 3.50</span>
+                </div>
+                <div class="bar"><i class="b-5" style="--w:70%"></i></div>
               </div>
               <div class="flex items-center justify-between text-xs">
                 <span class="tx-mu font-bold flex items-center gap-1.5">
@@ -1576,7 +2044,7 @@ select.inp option {
               </div>
               <div class="flex items-center justify-between text-xs">
                 <span class="tx-mu font-bold flex items-center gap-1.5">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--ok)]" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>
+                  <span class="pulse-dot"></span>
                   Mode Simpan
                 </span>
                 <span class="text-[11px] tx-main font-bold">Auto-Sync + Offline</span>
@@ -1598,6 +2066,10 @@ select.inp option {
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <span id="identity-validasi-pill" class="pill hidden sm:inline-block">Ke-1 · SOP</span>
+                <button type="button" onclick="App.startNewCrewSession()" class="pill hover:bdr-ink cursor-pointer inline-flex items-center gap-1 !bg-[var(--paper)]" title="Kosongkan Nama &amp; Email Crew untuk peserta baru (Validator &amp; Outlet tetap tersimpan)">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+                  <span>Crew Baru</span>
+                </button>
                 <button type="button" id="identity-collapse-btn" onclick="App.toggleIdentityCollapse()" class="pill hover:bdr-ink cursor-pointer inline-flex items-center gap-1 !bg-[var(--soft)]" title="Lipat atau buka formulir identitas">
                   <span id="identity-collapse-label">Lipat</span>
                 </button>
@@ -1614,18 +2086,26 @@ select.inp option {
               <span id="question-count" class="pill shrink-0"></span>
             </div>
 
-            <!-- Mobile Touch Assist Bar (Filter Unanswered + Auto-Next + Rubrik) -->
-            <div class="px-3.5 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs border-b bdr-line surf-soft">
-              <div class="flex items-center gap-1.5">
-                <button type="button" id="q-filter-all-btn" onclick="App.setQuestionFilter('all')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[var(--a)] text-white transition">Semua</button>
-                <button type="button" id="q-filter-unanswered-btn" onclick="App.setQuestionFilter('unanswered')" class="px-2.5 py-1 rounded-full text-[11px] font-bold surf-paper border bdr-line tx-main transition">Belum Diisi</button>
+            <!-- Mobile Touch Assist Bar (Filter Unanswered + Auto-Next + Rubrik + Progress) -->
+            <div class="px-3.5 sm:px-6 py-2.5 flex flex-col gap-2 text-xs border-b bdr-line surf-soft">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="q-filter-all-btn" onclick="App.setQuestionFilter('all')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[var(--a)] text-white transition">Semua</button>
+                  <button type="button" id="q-filter-unanswered-btn" onclick="App.setQuestionFilter('unanswered')" class="px-2.5 py-1 rounded-full text-[11px] font-bold surf-paper border bdr-line tx-main transition">Belum Diisi</button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="auto-next-btn" onclick="App.toggleAutoNext()" class="px-2.5 py-1 rounded-full text-[11px] font-bold surf-paper border bdr-line tx-main inline-flex items-center gap-1" title="Otomatis gulir ke soal berikutnya setelah memilih nilai">
+                    <span id="auto-next-dot" class="w-2 h-2 rounded-full bg-[var(--ok)]"></span>
+                    <span id="auto-next-label">Auto-Gulir</span>
+                  </button>
+                  <button type="button" onclick="App.openModal('level-modal')" class="px-2.5 py-1 rounded-full text-[11px] font-bold surf-paper border bdr-line tx-mu hover:tx-main">Rubrik 1–5</button>
+                </div>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" id="auto-next-btn" onclick="App.toggleAutoNext()" class="px-2.5 py-1 rounded-full text-[11px] font-bold surf-paper border bdr-line tx-main inline-flex items-center gap-1" title="Otomatis gulir ke soal berikutnya setelah memilih nilai">
-                  <span id="auto-next-dot" class="w-2 h-2 rounded-full bg-[var(--ok)]"></span>
-                  <span id="auto-next-label">Auto-Gulir</span>
-                </button>
-                <button type="button" onclick="App.openModal('level-modal')" class="px-2.5 py-1 rounded-full text-[11px] font-bold surf-paper border bdr-line tx-mu hover:tx-main">Rubrik 1–5</button>
+              <div class="flex items-center gap-2.5">
+                <div class="flex-1 h-1.5 rounded-full surf-paper border bdr-line overflow-hidden">
+                  <div id="sect-prog-bar" class="h-full rounded-full prog" style="width:0%"></div>
+                </div>
+                <span id="sect-prog-label" class="text-[10.5px] font-extrabold cp-num tx-mu shrink-0">0% Selesai</span>
               </div>
             </div>
 
@@ -1654,14 +2134,15 @@ select.inp option {
       <!-- ==================== VIEW 2: DASHBOARD MONITORING ==================== -->
       <main id="dashboard-view" class="hidden space-y-5 pb-6">
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          <div class="card stat p-3.5 sm:p-5 lift">
+          <div class="card stat p-3.5 sm:p-5 lift" style="--stat-c:var(--a)">
             <span class="stat-ic">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
             </span>
             <div class="text-[10.5px] font-extrabold uppercase tx-mu mt-2">Total Validasi</div>
             <div id="stat-total" class="stat-num text-2xl sm:text-3xl font-extrabold tx-main">0</div>
+            <div class="text-[10.5px] tx-mu mt-0.5">Data validasi</div>
           </div>
-          <div class="card stat p-3.5 sm:p-5 lift">
+          <div class="card stat p-3.5 sm:p-5 lift" style="--stat-c:var(--a2)">
             <span class="stat-ic">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             </span>
@@ -1670,24 +2151,27 @@ select.inp option {
               <span id="stat-avg" class="stat-num text-2xl sm:text-3xl font-extrabold text-[var(--a)]">0.00</span>
               <span class="text-xs tx-mu font-semibold">/5</span>
             </div>
+            <div class="bar mt-2"><i id="stat-avg-bar" class="b-4" style="--w:0%"></i></div>
           </div>
-          <div class="card stat p-3.5 sm:p-5 lift">
-            <span class="stat-ic !text-[var(--ok)] !border-[color-mix(in_srgb,var(--ok)_35%,var(--line))] !bg-[color-mix(in_srgb,var(--ok)_10%,var(--soft))]">
+          <div class="card stat p-3.5 sm:p-5 lift" style="--stat-c:var(--ok)">
+            <span class="stat-ic">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
             </span>
             <div class="text-[10.5px] font-extrabold uppercase tx-mu mt-2">Lulus KKM (≥3.5)</div>
             <div class="flex items-baseline gap-1">
               <span id="stat-pass" class="stat-num text-2xl sm:text-3xl font-extrabold text-[var(--ok)]">0%</span>
             </div>
+            <div class="bar mt-2"><i id="stat-pass-bar" class="b-5" style="--w:0%"></i></div>
           </div>
-          <div class="card stat p-3.5 sm:p-5 lift">
+          <div class="card stat p-3.5 sm:p-5 lift" style="--stat-c:var(--info)">
             <span class="stat-ic">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.4-4.4A2 2 0 0 1 7.8 2h8.4a2 2 0 0 1 1.4.6L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20v3a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2Z"/></svg>
             </span>
             <div class="text-[10.5px] font-extrabold uppercase tx-mu mt-2">Outlet</div>
             <div id="stat-outlets" class="stat-num text-2xl sm:text-3xl font-extrabold tx-main">0</div>
+            <div class="text-[10.5px] tx-mu mt-0.5">Lokasi aktif</div>
           </div>
-          <div class="card stat p-3.5 sm:p-5 lift col-span-2 sm:col-span-1">
+          <div class="card stat p-3.5 sm:p-5 lift col-span-2 sm:col-span-1" style="--stat-c:var(--gold)">
             <span class="stat-ic">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </span>
@@ -1696,33 +2180,39 @@ select.inp option {
           </div>
         </div>
 
-        <div class="card p-3.5 flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center">
-          <div class="relative flex-1">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tx-mu absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" id="filter-search" oninput="App.onFilterChange()" placeholder="Cari crew, email, trainer, outlet, TC Day..." class="inp !pl-9">
+        <div class="card p-3.5 flex flex-col gap-2.5">
+          <div class="flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center">
+            <div class="relative flex-1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tx-mu absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="filter-search" oninput="App.onFilterChange()" placeholder="Cari crew, email, trainer, outlet, TC Day..." class="inp !pl-9">
+            </div>
+            <div class="grid grid-cols-1 sm:flex flex-wrap gap-2">
+              <select id="filter-month" onchange="App.onFilterChange()" class="inp sm:w-40"></select>
+              <select id="filter-module" onchange="App.onFilterChange()" class="inp sm:w-44"></select>
+              <select id="filter-outlet" onchange="App.onFilterChange()" class="inp sm:w-48"><option value="ALL">Semua Outlet</option></select>
+              <select id="filter-validator" onchange="App.onFilterChange()" class="inp sm:w-44"><option value="ALL">Semua Validator</option></select>
+              <select id="filter-status" onchange="App.onFilterChange()" class="inp sm:w-40">
+                <option value="ALL">Semua Status</option>
+                <option value="PASS">Lulus (≥ 3.50)</option>
+                <option value="RETRAIN">Re-Training (&lt; 3.50)</option>
+              </select>
+              <button type="button" id="filter-reset-btn" onclick="App.resetDashboardFilters()" class="hidden btn btn-soft !py-2 !px-3 text-xs shrink-0 gap-1" title="Reset semua filter dashboard">Reset</button>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button type="button" onclick="App.exportCSV('matrix')" class="btn btn-main !py-2 !px-3.5 text-xs flex-1 sm:flex-initial gap-1.5" title="Unduh matriks nilai rata-rata per crew">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                CSV Crew
+              </button>
+              <button type="button" onclick="App.exportCSV('history')" class="btn btn-soft !py-2 !px-3.5 text-xs flex-1 sm:flex-initial gap-1.5" title="Unduh seluruh baris riwayat validasi sesuai filter">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+                CSV Riwayat
+              </button>
+            </div>
           </div>
-          <div class="grid grid-cols-1 sm:flex gap-2">
-            <select id="filter-month" onchange="App.onFilterChange()" class="inp sm:w-44"></select>
-            <select id="filter-module" onchange="App.onFilterChange()" class="inp sm:w-48"></select>
-            <select id="filter-status" onchange="App.onFilterChange()" class="inp sm:w-44">
-              <option value="ALL">Semua Status</option>
-              <option value="PASS">Lulus (≥ 3.50)</option>
-              <option value="RETRAIN">Re-Training (&lt; 3.50)</option>
-            </select>
-          </div>
-          <div class="flex gap-2 shrink-0">
-            <button type="button" onclick="App.exportCSV('matrix')" class="btn btn-main !py-2 !px-3.5 text-xs flex-1 sm:flex-initial gap-1.5" title="Unduh matriks nilai rata-rata per crew">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-              CSV Crew
-            </button>
-            <button type="button" onclick="App.exportCSV('history')" class="btn btn-soft !py-2 !px-3.5 text-xs flex-1 sm:flex-initial gap-1.5" title="Unduh seluruh baris riwayat validasi sesuai filter">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
-              CSV Riwayat
-            </button>
-          </div>
+          <div id="dashboard-triage-bar" class="flex items-center gap-1.5 overflow-x-auto pt-1 border-t bdr-line" aria-label="Filter Triage Cepat"></div>
         </div>
 
-        <section class="card">
+        <section id="crew-summary-card" class="card">
           <div class="card-h dark">
             <div class="min-w-0">
               <span class="inline-flex items-center gap-2">
@@ -1731,7 +2221,17 @@ select.inp option {
               </span>
               <small class="block sm:inline sm:ml-2 text-[11px] font-normal tx-mu">(Ketuk crew untuk membuka Kartu Profil &amp; Radar)</small>
             </div>
-            <span id="dashboard-status" class="pill">Memuat data...</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="mobile-crew-sort" onchange="App.onMobileSortChange(this.value)" aria-label="Urutkan rekap crew" class="md:hidden inp !min-h-[34px] !py-1 !px-2.5 text-xs w-auto">
+                <option value="avg:desc">Urut: Skor Tertinggi</option>
+                <option value="avg:asc">Urut: Skor Terendah (Coaching)</option>
+                <option value="completion:asc">Urut: Modul Belum Lengkap</option>
+                <option value="tcDay:asc">Urut: TC Day Terkecil</option>
+                <option value="lastDate:desc">Urut: Terbaru</option>
+                <option value="name:asc">Urut: Nama A–Z</option>
+              </select>
+              <span id="dashboard-status" class="pill">Memuat data...</span>
+            </div>
           </div>
 
           <!-- Mobile Native Crew Cards (No squinting at wide tables on phones!) -->
@@ -1747,6 +2247,7 @@ select.inp option {
           <div class="md:hidden px-3 pb-3">
             <button type="button" id="toggle-mob-matrix-btn" onclick="App.toggleMobileMatrix()" class="w-full py-2 rounded-xl surf-soft border bdr-line text-xs font-bold tx-mu hover:tx-main">Tampilkan Tabel Matriks Lengkap</button>
           </div>
+          <div id="crew-pagination" class="p-3.5 sm:p-4 border-t bdr-line text-xs tx-mu"></div>
         </section>
 
         <section id="trend-chart-card" class="card">
@@ -1768,7 +2269,18 @@ select.inp option {
           <div id="mat-groups" class="grid md:grid-cols-2 gap-4"></div>
         </section>
 
-        <section class="card">
+        <section id="bottleneck-card" class="card">
+          <div class="card-h dark">
+            <span class="flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+              Analisis Bottleneck &amp; Prioritas Coaching SOP
+            </span>
+            <span id="bottleneck-badge" class="pill">0 Materi</span>
+          </div>
+          <div id="bottleneck-body" class="p-3.5 sm:p-5 space-y-4"></div>
+        </section>
+
+        <section id="outlet-summary-card" class="card">
           <div class="card-h dark">
             <span class="flex items-center gap-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><path d="m2 7 4.4-4.4A2 2 0 0 1 7.8 2h8.4a2 2 0 0 1 1.4.6L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20v3a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2Z"/></svg>
@@ -1779,7 +2291,7 @@ select.inp option {
           <div id="outlet-trainer-summary" class="p-3.5 sm:p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto"></div>
         </section>
 
-        <section class="card">
+        <section id="history-summary-card" class="card">
           <div class="card-h red">
             <span class="flex items-center gap-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
@@ -1805,7 +2317,7 @@ select.inp option {
               <tbody id="history-body" class="divide-y bdr-line"></tbody>
             </table>
           </div>
-          <div id="history-pagination" class="p-3.5 sm:p-4 border-t bdr-line flex flex-wrap items-center justify-between gap-2 text-xs tx-mu"></div>
+          <div id="history-pagination" class="p-3.5 sm:p-4 border-t bdr-line text-xs tx-mu"></div>
         </section>
       </main>
 
@@ -1971,6 +2483,21 @@ select.inp option {
   </div>
 </div>
 
+<!-- FLOATING SUBMIT ACTION BAR (100% READY TO SUBMIT) -->
+<div id="floating-submit-bar" class="floating-submit-bar hidden no-print" role="region" aria-label="Status Siap Kirim">
+  <div class="flex items-center gap-2.5 min-w-0">
+    <span id="float-score-pill" class="cell sc-5 shrink-0">0.00</span>
+    <div class="min-w-0">
+      <div id="float-status-text" class="text-xs font-extrabold tx-main truncate">Siap Disimpan</div>
+      <div class="text-[10.5px] tx-mu truncate">Semua item sudah terisi</div>
+    </div>
+  </div>
+  <button type="button" onclick="App.triggerFormSubmit()" class="btn btn-main !min-h-[38px] !py-1.5 !px-3.5 text-xs gap-1.5 shrink-0">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+    <span>Simpan Sekarang</span>
+  </button>
+</div>
+
 <!-- MOBILE BOTTOM NAVIGATION DOCK (THUMB-ZONE NATIVE APP EXPERIENCE) -->
 <nav id="mobile-bottom-nav" class="mob-dock lg:hidden" aria-label="Navigasi Bawah">
   <div class="mob-dock-grid">
@@ -2077,6 +2604,8 @@ select.inp option {
       </details>
     </div>
 
+    <div id="result-next-actions" class="no-print mt-3 p-3 rounded-2xl surf-soft border bdr-line space-y-2"></div>
+
     <div class="no-print mt-3.5 pt-3 border-t bdr-line grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
       <button type="button" onclick="App.shareResultWA()" class="btn btn-green col-span-2 sm:flex-1 text-xs sm:text-sm gap-1.5">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
@@ -2170,6 +2699,36 @@ select.inp option {
   </div>
 </div>
 
+<!-- MODAL 7: OFFLINE QUEUE MANAGER -->
+<div id="offline-queue-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Antrean Validasi Offline" onclick="if(event.target===this)App.closeModal('offline-queue-modal')">
+  <div class="w-full max-w-xl p-4 sm:p-6 flex flex-col max-h-[90dvh]">
+    <div class="sheet-handle"></div>
+    <div class="flex justify-between items-start gap-3 border-b bdr-line pb-3 mb-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <h3 class="text-base sm:text-lg font-extrabold tx-main">Antrean Validasi Offline</h3>
+          <span id="oq-net-badge" class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full badge-ok">Online</span>
+        </div>
+        <p class="text-[11px] tx-mu mt-0.5">Data tersimpan aman di perangkat dan siap dikirim ke Google Sheet</p>
+      </div>
+      <button type="button" onclick="App.closeModal('offline-queue-modal')" aria-label="Tutup antrean offline" class="p-1.5 rounded-lg surf-soft tx-mu hover:tx-main shrink-0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex flex-wrap gap-2 mb-3">
+      <button type="button" onclick="App.syncOfflineQueue(true)" class="btn btn-main !min-h-[38px] !py-1.5 !px-3.5 text-xs flex-1 sm:flex-initial gap-1.5">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="m16 17-4-4-4 4"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/></svg>
+        Kirim Ulang Semua
+      </button>
+      <button type="button" onclick="App.exportOfflineQueueJSON()" class="btn btn-soft !min-h-[38px] !py-1.5 !px-3.5 text-xs flex-1 sm:flex-initial gap-1.5">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        Backup JSON
+      </button>
+    </div>
+    <div id="offline-queue-list" class="flex-1 overflow-y-auto space-y-2.5 pr-0.5"></div>
+  </div>
+</div>
+
 <div id="toast-container" class="fixed right-3 left-3 sm:left-auto sm:right-4 z-[90] flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
 
 <script>
@@ -2221,6 +2780,7 @@ select.inp option {
     print: `<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>`,
     refresh: `<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>`,
     send: `<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>`,
+    chevronLeft: `<path d="m15 18-6-6 6-6"/>`,
     chevronRight: `<path d="m9 18 6-6-6-6"/>`,
     chevronUp: `<path d="m18 15-6-6-6 6"/>`,
     chevronDown: `<path d="m6 9 6 6 6-6"/>`,
@@ -2239,10 +2799,16 @@ select.inp option {
     clipboardCheck: `<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>`,
     cloudUp: `<path d="M12 13v8"/><path d="m16 17-4-4-4 4"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>`,
     share: `<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>`,
-    spinner: `<path d="M21 12a9 9 0 1 1-6.219-8.56"/>`
+    spinner: `<path d="M21 12a9 9 0 1 1-6.219-8.56"/>`,
+    userPlus: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>`,
+    download: `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>`,
+    image: `<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>`,
+    sort: `<path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>`,
+    wifiOff: `<line x1="2" x2="22" y1="2" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 12.86a10 10 0 0 1 5.17-2.89"/><line x1="12" x2="12.01" y1="20" y2="20"/>`
   };
   const svgIcon = (name, size = 14, cls = "") =>
     `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${SVG_ICONS[name] || ""}</svg>`;
+  const getSubmitBtnHtml = () => `${svgIcon("send", 15)}<span>Simpan Validasi ke Sheet</span>`;
 
   const MOD_ICON_MAP = {
     "fa-cash-register": "cashier",
@@ -3698,6 +4264,9 @@ select.inp option {
     idDraft: "geprekin_form_id_v1",
     offlineQueue: "geprekin_offline_queue_v1",
     tcDayCache: "geprekin_tc_day_cache_v1",
+    submittedSession: "geprekin_submitted_session_v1",
+    recentCrews: "geprekin_recent_crews_v1",
+    scoreDetailCache: "geprekin_score_detail_v1",
     heroCompact: "geprekin_hero_compact_v1",
     theme: "geprekin_theme_v2",
     autoNext: "geprekin_autonext_v1",
@@ -3724,15 +4293,49 @@ select.inp option {
       return raw ? (JSON.parse(raw) || {}) : {};
     } catch (e) { return {}; }
   }
-  function loadQueue() {
+  function loadStoredJsonArray(key) {
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.offlineQueue);
+      const raw = localStorage.getItem(key);
       const parsed = raw ? JSON.parse(raw) : [];
       return Array.isArray(parsed) ? parsed : [];
     } catch (e) { return []; }
   }
+  function loadQueueFromStorage() {
+    return loadStoredJsonArray(STORAGE_KEYS.offlineQueue);
+  }
+
+  let draftsMem = loadObj(STORAGE_KEYS.draft);
+  let tcDayCacheMem = loadObj(STORAGE_KEYS.tcDayCache);
+  let scoreDetailCacheMem = loadObj(STORAGE_KEYS.scoreDetailCache);
+  let submittedSessionMem = loadObj(STORAGE_KEYS.submittedSession);
+  let offlineQueueMem = loadQueueFromStorage();
+  let recentCrewsMem = loadStoredJsonArray(STORAGE_KEYS.recentCrews);
+  let knownCrewsCache = null;
+
+  const pendingWrites = new Map();
+  function scheduleStorageWrite(key, getValFn, delay = 200) {
+    if (pendingWrites.has(key)) clearTimeout(pendingWrites.get(key).timer);
+    const timer = setTimeout(() => {
+      pendingWrites.delete(key);
+      try { localStorage.setItem(key, JSON.stringify(getValFn())); } catch (e) {}
+    }, delay);
+    pendingWrites.set(key, { timer, getValFn });
+  }
+  function flushStorageWrites() {
+    pendingWrites.forEach(({ timer, getValFn }, key) => {
+      clearTimeout(timer);
+      try { localStorage.setItem(key, JSON.stringify(getValFn())); } catch (e) {}
+    });
+    pendingWrites.clear();
+  }
+
+  function loadQueue() {
+    return offlineQueueMem;
+  }
   function saveQueue(q) {
-    try { localStorage.setItem(STORAGE_KEYS.offlineQueue, JSON.stringify(q)); } catch (e) {}
+    offlineQueueMem = Array.isArray(q) ? q : [];
+    knownCrewsCache = null;
+    try { localStorage.setItem(STORAGE_KEYS.offlineQueue, JSON.stringify(offlineQueueMem)); } catch (e) {}
     updateOfflineQueueUI();
   }
 
@@ -3754,8 +4357,11 @@ select.inp option {
   function formatTcDayDisplay(raw) {
     const s = cleanTcDay(raw);
     if (!s) return "";
-    if (/^\d+$/.test(s)) return `TC Day ${s}`;
+    if (/^\d+(?:[.,]\d+)?$/.test(s)) return `TC Day ${s}`;
     if (/^day\b/i.test(s)) return `TC ${s.replace(/^day/i, "Day")}`;
+    if (/^tc\s*day\b/i.test(s)) return s.replace(/^tc\s*day/i, "TC Day");
+    const mAlt = s.match(/^(?:(?:tc|hari(?:\s+ke)?)\s*[-:]?\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*(?:hari|day))$/i);
+    if (mAlt) return `TC Day ${mAlt[1] || mAlt[2]}`;
     return s;
   }
 
@@ -3798,25 +4404,57 @@ select.inp option {
   function saveTcDayLocalCache(crewKey, mid, trainingDate, tcDayVal) {
     const clean = cleanTcDay(tcDayVal);
     if (!clean || !crewKey) return;
-    try {
-      const cache = loadObj(STORAGE_KEYS.tcDayCache);
-      const exactKey = `${crewKey}|${mid}|${String(trainingDate || "").trim()}`;
-      cache[exactKey] = { v: clean, t: Date.now() };
-      const keys = Object.keys(cache);
-      if (keys.length > 500) {
-        keys.sort((a, b) => (cache[a]?.t || 0) - (cache[b]?.t || 0))
-          .slice(0, keys.length - 500)
-          .forEach(k => delete cache[k]);
-      }
-      localStorage.setItem(STORAGE_KEYS.tcDayCache, JSON.stringify(cache));
-    } catch (e) {}
+    const exactKey = `${crewKey}|${mid}|${String(trainingDate || "").trim()}`;
+    tcDayCacheMem[exactKey] = { v: clean, t: Date.now() };
+    const keys = Object.keys(tcDayCacheMem);
+    if (keys.length > 500) {
+      keys.sort((a, b) => (tcDayCacheMem[a]?.t || 0) - (tcDayCacheMem[b]?.t || 0))
+        .slice(0, keys.length - 500)
+        .forEach(k => delete tcDayCacheMem[k]);
+    }
+    scheduleStorageWrite(STORAGE_KEYS.tcDayCache, () => tcDayCacheMem, 150);
   }
 
   function lookupTcDayLocalCache(crewKey, mid, trainingDate) {
     if (!crewKey) return "";
-    const cache = loadObj(STORAGE_KEYS.tcDayCache);
     const exactKey = `${crewKey}|${mid}|${String(trainingDate || "").trim()}`;
-    return cleanTcDay(cache[exactKey]?.v || "");
+    return cleanTcDay(tcDayCacheMem[exactKey]?.v || "");
+  }
+
+  function extractTcDayFromFloor(floorVal) {
+    const s = cleanTcDay(floorVal);
+    if (!s || !/\btc\s*day\b/i.test(s)) return "";
+    const parts = s.split("|");
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const seg = parts[i].trim();
+      if (/\btc\s*day\b/i.test(seg)) {
+        const stripped = seg.replace(/\s*\((?:On\s*Time|Tidak\s*On\s*Time)\)\s*$/i, "").trim();
+        return formatTcDayDisplay(stripped);
+      }
+    }
+    return "";
+  }
+
+  function encodeTcDayInFloor(rawFloor, tcDayVal) {
+    const baseFloor = cleanTcDay(rawFloor);
+    const info = getTcDayInfo(tcDayVal);
+    if (!info.hasValue) return baseFloor || "-";
+    let tcLabel = info.display;
+    if (!/\btc\s*day\b/i.test(tcLabel)) {
+      tcLabel = info.num !== null ? `TC Day ${info.num}` : `TC Day ${tcLabel}`;
+    }
+    const tcTag = info.statusLabel ? `${tcLabel} (${info.statusLabel})` : tcLabel;
+    if (!baseFloor || extractTcDayFromFloor(baseFloor)) return tcTag;
+    return `${baseFloor} | ${tcTag}`;
+  }
+
+  function ensurePayloadTcDay(payload) {
+    if (!payload || typeof payload !== "object") return payload;
+    const tcVal = cleanTcDay(payload.tc_day);
+    if (tcVal && !extractTcDayFromFloor(payload.training_floor)) {
+      payload.training_floor = encodeTcDayInFloor(payload.training_floor, tcVal);
+    }
+    return payload;
   }
 
   function extractTcDay(r, mid, crewKey) {
@@ -3827,6 +4465,8 @@ select.inp option {
       r["Kandidat tersebut TC Day Keberapa?"] ?? r["TC Day"] ?? r["tc day"] ?? ""
     );
     if (fromSheet) return fromSheet;
+    const fromFloor = extractTcDayFromFloor(r.training_floor);
+    if (fromFloor) return fromFloor;
     return lookupTcDayLocalCache(crewKey, mid, r.training_date);
   }
 
@@ -3838,17 +4478,31 @@ select.inp option {
   }
 
   let OUTLETS = loadStoredArray(STORAGE_KEYS.outlets, DEFAULT_OUTLETS);
+  let outletsLower = OUTLETS.map(o => o.toLowerCase());
+  function rebuildOutletsIndex() {
+    outletsLower = OUTLETS.map(o => String(o || "").toLowerCase());
+  }
   let MODULES = loadStoredArray(STORAGE_KEYS.modules, DEFAULT_MODULES);
   let activeView = "form";
   let cur = 0;
   let recs = [];
+  let indexedRecs = [];
+  let recsDoneIndex = new Map();
+  let lastDashboardFetchAt = 0;
   let idBackup = loadObj(STORAGE_KEYS.idDraft);
   if (!idBackup.training_date) idBackup.training_date = getTodayLocalISO();
   let lastTypedTcDay = "";
 
   let swapTimer = null;
   let filterDebounceTimer = null;
-  let historyLimit = 50;
+  let stickyCtxTimer = null;
+  let outletComboTimer = null;
+  let crewComboTimer = null;
+  const DASHBOARD_PAGE_SIZE = 25;
+  let crewPage = 1;
+  let historyPage = 1;
+  let cachedDisplayCrews = [];
+  let cachedSortedHistory = [];
   let isSyncingQueue = false;
   let lastAggMap = {};
   let activeAdminModIdx = 0;
@@ -3878,15 +4532,26 @@ select.inp option {
   let cmdItems = [];
   let cmdFiltered = [];
   let cmdHighlightIdx = 0;
+  let crewComboMatches = [];
+  let crewComboHighlightIdx = -1;
+  let submitBtnInView = false;
+  let triageFilter = "ALL";
+  let matrixSort = { col: "avg", dir: "desc" };
+  let lastFocusedEl = null;
+  const ALL_MODAL_IDS = [
+    "module-sheet-modal",
+    "level-modal",
+    "result-modal",
+    "crew-detail-modal",
+    "admin-login-modal",
+    "confirm-modal",
+    "cmd-modal",
+    "offline-queue-modal"
+  ];
 
   /* ==================== UTILITAS UI & VIEW TRANSITIONS ==================== */
   function withViewTransition(fn) {
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce && typeof document.startViewTransition === "function") {
-      document.startViewTransition(fn);
-    } else {
-      fn();
-    }
+    fn();
   }
 
   function showToast(msg, type = "ok") {
@@ -3909,8 +4574,113 @@ select.inp option {
     }, 3400);
   }
 
-  function openModal(id) { $(id)?.classList.remove("hidden"); }
-  function closeModal(id) { $(id)?.classList.add("hidden"); }
+  function getModalFocusables(modalEl) {
+    if (!modalEl) return [];
+    return [...modalEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      .filter(el => el.offsetParent !== null);
+  }
+
+  function openModal(id) {
+    const m = $(id);
+    if (!m) return;
+    if (document.activeElement && document.activeElement !== document.body) {
+      lastFocusedEl = document.activeElement;
+    }
+    m.classList.remove("hidden");
+    requestAnimationFrame(() => {
+      const f = getModalFocusables(m);
+      if (f.length) f[0].focus();
+    });
+  }
+
+  function closeModal(id) {
+    const m = $(id);
+    if (!m) return;
+    m.classList.add("hidden");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      try { lastFocusedEl.focus(); } catch (e) {}
+      lastFocusedEl = null;
+    }
+  }
+
+  function initMobileSheetSwipe() {
+    document.querySelectorAll(".modal").forEach(modalEl => {
+      if (modalEl.id === "confirm-modal") return;
+      let startY = 0, curY = 0, dragging = false;
+      const sheet = modalEl.firstElementChild;
+      if (!sheet) return;
+      modalEl.addEventListener("touchstart", e => {
+        if (innerWidth >= 640 || e.touches.length !== 1) return;
+        const scroller = modalEl.querySelector(".overflow-y-auto");
+        const onHandle = Boolean(e.target.closest(".sheet-handle"));
+        if (!onHandle && scroller && scroller.scrollTop > 2) return;
+        startY = e.touches[0].clientY;
+        curY = startY;
+        dragging = true;
+      }, { passive: true });
+      modalEl.addEventListener("touchmove", e => {
+        if (!dragging) return;
+        curY = e.touches[0].clientY;
+        const dy = curY - startY;
+        if (dy > 0) {
+          sheet.style.transition = "none";
+          sheet.style.transform = `translateY(${Math.min(dy, 220)}px)`;
+        }
+      }, { passive: true });
+      const finishSwipe = () => {
+        if (!dragging) return;
+        dragging = false;
+        const dy = curY - startY;
+        sheet.style.transition = "transform .18s ease";
+        if (dy > 85) {
+          sheet.style.transform = "";
+          sheet.style.transition = "";
+          if (modalEl.id === "admin-login-modal") closeAdminLogin();
+          else if (modalEl.id === "cmd-modal") closeCommandPalette();
+          else closeModal(modalEl.id);
+        } else {
+          sheet.style.transform = "";
+          setTimeout(() => { sheet.style.transition = ""; }, 200);
+        }
+      };
+      modalEl.addEventListener("touchend", finishSwipe, { passive: true });
+      modalEl.addEventListener("touchcancel", finishSwipe, { passive: true });
+    });
+  }
+
+  function initPWAManifest() {
+    try {
+      const manifest = {
+        name: "Validasi Crew GO — Geprekin Aja",
+        short_name: "Validasi GO",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#F5F4F0",
+        theme_color: "#D91E18",
+        icons: [
+          { src: "https://rfflprdts001.github.io/VALIDASI-CREWW/pt-olah-kuliner-nusantara-geprekin.png", sizes: "192x192", type: "image/png" }
+        ]
+      };
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+      document.head.appendChild(link);
+    } catch (e) {}
+  }
+
+  function updateNetworkStatusUI() {
+    const online = navigator.onLine !== false;
+    const pill = $("net-offline-pill");
+    if (pill) {
+      pill.classList.toggle("hidden", online);
+      pill.classList.toggle("inline-flex", !online);
+    }
+    const badge = $("oq-net-badge");
+    if (badge) {
+      badge.textContent = online ? "Online" : "Offline";
+      badge.className = `text-[10.5px] font-extrabold px-2 py-0.5 rounded-full ${online ? "badge-ok" : "badge-bad"}`;
+    }
+  }
 
   function askConfirm(title, msg) {
     return new Promise(resolve => {
@@ -4045,10 +4815,8 @@ select.inp option {
   }
   function swap(fn) {
     if (swapTimer) clearTimeout(swapTimer);
-    withViewTransition(() => {
-      fn();
-      scrollTo({ top: 0, behavior: "smooth" });
-    });
+    fn();
+    window.scrollTo(0, 0);
   }
 
   function updateStickyContext() {
@@ -4097,7 +4865,10 @@ select.inp option {
           <span class="tx-mu flex items-center gap-1">${svgIcon("store", 12)}${esc(out)}</span>
           <span class="tx-mu">Validator: <b class="tx-main">${esc(val)}</b> · ${esc(dt)}</span>
         </div>
-        <button type="button" onclick="App.toggleIdentityCollapse(false)" class="btn btn-soft !py-1.5 !px-3 text-xs shrink-0">Ubah Identitas</button>`;
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="App.startNewCrewSession()" class="btn btn-soft !py-1.5 !px-3 text-xs gap-1">${svgIcon("userPlus", 12, "text-[var(--a)]")}<span>Crew Baru</span></button>
+          <button type="button" onclick="App.toggleIdentityCollapse(false)" class="btn btn-soft !py-1.5 !px-3 text-xs">Ubah Identitas</button>
+        </div>`;
       fields.classList.add("hidden");
       strip.classList.remove("hidden");
       if (lbl) lbl.textContent = "Buka";
@@ -4120,32 +4891,32 @@ select.inp option {
       const e = f.elements[n];
       if (e && typeof e.value === "string") idBackup[n] = e.value.trim();
     });
-    try { localStorage.setItem(STORAGE_KEYS.idDraft, JSON.stringify(idBackup)); } catch (e) {}
-    updateStickyContext();
+    scheduleStorageWrite(STORAGE_KEYS.idDraft, () => idBackup, 220);
+    clearTimeout(stickyCtxTimer);
+    stickyCtxTimer = setTimeout(() => {
+      if ($("sticky-ctx-bar")?.classList.contains("show")) updateStickyContext();
+    }, 120);
   }
 
-  const getDrafts = () => loadObj(STORAGE_KEYS.draft);
+  const getDrafts = () => draftsMem;
 
   function saveAnswerDraft(modId, qIdx, val) {
-    const d = getDrafts();
-    if (!d[modId]) d[modId] = {};
-    d[modId][qIdx] = val;
-    try { localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify(d)); } catch (e) {}
+    if (!draftsMem[modId]) draftsMem[modId] = {};
+    draftsMem[modId][qIdx] = val;
+    scheduleStorageWrite(STORAGE_KEYS.draft, () => draftsMem, 150);
   }
 
   function saveTcDayDraft(modId, val) {
-    const d = getDrafts();
-    if (!d[modId]) d[modId] = {};
+    if (!draftsMem[modId]) draftsMem[modId] = {};
     const clean = cleanTcDay(val);
-    if (clean) d[modId].__tc_day = clean;
-    else delete d[modId].__tc_day;
-    try { localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify(d)); } catch (e) {}
+    if (clean) draftsMem[modId].__tc_day = clean;
+    else delete draftsMem[modId].__tc_day;
+    scheduleStorageWrite(STORAGE_KEYS.draft, () => draftsMem, 200);
   }
 
   function clearModuleDraft(modId) {
-    const d = getDrafts();
-    delete d[modId];
-    try { localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify(d)); } catch (e) {}
+    delete draftsMem[modId];
+    scheduleStorageWrite(STORAGE_KEYS.draft, () => draftsMem, 80);
   }
 
   function countModuleDraftAnswers(modDraft, qLen) {
@@ -4155,6 +4926,140 @@ select.inp option {
       if (modDraft[i] != null && modDraft[i] !== "") cnt++;
     }
     return cnt;
+  }
+
+  function markModuleSubmitted(crewKey, trainingDate, modId, avg, passed) {
+    if (!crewKey || !modId) return;
+    const sessKey = `${crewKey}|${String(trainingDate || getTodayLocalISO()).trim()}`;
+    if (!submittedSessionMem[sessKey] || typeof submittedSessionMem[sessKey] !== "object") submittedSessionMem[sessKey] = {};
+    submittedSessionMem[sessKey][modId] = { avg, passed, t: Date.now() };
+    const keys = Object.keys(submittedSessionMem);
+    if (keys.length > 250) {
+      keys.slice(0, keys.length - 250).forEach(k => delete submittedSessionMem[k]);
+    }
+    try { localStorage.setItem(STORAGE_KEYS.submittedSession, JSON.stringify(submittedSessionMem)); } catch (e) {}
+  }
+
+  function getActiveCrewDoneMap() {
+    const crewKey = normalizeCrewKey(idBackup);
+    if (!crewKey) return {};
+    const dt = String(idBackup.training_date || getTodayLocalISO()).trim();
+    const sessKey = `${crewKey}|${dt}`;
+    const done = {};
+    const sess = submittedSessionMem[sessKey];
+    if (sess && typeof sess === "object") {
+      Object.entries(sess).forEach(([mid, info]) => { done[mid] = info; });
+    }
+    for (let i = 0; i < offlineQueueMem.length; i++) {
+      const p = offlineQueueMem[i]?.payload;
+      if (p && normalizeCrewKey(p) === crewKey && String(p.training_date || "").trim() === dt) {
+        done[p.module_id] = { avg: Number(p.avg_score) || 0, passed: (Number(p.avg_score) || 0) >= PASSING_SCORE };
+      }
+    }
+    const recDone = recsDoneIndex.get(sessKey);
+    if (recDone) {
+      Object.entries(recDone).forEach(([mid, info]) => { done[mid] = info; });
+    }
+    return done;
+  }
+
+  function saveRecentCrew(payload) {
+    if (!payload) return;
+    const name = String(payload.crew_name || "").trim();
+    const email = String(payload.crew_email || "").trim().toLowerCase();
+    if (!name && !email) return;
+    const key = email ? `email:${email}` : `name:${name.toLowerCase()}`;
+    recentCrewsMem = recentCrewsMem.filter(x => (x.email ? `email:${x.email}` : `name:${String(x.name || "").toLowerCase()}`) !== key);
+    recentCrewsMem.unshift({
+      name,
+      email,
+      outlet: String(payload.outlet || "").trim(),
+      tcDay: cleanTcDay(payload.tc_day || ""),
+      t: Date.now()
+    });
+    if (recentCrewsMem.length > 150) recentCrewsMem = recentCrewsMem.slice(0, 150);
+    knownCrewsCache = null;
+    scheduleStorageWrite(STORAGE_KEYS.recentCrews, () => recentCrewsMem, 150);
+  }
+
+  function getKnownCrews() {
+    if (knownCrewsCache) return knownCrewsCache;
+    const map = {};
+    const upsert = (name, email, outlet, tcDay) => {
+      const nm = String(name || "").trim();
+      const em = String(email || "").trim().toLowerCase();
+      if (!nm && !em) return;
+      const key = em && em.includes("@") ? `email:${em}` : `name:${nm.toLowerCase()}|${String(outlet || "").trim().toLowerCase()}`;
+      const curItem = map[key] || { key, name: nm, email: em, outlet: "", tcDay: "" };
+      if (nm) curItem.name = nm;
+      if (em) curItem.email = em;
+      if (outlet) curItem.outlet = String(outlet).trim();
+      if (cleanTcDay(tcDay)) curItem.tcDay = cleanTcDay(tcDay);
+      map[key] = curItem;
+    };
+    recentCrewsMem.forEach(c => upsert(c.name, c.email, c.outlet, c.tcDay));
+    offlineQueueMem.forEach(it => {
+      const p = it?.payload;
+      if (p) upsert(p.crew_name, p.crew_email, p.outlet, p.tc_day);
+    });
+    indexedRecs.forEach(x => {
+      upsert(x.crew, x.email, x.outletTrim, x.tcDay);
+    });
+    knownCrewsCache = Object.values(map);
+    return knownCrewsCache;
+  }
+
+  function saveScoreDetailCache(crewKey, modId, trainingDate, scores) {
+    if (!crewKey || !modId || !Array.isArray(scores) || !scores.length) return;
+    scoreDetailCacheMem[`${crewKey}|${modId}|${String(trainingDate || "").trim()}`] = { s: scores, t: Date.now() };
+    const keys = Object.keys(scoreDetailCacheMem);
+    if (keys.length > 300) {
+      keys.sort((a, b) => (scoreDetailCacheMem[a]?.t || 0) - (scoreDetailCacheMem[b]?.t || 0))
+        .slice(0, keys.length - 300)
+        .forEach(k => delete scoreDetailCacheMem[k]);
+    }
+    scheduleStorageWrite(STORAGE_KEYS.scoreDetailCache, () => scoreDetailCacheMem, 150);
+  }
+
+  function getScoreDetailCache(crewKey, modId, trainingDate) {
+    if (!crewKey) return null;
+    const hit = scoreDetailCacheMem[`${crewKey}|${modId}|${String(trainingDate || "").trim()}`];
+    return Array.isArray(hit?.s) ? hit.s : null;
+  }
+
+  async function startNewCrewSession(skipConfirm = false) {
+    const m = MODULES[cur];
+    const drafts = getDrafts();
+    const hasDraft = m && countModuleDraftAnswers(drafts[m.id], m.questions.length) > 0;
+    if (!skipConfirm && hasDraft) {
+      const ok = await askConfirm("Mulai Crew Baru?", "Jawaban yang belum disimpan pada materi ini akan dikosongkan. Nama Validator, Outlet, dan Tanggal tetap tersimpan.");
+      if (!ok) return;
+    }
+    idBackup.crew_name = "";
+    idBackup.crew_email = "";
+    lastTypedTcDay = "";
+    draftsMem = {};
+    try {
+      localStorage.setItem(STORAGE_KEYS.idDraft, JSON.stringify(idBackup));
+      localStorage.removeItem(STORAGE_KEYS.draft);
+    } catch (e) {}
+    identityCollapsed = false;
+    renderModule(cur);
+    requestAnimationFrame(() => $("crew-combo-input")?.focus());
+    showToast("Siap menilai crew baru — data Validator & Outlet tetap tersimpan.", "info");
+  }
+
+  function startNewCrewFromResult() {
+    closeModal("result-modal");
+    startNewCrewSession(true);
+  }
+
+  function continueNextModuleFromResult(nextIdx) {
+    closeModal("result-modal");
+    if (nextIdx >= 0 && MODULES[nextIdx]) {
+      identityCollapsed = true;
+      goModule(nextIdx);
+    }
   }
 
   function confirmLeaveAdminIfDirty() {
@@ -4201,6 +5106,7 @@ select.inp option {
 
   function openModuleSheet() {
     const drafts = getDrafts();
+    const doneMap = getActiveCrewDoneMap();
     const list = $("module-sheet-list");
     if (list) {
       let html = "";
@@ -4210,19 +5116,32 @@ select.inp option {
           if (m.validasi !== v) return;
           const totalQ = m.questions.length + 1;
           const ansCount = countModuleDraftAnswers(drafts[m.id], m.questions.length);
-          const pct = Math.round((ansCount / totalQ) * 100);
+          const submitted = doneMap[m.id];
+          const pct = submitted && ansCount === 0 ? 100 : Math.round((ansCount / totalQ) * 100);
           const isOn = activeView === "form" && i === cur;
+          const statusSub = ansCount > 0
+            ? `${ansCount}/${totalQ} terjawab · ${m.pts} poin/soal`
+            : submitted
+            ? `Terkirim ✓ · Skor ${Number(submitted.avg).toFixed(2)}`
+            : `0/${totalQ} terjawab · ${m.pts} poin/soal`;
+          const statusPill = ansCount === totalQ
+            ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 badge-ok">Lengkap</span>`
+            : submitted && ansCount === 0
+            ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 badge-ok">Terkirim ✓</span>`
+            : isOn
+            ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 badge-accent">Aktif</span>`
+            : `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 surf-soft tx-mu">${ansCount}/${totalQ}</span>`;
           html += `
             <button type="button" onclick="App.pickModuleFromSheet(${i})" class="w-full p-3 rounded-2xl border text-left transition flex items-center justify-between gap-3 ${isOn ? "border-[var(--a)] bg-[color-mix(in_srgb,var(--a)_9%,var(--paper))]" : "bdr-line surf-paper hover:bdr-ink"}">
               <div class="flex items-center gap-3 min-w-0">
                 <span class="w-9 h-9 rounded-xl ${isOn ? "bg-[var(--a)] text-white" : "surf-soft border bdr-line text-[var(--a)]"} grid place-items-center shrink-0">${modIcon(m.icon, 16)}</span>
                 <div class="min-w-0">
                   <div class="font-extrabold text-sm tx-main truncate">${esc(m.short)}</div>
-                  <div class="text-[11px] tx-mu">${ansCount}/${totalQ} terjawab · ${m.pts} poin/soal</div>
-                  <div class="w-32 h-1.5 rounded-full surf-soft overflow-hidden mt-1"><div class="h-full rounded-full ${ansCount === totalQ ? "bg-[var(--ok)]" : "bg-[var(--a)]"}" style="width:${pct}%"></div></div>
+                  <div class="text-[11px] tx-mu">${esc(statusSub)}</div>
+                  <div class="w-32 h-1.5 rounded-full surf-soft overflow-hidden mt-1"><div class="h-full rounded-full ${ansCount === totalQ || (submitted && ansCount === 0) ? "bg-[var(--ok)]" : "bg-[var(--a)]"}" style="width:${pct}%"></div></div>
                 </div>
               </div>
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 ${ansCount === totalQ ? "badge-ok" : isOn ? "badge-accent" : "surf-soft tx-mu"}">${ansCount === totalQ ? "Lengkap" : isOn ? "Aktif" : `${ansCount}/${totalQ}`}</span>
+              ${statusPill}
             </button>`;
         });
       });
@@ -4236,7 +5155,7 @@ select.inp option {
     goModule(i);
   }
 
-  function renderMobileRail() {
+  function renderMobileRail(doneMap) {
     const wrap = $("mobile-mod-rail-wrap"), rail = $("mobile-mod-rail");
     if (!wrap || !rail) return;
     if (activeView !== "form") {
@@ -4245,19 +5164,25 @@ select.inp option {
     }
     wrap.classList.remove("hidden");
     const drafts = getDrafts();
+    const dm = doneMap || getActiveCrewDoneMap();
     rail.innerHTML = MODULES.map((m, i) => {
       const totalQ = m.questions.length + 1;
       const ans = countModuleDraftAnswers(drafts[m.id], m.questions.length);
-      const isDone = ans === totalQ;
+      const submitted = dm[m.id];
+      const isDone = ans === totalQ || (Boolean(submitted) && ans === 0);
       const isOn = i === cur;
       return `<button type="button" id="rail-mod-${i}" onclick="App.goModule(${i})" class="rail-pill ${isOn ? "on" : ""}">
         ${modIcon(m.icon, 13)}
         <span>${esc(m.short)}</span>
-        <span class="rail-cnt ${isDone ? "done" : ""}">${isDone ? "✓" : `${ans}/${totalQ}`}</span>
+        <span id="rail-cnt-${i}" class="rail-cnt ${isDone ? "done" : ""}">${isDone ? "✓" : `${ans}/${totalQ}`}</span>
       </button>`;
     }).join("");
     requestAnimationFrame(() => {
-      $("rail-mod-" + cur)?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      const pill = $("rail-mod-" + cur);
+      if (pill && rail) {
+        const left = pill.offsetLeft - (rail.clientWidth / 2) + (pill.offsetWidth / 2);
+        rail.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      }
     });
   }
 
@@ -4269,6 +5194,7 @@ select.inp option {
 
   function renderSidebar() {
     const drafts = getDrafts();
+    const doneMap = getActiveCrewDoneMap();
     let h = `<button type="button" onclick="App.openDashboard()" class="nav ${activeView === "dashboard" ? "on" : ""}"><span class="nav-ic">${svgIcon("dashboard", 15)}</span><span>Dashboard<small>Analitik, tren &amp; profil crew</small></span></button>`;
     [1, 2].forEach(v => {
       h += `<p class="nav-h">Validasi Ke-${v} · ${esc(VMETA[v])}</p>`;
@@ -4276,15 +5202,49 @@ select.inp option {
         if (m.validasi === v) {
           const totalQ = m.questions.length + 1;
           const ansCount = countModuleDraftAnswers(drafts[m.id], m.questions.length);
+          const submitted = doneMap[m.id];
           const progSub = ansCount > 0 ? `${ansCount}/${totalQ} terjawab` : `${totalQ} Pertanyaan (TC Day + SOP)`;
-          h += `<button type="button" onclick="App.goModule(${i})" class="nav ${activeView === "form" && i === cur ? "on" : ""}"><span class="nav-ic">${modIcon(m.icon, 15)}</span><span class="flex-1 truncate">${esc(m.short)}<small>${esc(progSub)}</small></span></button>`;
+          const doneTag = submitted && ansCount === 0
+            ? `<span id="nav-done-${i}" class="nav-done-pill shrink-0">✓ ${Number(submitted.avg).toFixed(1)}</span>`
+            : `<span id="nav-done-${i}" class="nav-done-pill shrink-0 hidden"></span>`;
+          h += `<button type="button" onclick="App.goModule(${i})" class="nav ${activeView === "form" && i === cur ? "on" : ""}"><span class="nav-ic">${modIcon(m.icon, 15)}</span><span class="flex-1 min-w-0 truncate">${esc(m.short)}<small id="nav-sub-${i}">${esc(progSub)}</small></span>${doneTag}</button>`;
         }
       });
     });
     $("nav-menu").innerHTML = h;
-    renderMobileRail();
+    renderMobileRail(doneMap);
     updateBottomDock();
     updateAdminUI();
+  }
+
+  function updateModuleProgressBadges(modIdx = cur) {
+    const m = MODULES[modIdx];
+    if (!m) return;
+    const drafts = getDrafts();
+    const doneMap = getActiveCrewDoneMap();
+    const totalQ = m.questions.length + 1;
+    const ansCount = countModuleDraftAnswers(drafts[m.id], m.questions.length);
+    const submitted = doneMap[m.id];
+    const isDone = ansCount === totalQ || (Boolean(submitted) && ansCount === 0);
+
+    const subEl = $("nav-sub-" + modIdx);
+    if (subEl) {
+      subEl.textContent = ansCount > 0 ? `${ansCount}/${totalQ} terjawab` : `${totalQ} Pertanyaan (TC Day + SOP)`;
+    }
+    const doneEl = $("nav-done-" + modIdx);
+    if (doneEl) {
+      if (submitted && ansCount === 0) {
+        doneEl.textContent = `✓ ${Number(submitted.avg).toFixed(1)}`;
+        doneEl.classList.remove("hidden");
+      } else {
+        doneEl.classList.add("hidden");
+      }
+    }
+    const railCnt = $("rail-cnt-" + modIdx);
+    if (railCnt) {
+      railCnt.textContent = isDone ? "✓" : `${ansCount}/${totalQ}`;
+      railCnt.classList.toggle("done", isDone);
+    }
   }
 
   function setHeroRightMode(mode) {
@@ -4361,9 +5321,20 @@ select.inp option {
     const rawQ = inp.value.trim().toLowerCase();
     if (clr) clr.classList.toggle("hidden", !rawQ && !hid?.value);
     const tokens = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
-    const matched = tokens.length
-      ? OUTLETS.filter(o => { const low = o.toLowerCase(); return tokens.every(t => low.includes(t)); })
-      : OUTLETS;
+    let matched;
+    if (tokens.length) {
+      matched = [];
+      for (let idx = 0; idx < OUTLETS.length; idx++) {
+        const low = outletsLower[idx] || "";
+        let ok = true;
+        for (let t = 0; t < tokens.length; t++) {
+          if (!low.includes(tokens[t])) { ok = false; break; }
+        }
+        if (ok) matched.push(OUTLETS[idx]);
+      }
+    } else {
+      matched = OUTLETS;
+    }
 
     const MAX_SHOW = 80;
     comboMatches = matched.slice(0, MAX_SHOW);
@@ -4388,7 +5359,8 @@ select.inp option {
     const hid = $("outlet-hidden"), inp = $("outlet-combo-input");
     if (hid && inp && hid.value && inp.value.trim() !== hid.value) hid.value = "";
     $("outlet-dropdown")?.classList.remove("hidden");
-    updateOutletComboList();
+    clearTimeout(outletComboTimer);
+    outletComboTimer = setTimeout(updateOutletComboList, 75);
   }
 
   function onOutletComboKeydown(e) {
@@ -4428,6 +5400,122 @@ select.inp option {
 
   function pickOutletByIndex(idx) {
     if (comboMatches[idx]) setSelectedOutlet(comboMatches[idx]);
+  }
+
+  /* ==================== COMBOBOX AUTOCOMPLETE CREW ==================== */
+  function openCrewCombo() {
+    updateCrewComboList();
+  }
+
+  function closeCrewCombo() {
+    $("crew-dropdown")?.classList.add("hidden");
+    $("crew-combo-input")?.setAttribute("aria-expanded", "false");
+    crewComboHighlightIdx = -1;
+  }
+
+  function updateCrewComboList() {
+    const inp = $("crew-combo-input"), dd = $("crew-dropdown");
+    if (!inp || !dd) return;
+    const known = getKnownCrews();
+    if (!known.length) { closeCrewCombo(); return; }
+    const rawQ = inp.value.trim().toLowerCase();
+    const tokens = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
+    const curOutlet = ($("outlet-hidden")?.value || idBackup.outlet || "").trim().toLowerCase();
+
+    let matched = tokens.length
+      ? known.filter(c => {
+          const hay = `${c.name} ${c.email} ${c.outlet}`.toLowerCase();
+          return tokens.every(t => hay.includes(t));
+        })
+      : known;
+
+    if (!matched.length) { closeCrewCombo(); return; }
+
+    matched = [...matched].sort((a, b) => {
+      const aSame = curOutlet && a.outlet.toLowerCase() === curOutlet ? 1 : 0;
+      const bSame = curOutlet && b.outlet.toLowerCase() === curOutlet ? 1 : 0;
+      if (aSame !== bSame) return bSame - aSame;
+      return a.name.localeCompare(b.name);
+    });
+
+    crewComboMatches = matched.slice(0, 30);
+    crewComboHighlightIdx = 0;
+
+    dd.innerHTML = crewComboMatches.map((c, idx) => `
+      <div class="combo-item ${idx === 0 ? "active" : ""}" data-idx="${idx}" onclick="App.pickKnownCrew(${idx})">
+        <div class="min-w-0 flex-1">
+          <div class="truncate">${tokens.length ? highlightMatch(c.name, tokens) : esc(c.name)}</div>
+          <div class="text-[11px] tx-mu truncate">${esc(c.email || "-")}${c.outlet ? ` · ${esc(c.outlet)}` : ""}</div>
+        </div>
+        ${c.tcDay ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full surf-soft border bdr-line tx-mu shrink-0">${esc(formatTcDayDisplay(c.tcDay))}</span>` : ""}
+      </div>`).join("");
+    dd.classList.remove("hidden");
+    inp.setAttribute("aria-expanded", "true");
+  }
+
+  function onCrewComboInput() {
+    keepId();
+    clearTimeout(crewComboTimer);
+    crewComboTimer = setTimeout(updateCrewComboList, 75);
+  }
+
+  function onCrewComboKeydown(e) {
+    const dd = $("crew-dropdown");
+    if (!dd || dd.classList.contains("hidden")) {
+      if (e.key === "ArrowDown") { e.preventDefault(); openCrewCombo(); }
+      return;
+    }
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!crewComboMatches.length) return;
+      crewComboHighlightIdx = (crewComboHighlightIdx + 1) % crewComboMatches.length;
+      highlightCrewComboRow();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!crewComboMatches.length) return;
+      crewComboHighlightIdx = (crewComboHighlightIdx - 1 + crewComboMatches.length) % crewComboMatches.length;
+      highlightCrewComboRow();
+    } else if (e.key === "Enter") {
+      if (crewComboHighlightIdx >= 0 && crewComboMatches[crewComboHighlightIdx]) {
+        e.preventDefault();
+        pickKnownCrew(crewComboHighlightIdx);
+      }
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeCrewCombo();
+    }
+  }
+
+  function highlightCrewComboRow() {
+    const dd = $("crew-dropdown");
+    if (!dd) return;
+    dd.querySelectorAll(".combo-item").forEach((el, idx) => {
+      const on = idx === crewComboHighlightIdx;
+      el.classList.toggle("active", on);
+      if (on) el.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  function pickKnownCrew(idx) {
+    const c = crewComboMatches[idx];
+    if (!c) return;
+    const f = $("validation-form");
+    if (!f) return;
+    if (f.elements.crew_name) f.elements.crew_name.value = c.name;
+    if (f.elements.crew_email && c.email) f.elements.crew_email.value = c.email;
+    const curOut = ($("outlet-hidden")?.value || "").trim();
+    if (!curOut && c.outlet && OUTLETS.includes(c.outlet)) {
+      setSelectedOutlet(c.outlet);
+    }
+    const tcEl = $("tc-day-input");
+    if (tcEl && !cleanTcDay(tcEl.value) && c.tcDay) {
+      tcEl.value = c.tcDay;
+      onTcDayInput(c.tcDay);
+    }
+    closeCrewCombo();
+    keepId();
+    renderSidebar();
+    showToast(`Data crew "${c.name}" dipilih.`, "ok");
   }
 
   /* ==================== RENDER FORM VALIDASI ==================== */
@@ -4470,7 +5558,7 @@ select.inp option {
     if (!skipSave && MODULES[cur]) {
       saveTcDayDraft(MODULES[cur].id, val);
       if (validEntry) lastTypedTcDay = cleanTcDay(val);
-      renderSidebar();
+      updateModuleProgressBadges(cur);
       if (questionFilter === "unanswered") applyQuestionFilterUI();
     }
     renderTcDayReuseChip();
@@ -4583,15 +5671,19 @@ select.inp option {
     $("hero-chips").innerHTML = [`1 TC Day`, `${m.questions.length} Soal`, `${m.pts} Poin/Soal`, "KKM ≥ 3.50"].map(t => `<span class="chip">${esc(t)}</span>`).join("");
     $("vstepper").innerHTML = [1, 2].map(v => `<button type="button" onclick="App.selectValidasi(${v})" class="vpill ${v === m.validasi ? "on" : ""}"><b>Validasi Ke-${v}</b><small>${esc(VMETA[v])}</small></button>`).join("");
     const sibs = MODULES.map((x, i) => [x, i]).filter(a => a[0].validasi === m.validasi);
+    const activeDoneMap = getActiveCrewDoneMap();
     $("modchips").innerHTML = sibs.length > 1
-      ? sibs.map(([x, i]) => `<button type="button" onclick="App.goModule(${i})" class="mchip ${i === idx ? "on" : ""}">${modIcon(x.icon, 13)}<span>${esc(x.short)}</span></button>`).join("")
+      ? sibs.map(([x, i]) => {
+          const isSub = Boolean(activeDoneMap[x.id]);
+          return `<button type="button" onclick="App.goModule(${i})" class="mchip ${i === idx ? "on" : ""}">${modIcon(x.icon, 13)}<span>${esc(x.short)}</span>${isSub ? `<span class="text-[10px] font-extrabold ${i === idx ? "text-white" : "text-[var(--ok)]"}">✓</span>` : ""}</button>`;
+        }).join("")
       : "";
 
     $("crumb").innerHTML = `<span class="inline-flex items-center gap-1.5">Validasi Ke-${m.validasi} ${svgIcon("chevronRight", 12, "tx-mu")} <span class="text-[var(--a)] font-extrabold">${esc(m.short)}</span></span>`;
     $("identity-validasi-pill").textContent = `Ke-${m.validasi} · ${VMETA[m.validasi]}`;
     $("sect-title").innerHTML = `${svgIcon("clipboardCheck", 16, "text-[var(--a)]")}<span class="truncate">${esc(m.sect)}</span>`;
     $("question-count").textContent = `${m.questions.length + 1} Item`;
-    $("submit-btn").innerHTML = `${svgIcon("send", 15)}<span>Simpan Validasi ke Sheet</span>`;
+    $("submit-btn").innerHTML = getSubmitBtnHtml();
 
     $("form-view").classList.remove("hidden");
     $("dashboard-view").classList.add("hidden");
@@ -4617,8 +5709,16 @@ select.inp option {
       <div id="outlet-status-text" class="text-[11px] tx-mu mt-1">Ketik nama jalan/kota dari ${OUTLETS.length} outlet terdaftar</div>
     </div>`;
 
+    const crewField = `<div class="relative" id="crew-combobox">
+      <label class="lbl" for="crew-combo-input">2. Nama Lengkap Crew / Trainee <span class="text-[var(--bad)]">*</span></label>
+      <input type="text" id="crew-combo-input" name="crew_name" autocomplete="off" role="combobox" aria-expanded="false" required
+        onfocus="App.openCrewCombo()" oninput="App.onCrewComboInput()" onkeydown="App.onCrewComboKeydown(event)"
+        placeholder="Masukkan nama lengkap crew (cari otomatis)" class="inp">
+      <div id="crew-dropdown" class="combo-menu hidden"></div>
+    </div>`;
+
     let h = fld("1. Email Validator", `<input type="email" name="validator_email" inputmode="email" autocomplete="email" required placeholder="email.validator@gmail.com" class="inp">`)
-      + fld("2. Nama Lengkap Crew / Trainee", `<input type="text" name="crew_name" autocomplete="name" required placeholder="Masukkan nama lengkap crew" class="inp">`)
+      + crewField
       + `<div><label class="lbl">3. Email Crew / Trainee <span class="text-[var(--bad)]">*</span></label><input type="email" name="crew_email" inputmode="email" required placeholder="email.crew@gmail.com" class="inp"><p class="text-[11px] text-[var(--warn)] font-semibold mt-1 flex items-center gap-1">${svgIcon("key", 11)}<span>Kunci unik rekap crew — pastikan email benar</span></p></div>`
       + fld("4. Nama Leader Buddy's / Validator", `<input type="text" name="validator_name" required placeholder="Nama validator" class="inp">`)
       + fld("5. Jabatan Buddy's / Validator", `<select name="validator_role" required class="inp"><option value="">-- Pilih Jabatan --</option><option value="TRAINER">TRAINER</option><option value="LEADER">LEADER</option></select>`)
@@ -4707,7 +5807,10 @@ select.inp option {
     const ratingQuestionsHtml = m.questions.map((q, i) => `
       <div class="q-card ${i === 0 ? "focused" : ""}" id="qc_${i}" onclick="App.setFocusedQuestion(${i})">
         <div class="flex justify-between items-start gap-2.5 mb-3">
-          <p class="font-semibold tx-main text-[13.5px] sm:text-base leading-relaxed"><span class="text-[var(--a)] font-extrabold mr-1">${i + 1}.</span>${esc(strip(q))} <span class="text-[var(--bad)]">*</span></p>
+          <div class="flex items-start gap-2.5 min-w-0 flex-1">
+            <span class="q-num">${String(i + 1).padStart(2, "0")}</span>
+            <p class="font-semibold tx-main text-[13.5px] sm:text-base leading-relaxed">${esc(strip(q))} <span class="text-[var(--bad)]">*</span></p>
+          </div>
           <span class="ptag">${m.pts}p</span>
         </div>
 
@@ -4752,7 +5855,7 @@ select.inp option {
     if (!skipSave) {
       try { navigator.vibrate?.(10); } catch (err) {}
       saveAnswerDraft(MODULES[cur].id, i, v);
-      renderSidebar();
+      updateModuleProgressBadges(cur);
       if (questionFilter === "unanswered") applyQuestionFilterUI();
       if (autoNextEnabled) {
         if (autoNextTimer) clearTimeout(autoNextTimer);
@@ -4790,14 +5893,47 @@ select.inp option {
       avgEl.textContent = avg.toFixed(2);
       avgEl.style.color = n ? LEVELS[lvOf(avg) - 1].c : "var(--a)";
     }
+    const pctDone = totalAll ? Math.round((answeredAll / totalAll) * 100) : 0;
     if ($("prog-text")) $("prog-text").textContent = `${answeredAll}/${totalAll}`;
-    if ($("prog-bar")) $("prog-bar").style.width = (answeredAll / totalAll * 100) + "%";
+    if ($("prog-bar")) $("prog-bar").style.width = pctDone + "%";
+    const sBar = $("sect-prog-bar"), sLbl = $("sect-prog-label");
+    if (sBar) {
+      sBar.style.width = pctDone + "%";
+      sBar.style.background = pctDone === 100 ? "var(--ok)" : "";
+    }
+    if (sLbl) {
+      sLbl.textContent = pctDone === 100 ? "100% Lengkap ✓" : `${pctDone}% Selesai (${answeredAll}/${totalAll})`;
+      sLbl.style.color = pctDone === 100 ? "var(--ok)" : "";
+    }
     if ($("mob-tab-badge")) {
       $("mob-tab-badge").textContent = `${answeredAll}/${totalAll}`;
       $("mob-tab-badge").style.background = answeredAll === totalAll ? "var(--ok)" : "var(--a)";
     }
     const unBtn = $("q-filter-unanswered-btn");
     if (unBtn) unBtn.textContent = missingAll > 0 ? `Belum Diisi (${missingAll})` : "Lengkap ✓";
+
+    const floatBar = $("floating-submit-bar");
+    if (floatBar) {
+      const readyToFloat = activeView === "form" && answeredAll === totalAll && totalAll > 0 && !submitBtnInView;
+      floatBar.classList.toggle("hidden", !readyToFloat);
+      if (readyToFloat) {
+        const fp = $("float-score-pill"), ft = $("float-status-text");
+        if (fp) {
+          fp.textContent = avg.toFixed(2);
+          fp.className = `cell sc-${lvOf(avg)} shrink-0`;
+        }
+        if (ft) {
+          ft.textContent = `${totalAll}/${totalAll} Lengkap · ${avg >= PASSING_SCORE ? "Lulus KKM" : "Re-Training"}`;
+        }
+      }
+    }
+  }
+
+  function triggerFormSubmit() {
+    const f = $("validation-form");
+    if (!f) return;
+    if (typeof f.requestSubmit === "function") f.requestSubmit();
+    else f.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
   }
 
   function jumpToNextUnanswered() {
@@ -4863,6 +5999,7 @@ select.inp option {
 
   /* ==================== PENGIRIMAN DATA NYATA & ANTREAN OFFLINE ==================== */
   async function postToSheetVerified(payload) {
+    ensurePayloadTcDay(payload);
     const res = await fetch(APPS_SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -4897,7 +6034,7 @@ select.inp option {
   }
 
   async function syncOfflineQueue(manual = false) {
-    if (isSyncingQueue) return;
+      if (isSyncingQueue) return;
     const q = loadQueue();
     if (!q.length) {
       if (manual) showToast("Tidak ada antrean tertunda.", "info");
@@ -4922,6 +6059,7 @@ select.inp option {
     if (ic) ic.innerHTML = svgIcon("cloudUp", 14);
 
     if (sent > 0) {
+      lastDashboardFetchAt = 0;
       showToast(`${sent} data antrean offline berhasil terkirim ke Google Sheet!`, "ok");
       setTimeout(() => fetchDashboardData(false), 1000);
     }
@@ -4932,6 +6070,7 @@ select.inp option {
 
   async function handleFormSubmit(e) {
     e.preventDefault();
+    flushStorageWrites();
     const f = e.target;
     const m = MODULES[cur];
 
@@ -5000,7 +6139,7 @@ select.inp option {
       return;
     }
 
-    // 3. Validasi seluruh pertanyaan skala 1-5
+    // 3. Validasi seluruh pertanyaan 
     const fd = new FormData(f);
     const scores = [];
     let firstMissing = -1;
@@ -5029,6 +6168,7 @@ select.inp option {
     const pred = getPredikat(avg);
     const isPass = avg >= PASSING_SCORE;
 
+    const rawFloor = m.floor ? fd.get("training_floor") : "-";
     const payload = {
       module_id: m.id,
       module_title: m.title,
@@ -5042,16 +6182,18 @@ select.inp option {
       validasi_ke: String(m.validasi),
       tc_day: tcDayVal,
       tc_status: tcInfo.statusLabel,
-      training_floor: m.floor ? fd.get("training_floor") : "-",
+      training_floor: encodeTcDayInFloor(rawFloor, tcDayVal),
       total_score: total,
       avg_score: avg,
       predikat: pred,
       scores
     };
 
-    // Simpan cache lokal TC Day agar langsung muncul di Kartu Profil Crew
+    // Simpan cache lokal TC Day 
     const cKey = normalizeCrewKey(payload);
     saveTcDayLocalCache(cKey, m.id, payload.training_date, tcDayVal);
+    saveRecentCrew(payload);
+    saveScoreDetailCache(cKey, m.id, payload.training_date, scores);
 
     const btn = $("submit-btn");
     btn.disabled = true;
@@ -5062,7 +6204,9 @@ select.inp option {
     try {
       await postToSheetVerified(payload);
       syncOk = true;
+      lastDashboardFetchAt = 0;
       statusLabel = `Tersimpan di tab ${TARGET_TAB}`;
+      markModuleSubmitted(cKey, payload.training_date, m.id, avg, isPass);
       clearModuleDraft(m.id);
       clearRenderedQuestionInputs();
       renderSidebar();
@@ -5071,13 +6215,14 @@ select.inp option {
       const q = loadQueue();
       q.push({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, createdAt: new Date().toISOString(), payload });
       saveQueue(q);
+      markModuleSubmitted(cKey, payload.training_date, m.id, avg, isPass);
       clearModuleDraft(m.id);
       clearRenderedQuestionInputs();
       renderSidebar();
       statusLabel = "Disimpan di Antrean Offline (Menunggu Koneksi)";
     } finally {
       btn.disabled = false;
-      btn.innerHTML = `${svgIcon("send", 15)}<span>Simpan ke ${TARGET_TAB}</span>`;
+      btn.innerHTML = getSubmitBtnHtml();
     }
 
     const banner = $("result-sync-banner"), modalTitle = $("result-modal-title");
@@ -5135,12 +6280,31 @@ select.inp option {
 • Tanggal       : ${payload.training_date}
 • Validasi Ke-  : ${payload.validasi_ke}
 • Gabung TC Day : ${tcInfo.display} (${tcInfo.statusLabel})
-${m.floor ? `• Floor         : ${payload.training_floor}\n` : ""}--------------------------------------
+${m.floor ? `• Floor         : ${rawFloor}\n` : ""}--------------------------------------
 📊 *SKOR RATA-RATA : ${avg.toFixed(2)} / 5.00* (${isPass ? "✅ LULUS KKM (≥ 3.50)" : "⚠️ RE-TRAINING (< 3.50)"})
 🏅 *PREDIKAT       : ${pred}*
 --------------------------------------
 Rincian Nilai:
 ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
+
+    const nextWrap = $("result-next-actions");
+    if (nextWrap) {
+      const doneMap = getActiveCrewDoneMap();
+      const stageMods = MODULES.filter(x => x.validasi === m.validasi);
+      const stageDoneCount = stageMods.filter(x => Boolean(doneMap[x.id])).length;
+      let nextIdx = MODULES.findIndex((x, i) => i !== cur && x.validasi === m.validasi && !doneMap[x.id]);
+      if (nextIdx < 0) nextIdx = MODULES.findIndex((x, i) => i !== cur && !doneMap[x.id]);
+      nextWrap.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold tx-main">Progres ${esc(payload.crew_name)}: <span class="text-[var(--ok)] cp-num">${stageDoneCount}/${stageMods.length}</span> materi Validasi Ke-${m.validasi}</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${nextIdx >= 0
+            ? `<button type="button" onclick="App.continueNextModuleFromResult(${nextIdx})" class="btn btn-main !min-h-[38px] !py-1.5 !px-3.5 text-xs flex-1 gap-1.5">${svgIcon("arrowRight", 13)}<span>Lanjut ke ${esc(MODULES[nextIdx].short)}</span></button>`
+            : `<span class="text-[11px] font-extrabold text-[var(--ok)] flex items-center gap-1 py-1.5">${svgIcon("check", 13)}Semua materi untuk ${esc(payload.crew_name)} sudah divalidasi!</span>`}
+          <button type="button" onclick="App.startNewCrewFromResult()" class="btn btn-soft !min-h-[38px] !py-1.5 !px-3.5 text-xs gap-1.5">${svgIcon("userPlus", 13, "text-[var(--a)]")}<span>Validasi Crew Baru</span></button>
+        </div>`;
+    }
 
     openModal("result-modal");
     if (resArc) {
@@ -5151,7 +6315,107 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
   }
 
   function printReceipt() {
+    document.body.dataset.printTarget = "receipt";
     window.print();
+  }
+
+  /* ==================== OFFLINE QUEUE MANAGER MODAL ==================== */
+  function buildQueueItemWAText(p) {
+    if (!p) return "";
+    const tcInfo = getTcDayInfo(p.tc_day);
+    const sc = Array.isArray(p.scores) ? p.scores : [];
+    const avg = Number(p.avg_score) || 0;
+    const isPass = avg >= PASSING_SCORE;
+    return `📋 *HASIL ${p.module_title || p.module_id}*
+🗂️ *Status : Antrean Offline*
+--------------------------------------
+• Nama Crew     : ${p.crew_name || "-"}
+• Email Crew    : ${p.crew_email || "-"}
+• Outlet        : ${p.outlet || "-"}
+• Validator     : ${p.validator_name || "-"} (${p.validator_role || "-"})
+• Tanggal       : ${p.training_date || "-"}
+• Validasi Ke-  : ${p.validasi_ke || "-"}
+• Gabung TC Day : ${tcInfo.display || "-"} ${tcInfo.statusLabel ? `(${tcInfo.statusLabel})` : ""}
+--------------------------------------
+📊 *SKOR RATA-RATA : ${avg.toFixed(2)} / 5.00* (${isPass ? "✅ LULUS KKM (≥ 3.50)" : "⚠️ RE-TRAINING (< 3.50)"})
+🏅 *PREDIKAT       : ${p.predikat || getPredikat(avg)}*
+${sc.length ? `--------------------------------------\nRincian Nilai:\n${sc.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}` : ""}`;
+  }
+
+  function renderOfflineQueueModal() {
+    updateNetworkStatusUI();
+    const listEl = $("offline-queue-list");
+    if (!listEl) return;
+    const q = loadQueue();
+    if (!q.length) {
+      listEl.innerHTML = `<div class="py-8 text-center tx-mu text-xs flex flex-col items-center gap-2">${svgIcon("check", 26, "text-[var(--ok)]")}<span>Semua data validasi sudah tersinkron ke Google Sheet.</span></div>`;
+      return;
+    }
+    listEl.innerHTML = q.map(item => {
+      const p = item.payload || {};
+      const avg = Number(p.avg_score) || 0;
+      return `<div class="p-3 rounded-2xl surf-soft border bdr-line space-y-2">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm tx-main truncate">${esc(p.crew_name || "Tanpa Nama")}</div>
+            <div class="text-[11px] tx-mu truncate">${esc(p.module_title || p.module_id)} · ${esc(p.outlet || "-")}</div>
+            <div class="text-[10.5px] tx-mu cp-num mt-0.5">${esc(p.training_date || "-")} · Validator: ${esc(p.validator_name || "-")}</div>
+          </div>
+          <span class="cell sc-${lvOf(avg)} shrink-0">${avg.toFixed(2)}</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-1 border-t bdr-line">
+          <button type="button" onclick="App.retrySingleQueueItem('${esc(item.id)}')" class="btn btn-main !min-h-[32px] !py-1 !px-2.5 text-[11px] gap-1">${svgIcon("cloudUp", 12)}<span>Kirim</span></button>
+          <button type="button" onclick="App.copyQueuedItemWA('${esc(item.id)}')" class="btn btn-soft !min-h-[32px] !py-1 !px-2.5 text-[11px] gap-1">${svgIcon("copy", 12)}<span>Salin WA</span></button>
+          <button type="button" onclick="App.deleteQueueItem('${esc(item.id)}')" class="btn !min-h-[32px] !py-1 !px-2.5 text-[11px] badge-bad gap-1 ml-auto">${svgIcon("trash", 12)}<span>Hapus</span></button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function openOfflineQueueModal() {
+    renderOfflineQueueModal();
+    openModal("offline-queue-modal");
+  }
+
+  function copyQueuedItemWA(id) {
+    const item = loadQueue().find(x => x.id === id);
+    if (!item) return;
+    copyTextRobust(buildQueueItemWAText(item.payload), "Teks WA dari antrean berhasil disalin!");
+  }
+
+  async function retrySingleQueueItem(id) {
+    const q = loadQueue();
+    const idx = q.findIndex(x => x.id === id);
+    if (idx < 0) return;
+    try {
+      await postToSheetVerified(q[idx].payload);
+      q.splice(idx, 1);
+      saveQueue(q);
+      renderOfflineQueueModal();
+      showToast("Data antrean berhasil dikirim ke Google Sheet!", "ok");
+      setTimeout(() => fetchDashboardData(false), 1000);
+    } catch (err) {
+      showToast("Gagal mengirim. Cek koneksi internet Anda.", "err");
+    }
+  }
+
+  async function deleteQueueItem(id) {
+    if (!(await askConfirm("Hapus Antrean?", "Hapus data validasi ini dari antrean perangkat? Data yang dihapus tidak akan dikirim ke Sheet."))) return;
+    const q = loadQueue().filter(x => x.id !== id);
+    saveQueue(q);
+    renderOfflineQueueModal();
+    showToast("Item antrean dihapus.", "info");
+  }
+
+  function exportOfflineQueueJSON() {
+    const q = loadQueue();
+    if (!q.length) { showToast("Antrean kosong.", "info"); return; }
+    const url = URL.createObjectURL(new Blob([JSON.stringify(q, null, 2)], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `antrean-offline-geprekin-${getTodayLocalISO()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function copyTextRobust(text, successMsg) {
@@ -5222,17 +6486,79 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     $("refresh-btn").classList.remove("hidden");
 
     populateMonthFilter();
+    populateOutletAndValidatorFilters();
     renderAll(false);
-    fetchDashboardData(false);
+    const shouldFetch = !recs.length || (Date.now() - lastDashboardFetchAt > 45000);
+    if (shouldFetch) {
+      fetchDashboardData(false);
+    } else if ($("dashboard-status")) {
+      $("dashboard-status").textContent = `${recs.length} data tersinkron`;
+    }
   }
 
   function populateMonthFilter() {
     const sel = $("filter-month");
     if (!sel) return;
     const prev = sel.value || "ALL";
-    const keys = [...new Set(recs.map(r => parseMonthKey(r.training_date)).filter(Boolean))].sort();
+    const keys = [...new Set(indexedRecs.map(x => x.mKey).filter(Boolean))].sort();
     sel.innerHTML = `<option value="ALL">Semua Bulan</option>` + keys.map(k => `<option value="${esc(k)}">${esc(formatMonthLabel(k))}</option>`).join("");
     sel.value = [...sel.options].some(o => o.value === prev) ? prev : "ALL";
+  }
+
+  function populateOutletAndValidatorFilters() {
+    const oSel = $("filter-outlet");
+    if (oSel) {
+      const prevO = oSel.value || "ALL";
+      const outlets = [...new Set(indexedRecs.map(x => x.outletTrim).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      oSel.innerHTML = `<option value="ALL">Semua Outlet (${outlets.length})</option>` + outlets.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("");
+      oSel.value = [...oSel.options].some(o => o.value === prevO) ? prevO : "ALL";
+    }
+    const vSel = $("filter-validator");
+    if (vSel) {
+      const prevV = vSel.value || "ALL";
+      const vals = [...new Set(indexedRecs.map(x => x.validatorTrim).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      vSel.innerHTML = `<option value="ALL">Semua Validator (${vals.length})</option>` + vals.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+      vSel.value = [...vSel.options].some(o => o.value === prevV) ? prevV : "ALL";
+    }
+  }
+
+  function rebuildRecordsIndex() {
+    const doneMap = new Map();
+    indexedRecs = recs.map((r, i) => {
+      const mid = inferId(r);
+      const score = Number(r.avg_score) || 0;
+      const crew = String(r.crew_name || "").trim();
+      const email = String(r.crew_email || "").trim().toLowerCase();
+      const outletTrim = String(r.outlet || "").trim();
+      const validatorTrim = String(r.validator_name || "").trim();
+      const crewKey = normalizeCrewKey(r);
+      const tcDay = extractTcDay(r, mid, crewKey);
+      const tci = getTcDayInfo(tcDay);
+      const mKey = parseMonthKey(r.training_date);
+      const date = parseDateTimestamp(r.training_date);
+
+      let parsedScores = null;
+      if (Array.isArray(r.scores)) parsedScores = r.scores;
+      else if (typeof r.scores === "string" && r.scores.trim().startsWith("[")) {
+        try { const p = JSON.parse(r.scores); if (Array.isArray(p)) parsedScores = p; } catch (_) {}
+      }
+
+      if (crewKey && mid && score > 0) {
+        const dt = String(r.training_date || "").trim();
+        const sessKey = `${crewKey}|${dt}`;
+        let entry = doneMap.get(sessKey);
+        if (!entry) { entry = {}; doneMap.set(sessKey, entry); }
+        entry[mid] = { avg: score, passed: score >= PASSING_SCORE };
+      }
+
+      const searchHay = `${crew} ${email} ${validatorTrim} ${r.validator_role || ""} ${outletTrim} ${r.module_title || ""} ${tcDay} ${tci.display} ${tci.statusLabel}`.toLowerCase();
+      return {
+        r, i, mid, score, crew, email, outletTrim, validatorTrim,
+        crewKey, tcDay, mKey, date, parsedScores, searchHay
+      };
+    });
+    recsDoneIndex = doneMap;
+    knownCrewsCache = null;
   }
 
   async function fetchDashboardData(spin) {
@@ -5246,8 +6572,12 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
       const d = await res.json();
       if (d && d.status === "success" && Array.isArray(d.records)) {
         recs = d.records;
+        lastDashboardFetchAt = Date.now();
+        rebuildRecordsIndex();
         populateMonthFilter();
+        populateOutletAndValidatorFilters();
         if (activeView === "dashboard") { renderAll(true); updateStickyContext(); }
+        else if (activeView === "form") { updateModuleProgressBadges(cur); }
         if (st) st.textContent = `${recs.length} data tersinkron`;
       } else if (st) {
         st.textContent = d?.message || "Tidak ada data.";
@@ -5261,8 +6591,12 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
 
   function renderDashboardSkeleton() {
     const mobCards = $("mobile-crew-cards");
-    if (mobCards) {
+    if (mobCards && window.innerWidth < 768) {
       mobCards.innerHTML = Array.from({ length: 3 }, () => `<div class="p-3.5 rounded-2xl surf-soft border bdr-line space-y-2.5"><div class="skel w-1/2"></div><div class="skel w-3/4"></div><div class="skel w-full"></div></div>`).join("");
+    }
+    const matBody = $("matrix-body");
+    if (matBody && window.innerWidth >= 768) {
+      matBody.innerHTML = Array.from({ length: 5 }, () => `<tr><td colspan="${MODULES.length + 3}" class="py-3 px-4"><div class="skel w-full"></div></td></tr>`).join("");
     }
     $("outlet-trainer-summary").innerHTML = Array.from({ length: 3 }, () => `<div class="p-3.5 rounded-2xl surf-soft border bdr-line space-y-2"><div class="skel w-2/3"></div><div class="skel w-1/2"></div></div>`).join("");
     $("history-body").innerHTML = Array.from({ length: 4 }, () => `<tr><td colspan="10" class="py-3 px-4"><div class="skel w-full"></div></td></tr>`).join("");
@@ -5277,6 +6611,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     if (btn) {
       btn.textContent = mobMatrixVisible ? "Sembunyikan Tabel Matriks Lengkap" : "Tampilkan Tabel Matriks Lengkap";
     }
+    if (mobMatrixVisible && activeView === "dashboard") renderCrewPageDOM();
   }
 
   function inferId(r) {
@@ -5298,32 +6633,90 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     const q = ($("filter-search")?.value || "").toLowerCase().trim();
     const mf = $("filter-module")?.value || "ALL";
     const mKey = $("filter-month")?.value || "ALL";
+    const oFilter = $("filter-outlet")?.value || "ALL";
+    const vFilter = $("filter-validator")?.value || "ALL";
     const stFilter = $("filter-status")?.value || "ALL";
-    return recs.map((r, i) => {
-      const mid = inferId(r);
-      const crewKey = normalizeCrewKey(r);
-      const tcDay = extractTcDay(r, mid, crewKey);
-      return {
-        r, i, mid,
-        score: Number(r.avg_score) || 0,
-        crew: String(r.crew_name || "").trim(),
-        email: String(r.crew_email || "").trim().toLowerCase(),
-        crewKey,
-        tcDay,
-        mKey: parseMonthKey(r.training_date),
-        date: parseDateTimestamp(r.training_date)
-      };
-    }).filter(x => {
+    const anyFilter = Boolean(q || mf !== "ALL" || mKey !== "ALL" || oFilter !== "ALL" || vFilter !== "ALL" || stFilter !== "ALL" || triageFilter !== "ALL");
+    $("filter-reset-btn")?.classList.toggle("hidden", !anyFilter);
+    return indexedRecs.filter(x => {
       if (mKey !== "ALL" && x.mKey !== mKey) return false;
       if (mf !== "ALL" && x.mid !== mf) return false;
+      if (oFilter !== "ALL" && x.outletTrim !== oFilter) return false;
+      if (vFilter !== "ALL" && x.validatorTrim !== vFilter) return false;
       if (stFilter === "PASS" && x.score < PASSING_SCORE) return false;
       if (stFilter === "RETRAIN" && (x.score <= 0 || x.score >= PASSING_SCORE)) return false;
-      if (q) {
-        const tci = getTcDayInfo(x.tcDay); const hay = `${x.crew} ${x.email} ${x.r.validator_name || ""} ${x.r.validator_role || ""} ${x.r.outlet || ""} ${x.r.module_title || ""} ${x.tcDay} ${tci.display} ${tci.statusLabel}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
+      if (q && !x.searchHay.includes(q)) return false;
       return true;
     });
+  }
+
+  function resetDashboardFilters() {
+    if ($("filter-search")) $("filter-search").value = "";
+    if ($("filter-month")) $("filter-month").value = "ALL";
+    if ($("filter-module")) $("filter-module").value = "ALL";
+    if ($("filter-outlet")) $("filter-outlet").value = "ALL";
+    if ($("filter-validator")) $("filter-validator").value = "ALL";
+    if ($("filter-status")) $("filter-status").value = "ALL";
+    triageFilter = "ALL";
+    renderAll(false);
+  }
+
+  function setTriageFilter(mode) {
+    triageFilter = mode || "ALL";
+    renderAll(false);
+  }
+
+  function sortCrewDisplayList(list) {
+    const dirMul = matrixSort.dir === "asc" ? 1 : -1;
+    return [...list].sort((a, b) => {
+      const col = matrixSort.col;
+      if (col === "name") return dirMul * a.name.localeCompare(b.name);
+      if (col === "completion") return dirMul * (a.n - b.n) || (b.avg - a.avg);
+      if (col === "tcDay") {
+        const na = parseTcDayNumber(a.tcDayLatest);
+        const nb = parseTcDayNumber(b.tcDayLatest);
+        if (na == null && nb == null) return 0;
+        if (na == null) return 1;
+        if (nb == null) return -1;
+        return dirMul * (na - nb);
+      }
+      if (col === "lastDate") return dirMul * (parseDateTimestamp(a.lastDate) - parseDateTimestamp(b.lastDate));
+      if (col.startsWith("mod:")) {
+        const mid = col.slice(4);
+        const sa = a.by[mid] != null ? a.by[mid] : -1;
+        const sb = b.by[mid] != null ? b.by[mid] : -1;
+        return dirMul * (sa - sb);
+      }
+      return dirMul * (a.avg - b.avg) || (b.n - a.n);
+    });
+  }
+
+  function setMatrixSort(col) {
+    if (matrixSort.col === col) {
+      matrixSort.dir = matrixSort.dir === "desc" ? "asc" : "desc";
+    } else {
+      matrixSort = { col, dir: col === "name" || col === "tcDay" ? "asc" : "desc" };
+    }
+    crewPage = 1;
+    cachedDisplayCrews = sortCrewDisplayList(cachedDisplayCrews);
+    renderCrewPageDOM();
+  }
+
+  function onMobileSortChange(val) {
+    const [col, dir] = String(val || "avg:desc").split(":");
+    matrixSort = { col: col || "avg", dir: dir || "desc" };
+    crewPage = 1;
+    cachedDisplayCrews = sortCrewDisplayList(cachedDisplayCrews);
+    renderCrewPageDOM();
+  }
+
+  function filterByModuleJump(modId) {
+    const sel = $("filter-module");
+    if (sel) {
+      sel.value = modId;
+      renderAll(false);
+      $("dashboard-triage-bar")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }
 
   function agg(rows) {
@@ -5379,20 +6772,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
   function animateStat(id, to, decimals, suffix = "") {
     const el = $(id);
     if (!el) return;
-    if (animFrames[id]) cancelAnimationFrame(animFrames[id]);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.textContent = to.toFixed(decimals) + suffix;
-      return;
-    }
-    const t0 = performance.now();
-    function step(t) {
-      const p = Math.min(1, (t - t0) / 550);
-      const val = to * (1 - Math.pow(1 - p, 3));
-      el.textContent = val.toFixed(decimals) + suffix;
-      if (p < 1) animFrames[id] = requestAnimationFrame(step);
-      else delete animFrames[id];
-    }
-    animFrames[id] = requestAnimationFrame(step);
+    el.textContent = to.toFixed(decimals) + suffix;
   }
 
   function onFilterChange() {
@@ -5400,15 +6780,104 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     filterDebounceTimer = setTimeout(() => renderAll(false), 140);
   }
 
-  function renderAll(keepLimit) {
-    if (!keepLimit) historyLimit = 50;
+  function renderAll(keepPage) {
+    if (!keepPage) {
+      crewPage = 1;
+      historyPage = 1;
+    }
     const rows = getFilteredRecords();
     const aggregated = agg(rows);
     renderStats(rows);
     renderTrendChart(rows);
     renderGroups(aggregated);
+    renderBottleneckInsights(rows, aggregated);
     renderOutletTrainerSummary(rows);
     renderTable(rows, aggregated);
+  }
+
+  function renderBottleneckInsights(rows, aggregated) {
+    const body = $("bottleneck-body"), badge = $("bottleneck-badge");
+    if (!body) return;
+
+    const modStats = MODULES.map(m => {
+      const mRows = rows.filter(x => x.mid === m.id && x.score > 0);
+      const cnt = mRows.length;
+      const failCnt = mRows.filter(x => x.score < PASSING_SCORE).length;
+      const avg = cnt ? mRows.reduce((a, b) => a + b.score, 0) / cnt : 0;
+      const failRate = cnt ? (failCnt / cnt) * 100 : 0;
+      return { m, cnt, failCnt, avg, failRate };
+    }).filter(x => x.cnt > 0).sort((a, b) => b.failRate - a.failRate || a.avg - b.avg);
+
+    if (badge) badge.textContent = `${modStats.length} Materi Aktif`;
+
+    if (!modStats.length) {
+      body.innerHTML = `<div class="py-6 text-center tx-mu text-xs">Belum ada data validasi pada filter ini untuk analisis bottleneck.</div>`;
+      return;
+    }
+
+    const modHtml = `
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        ${modStats.map(st => {
+          const isWarn = st.failRate >= 25 || st.avg < PASSING_SCORE;
+          return `<div class="p-3 rounded-2xl surf-soft border bdr-line flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-7 h-7 rounded-lg surf-paper border bdr-line grid place-items-center shrink-0 text-[var(--a)]">${modIcon(st.m.icon, 13)}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold tx-main truncate">${esc(st.m.short)}</div>
+                  <div class="text-[10.5px] tx-mu cp-num">${st.failCnt}/${st.cnt} di bawah KKM (${st.failRate.toFixed(0)}%)</div>
+                </div>
+              </div>
+              <span class="cell sc-${lvOf(st.avg)} shrink-0">${st.avg.toFixed(2)}</span>
+            </div>
+            <div class="bar"><i class="${isWarn ? "b-1" : "b-5"}" style="--w:${Math.min(100, Math.max(4, st.failRate)).toFixed(1)}%"></i></div>
+            <div class="flex items-center justify-between text-[10.5px]">
+              <span class="font-bold ${isWarn ? "text-[var(--bad)]" : "text-[var(--ok)]"}">${isWarn ? "Perlu Perhatian" : "Stabil"}</span>
+              <button type="button" onclick="App.filterByModuleJump('${esc(st.m.id)}')" class="font-extrabold text-[var(--a)] hover:underline">Filter Modul →</button>
+            </div>
+          </div>`;
+        }).join("")}
+      </div>`;
+
+    // Question-level breakdown when scores array is available (from Sheet or local cache)
+    const qAgg = {};
+    rows.forEach(x => {
+      let sc = x.parsedScores || getScoreDetailCache(x.crewKey, x.mid, x.r.training_date);
+      if (!Array.isArray(sc)) return;
+      const modObj = MODULES.find(m => m.id === x.mid);
+      if (!modObj) return;
+      sc.forEach((val, qIdx) => {
+        const num = Number(val);
+        if (!Number.isFinite(num) || num <= 0 || !modObj.questions[qIdx]) return;
+        const key = `${x.mid}:${qIdx}`;
+        if (!qAgg[key]) qAgg[key] = { mod: modObj, qIdx, text: strip(modObj.questions[qIdx]), sum: 0, cnt: 0, low: 0 };
+        qAgg[key].sum += num;
+        qAgg[key].cnt++;
+        if (num <= 2) qAgg[key].low++;
+      });
+    });
+
+    const weakQs = Object.values(qAgg)
+      .map(q => ({ ...q, avg: q.sum / q.cnt }))
+      .sort((a, b) => a.avg - b.avg || b.low - a.low)
+      .slice(0, 5);
+
+    const qHtml = weakQs.length ? `
+      <div class="pt-3 border-t bdr-line space-y-2">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider tx-mu">Top ${weakQs.length} Poin Soal dengan Rata-Rata Terendah</div>
+        <div class="space-y-1.5">
+          ${weakQs.map((q, idx) => `
+            <div class="p-2.5 rounded-xl surf-paper border bdr-line flex items-center justify-between gap-2.5 text-xs">
+              <div class="min-w-0">
+                <div class="font-bold tx-main truncate">${idx + 1}. ${esc(q.text)}</div>
+                <div class="text-[10.5px] tx-mu">${esc(q.mod.short)} · Soal #${q.qIdx + 1} · ${q.cnt} penilaian${q.low ? ` (${q.low}x nilai 1–2)` : ""}</div>
+              </div>
+              <span class="cell sc-${lvOf(q.avg)} shrink-0">${q.avg.toFixed(2)}</span>
+            </div>`).join("")}
+        </div>
+      </div>` : "";
+
+    body.innerHTML = modHtml + qHtml;
   }
 
   function renderStats(rows) {
@@ -5420,6 +6889,15 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     animateStat("stat-pass", passPct, 0, "%");
     animateStat("stat-outlets", new Set(rows.map(x => (x.r.outlet || "").trim()).filter(Boolean)).size, 0);
     animateStat("stat-crews", new Set(rows.map(x => x.crewKey).filter(Boolean)).size, 0);
+    const avgBar = $("stat-avg-bar");
+    if (avgBar) {
+      avgBar.className = `b-${lvOf(avg)}`;
+      avgBar.style.setProperty("--w", (avg / 5 * 100).toFixed(1) + "%");
+    }
+    const passBar = $("stat-pass-bar");
+    if (passBar) {
+      passBar.style.setProperty("--w", passPct.toFixed(1) + "%");
+    }
   }
 
   function renderTrendChart(rows) {
@@ -5559,9 +7037,113 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
   function renderTable(rows, aggregated) {
     const { list } = aggregated;
 
+    const cntRetrain = list.filter(c => !c.passed).length;
+    const cntIncomplete = list.filter(c => c.n < MODULES.length).length;
+    const cntTcLate = list.filter(c => getTcDayInfo(c.tcDayLatest).isOnTime === false).length;
+    const cntCompletePass = list.filter(c => c.passed && c.n >= MODULES.length).length;
+
+    const triageBar = $("dashboard-triage-bar");
+    if (triageBar) {
+      const chips = [
+        { id: "ALL", label: "Semua Crew", count: list.length },
+        { id: "RETRAIN_CREW", label: "Prioritas Re-Training", count: cntRetrain },
+        { id: "INCOMPLETE", label: "Modul Belum Lengkap", count: cntIncomplete },
+        { id: "TC_LATE", label: "TC Day < 6 (Telat)", count: cntTcLate },
+        { id: "COMPLETE_PASS", label: "Siap Lulus Lengkap", count: cntCompletePass }
+      ];
+      triageBar.innerHTML = chips.map(ch => `
+        <button type="button" onclick="App.setTriageFilter('${ch.id}')" class="triage-chip ${triageFilter === ch.id ? "on" : ""}">
+          <span>${esc(ch.label)}</span>
+          <span class="triage-cnt cp-num">${ch.count}</span>
+        </button>`).join("");
+    }
+
+    let displayList = list.filter(c => {
+      if (triageFilter === "RETRAIN_CREW") return !c.passed;
+      if (triageFilter === "INCOMPLETE") return c.n < MODULES.length;
+      if (triageFilter === "TC_LATE") return getTcDayInfo(c.tcDayLatest).isOnTime === false;
+      if (triageFilter === "COMPLETE_PASS") return c.passed && c.n >= MODULES.length;
+      return true;
+    });
+
+    cachedDisplayCrews = sortCrewDisplayList(displayList);
+    const totalCrewPages = Math.max(1, Math.ceil(cachedDisplayCrews.length / DASHBOARD_PAGE_SIZE));
+    crewPage = Math.max(1, Math.min(crewPage, totalCrewPages));
+
+    cachedSortedHistory = [...rows].sort((a, b) => b.date - a.date || b.i - a.i);
+    const totalHistPages = Math.max(1, Math.ceil(cachedSortedHistory.length / DASHBOARD_PAGE_SIZE));
+    historyPage = Math.max(1, Math.min(historyPage, totalHistPages));
+
+    renderCrewPageDOM();
+    renderHistoryPageDOM();
+  }
+
+  function renderPaginationBar(containerId, totalItems, currentPage, pageSize, onPageFnName, unitLabel) {
+    const container = $(containerId);
+    if (!container) return;
+    const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+    const startIdx = totalItems ? (currentPage - 1) * pageSize + 1 : 0;
+    const endIdx = Math.min(totalItems, currentPage * pageSize);
+
+    let sliderHtml = "";
+    if (totalPages > 1) {
+      let pages = [];
+      if (totalPages <= 120) {
+        for (let p = 1; p <= totalPages; p++) pages.push(p);
+      } else {
+        const set = new Set([1, totalPages]);
+        for (let p = Math.max(1, currentPage - 40); p <= Math.min(totalPages, currentPage + 40); p++) set.add(p);
+        pages = [...set].sort((a, b) => a - b);
+      }
+      sliderHtml = `
+        <div class="pg-controls" aria-label="Navigasi halaman ${esc(unitLabel)}">
+          <button type="button" class="pg-btn" ${currentPage <= 1 ? "disabled" : ""} onclick="App.${onPageFnName}(${currentPage - 1})" aria-label="Halaman sebelumnya">
+            ${svgIcon("chevronLeft", 13)}
+          </button>
+          <div class="pg-rail">
+            ${pages.map(p => `<button type="button" data-pg="${p}" onclick="App.${onPageFnName}(${p})" class="pg-btn ${p === currentPage ? "on" : ""}" aria-label="Halaman ${p}" ${p === currentPage ? 'aria-current="page"' : ""}>${p}</button>`).join("")}
+          </div>
+          <button type="button" class="pg-btn" ${currentPage >= totalPages ? "disabled" : ""} onclick="App.${onPageFnName}(${currentPage + 1})" aria-label="Halaman berikutnya">
+            ${svgIcon("chevronRight", 13)}
+          </button>
+        </div>`;
+    }
+
+    container.innerHTML = `
+      <div class="pg-wrap">
+        <span>Menampilkan <b class="tx-main cp-num">${startIdx}–${endIdx}</b> dari <b class="tx-main cp-num">${totalItems}</b> ${esc(unitLabel)} <span class="tx-mu">· Hal ${currentPage}/${totalPages}</span></span>
+        ${sliderHtml}
+      </div>`;
+
+    if (totalPages > 1) {
+      requestAnimationFrame(() => {
+        const rail = container.querySelector(".pg-rail");
+        const activeBtn = rail?.querySelector(".pg-btn.on");
+        if (rail && activeBtn) {
+          const targetLeft = activeBtn.offsetLeft - (rail.clientWidth / 2) + (activeBtn.offsetWidth / 2);
+          rail.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+        }
+      });
+    }
+  }
+
+  function renderCrewPageDOM() {
+    const mobSortSel = $("mobile-crew-sort");
+    if (mobSortSel) {
+      const key = `${matrixSort.col}:${matrixSort.dir}`;
+      if ([...mobSortSel.options].some(o => o.value === key)) mobSortSel.value = key;
+    }
+
+    const start = (crewPage - 1) * DASHBOARD_PAGE_SIZE;
+    const pageItems = cachedDisplayCrews.slice(start, start + DASHBOARD_PAGE_SIZE);
+    const isDesktop = window.innerWidth >= 768;
+
     const mobCrewEl = $("mobile-crew-cards");
     if (mobCrewEl) {
-      mobCrewEl.innerHTML = list.length ? list.map((c, i) => `
+      if (!isDesktop) {
+        mobCrewEl.innerHTML = pageItems.length ? pageItems.map((c, i) => {
+          const globalIdx = start + i;
+          return `
         <div role="button" tabindex="0" data-crew-key="${esc(c.key)}" onclick="App.openCrewDetail(this.dataset.crewKey)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCrewDetail(this.dataset.crewKey);}" class="p-3.5 rounded-2xl surf-paper border bdr-line hover:bdr-ink active:scale-[0.99] transition cursor-pointer space-y-2.5">
           <div class="flex items-start justify-between gap-2.5">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -5570,7 +7152,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
               </div>
               <div class="min-w-0">
                 <div class="font-extrabold text-sm tx-main flex items-center gap-1.5">
-                  ${i < 3 ? `<span class="rank-pill">#${i + 1}</span>` : ""}
+                  ${globalIdx < 3 && matrixSort.col === "avg" && matrixSort.dir === "desc" && triageFilter === "ALL" ? `<span class="rank-pill rank-${globalIdx + 1}">#${globalIdx + 1}</span>` : ""}
                   <span class="truncate">${esc(c.name)}</span>
                 </div>
                 <div class="text-[11px] tx-mu truncate mt-0.5">${esc(c.outlet || "-")}</div>
@@ -5600,52 +7182,77 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
               </div>`;
             }).join("")}
           </div>
-        </div>`).join("")
+        </div>`;
+        }).join("")
         : `<div class="py-8 text-center tx-mu text-xs flex flex-col items-center gap-2">${svgIcon("inbox", 22, "opacity-50")}<span>Belum ada nilai crew yang sesuai filter.</span></div>`;
+      } else {
+        mobCrewEl.innerHTML = "";
+      }
     }
 
-    $("matrix-head").innerHTML = `<tr>
-      <th rowspan="2" class="th l">Crew / Outlet</th>
-      ${[1, 2].map(v => `<th colspan="${MODULES.filter(m => m.validasi === v).length}" class="th vg">Validasi Ke-${v}</th>`).join("")}
-      <th rowspan="2" class="th">Rata-rata</th>
-      <th rowspan="2" class="th">Status</th>
-    </tr>
-    <tr>${MODULES.map(m => `<th class="th" title="${esc(m.title)}">${esc(m.short)}</th>`).join("")}</tr>`;
+    const headEl = $("matrix-head"), bodyEl = $("matrix-body");
+    if (headEl && bodyEl) {
+      if (isDesktop || mobMatrixVisible) {
+        const sortInd = col => matrixSort.col === col ? (matrixSort.dir === "asc" ? " ▲" : " ▼") : "";
+        const sortCls = col => `th th-sort ${matrixSort.col === col ? "active" : ""}`;
+        headEl.innerHTML = `<tr>
+          <th rowspan="2" onclick="App.setMatrixSort('name')" class="${sortCls("name")} l" title="Urutkan berdasarkan Nama Crew">Crew / Outlet${sortInd("name")}</th>
+          ${[1, 2].map(v => `<th colspan="${MODULES.filter(m => m.validasi === v).length}" class="th vg">Validasi Ke-${v}</th>`).join("")}
+          <th rowspan="2" onclick="App.setMatrixSort('avg')" class="${sortCls("avg")}" title="Urutkan berdasarkan Rata-rata Skor">Rata-rata${sortInd("avg")}</th>
+          <th rowspan="2" onclick="App.setMatrixSort('completion')" class="${sortCls("completion")}" title="Urutkan berdasarkan Kelengkapan Materi">Status${sortInd("completion")}</th>
+        </tr>
+        <tr>${MODULES.map(m => `<th onclick="App.setMatrixSort('mod:${esc(m.id)}')" class="${sortCls(`mod:${m.id}`)}" title="${esc(m.title)} (Klik untuk urutkan)">${esc(m.short)}${sortInd(`mod:${m.id}`)}</th>`).join("")}</tr>`;
 
-    $("matrix-body").innerHTML = list.length ? list.map((c, i) => `
-      <tr data-crew-key="${esc(c.key)}" onclick="App.openCrewDetail(this.dataset.crewKey)" class="tbl-row transition cursor-pointer group" title="Klik untuk membuka Kartu Profil & TC Day ${esc(c.name)}">
-        <td class="px-4 py-3 min-w-[215px]">
-          <div class="font-bold tx-main group-hover:text-[var(--a)] transition flex items-center gap-1.5">
-            ${i < 3 ? `<span class="rank-pill">#${i + 1}</span>` : ""}
-            <span>${esc(c.name)}</span>
-            ${svgIcon("arrowUpRight", 11, "tx-mu group-hover:text-[var(--a)] ml-0.5 shrink-0")}
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-            <span class="text-[11px] tx-mu truncate max-w-[180px]">${esc(c.outlet || "-")}</span>
-            ${c.tcDayLatest ? renderTcDayBadge(c.tcDayLatest) : ""}
-          </div>
-        </td>
-        ${MODULES.map(m => {
-          const s = c.by[m.id];
-          const att = c.attempts[m.id] || 0;
-          return `<td class="px-1.5 py-2 text-center">${s
-            ? `<span class="cell sc-${lvOf(s)}">${s.toFixed(2)}</span>${att > 1 ? `<div class="text-[9px] tx-mu font-semibold">${att}x uji</div>` : ""}`
-            : `<span class="tx-mu opacity-40">–</span>`}</td>`;
-        }).join("")}
-        <td class="px-3 py-2 text-center">
-          <span class="cell big sc-${lvOf(c.avg)}">${c.avg.toFixed(2)}</span>
-          <div class="text-[10px] tx-mu mt-0.5">${c.n}/${MODULES.length} materi</div>
-        </td>
-        <td class="px-3 py-2 text-center whitespace-nowrap">
-          ${c.passed
-            ? `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full badge-ok">${svgIcon("check", 11)}Lulus</span>`
-            : `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full badge-warn">${svgIcon("alert", 11)}Re-Training</span>`}
-        </td>
-      </tr>`).join("")
-      : `<tr><td colspan="${MODULES.length + 3}" class="py-10 text-center tx-mu"><div class="flex flex-col items-center gap-2">${svgIcon("inbox", 24, "opacity-50")}<span>Belum ada nilai crew yang sesuai filter.</span></div></td></tr>`;
+        bodyEl.innerHTML = pageItems.length ? pageItems.map((c, i) => {
+          const globalIdx = start + i;
+          return `
+          <tr data-crew-key="${esc(c.key)}" onclick="App.openCrewDetail(this.dataset.crewKey)" class="tbl-row transition cursor-pointer group" title="Klik untuk membuka Kartu Profil & TC Day ${esc(c.name)}">
+            <td class="px-4 py-3 min-w-[215px]">
+              <div class="flex items-center gap-2.5">
+                <span class="tbl-avatar">${esc(getInitials(c.name))}</span>
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold tx-main group-hover:text-[var(--a)] transition flex items-center gap-1.5">
+                    ${globalIdx < 3 && matrixSort.col === "avg" && matrixSort.dir === "desc" && triageFilter === "ALL" ? `<span class="rank-pill rank-${globalIdx + 1}">#${globalIdx + 1}</span>` : ""}
+                    <span class="truncate">${esc(c.name)}</span>
+                    ${svgIcon("arrowUpRight", 11, "tx-mu group-hover:text-[var(--a)] ml-0.5 shrink-0")}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                    <span class="text-[11px] tx-mu truncate max-w-[180px]">${esc(c.outlet || "-")}</span>
+                    ${c.tcDayLatest ? renderTcDayBadge(c.tcDayLatest) : ""}
+                  </div>
+                </div>
+              </div>
+            </td>
+            ${MODULES.map(m => {
+              const s = c.by[m.id];
+              const att = c.attempts[m.id] || 0;
+              return `<td class="px-1.5 py-2 text-center">${s
+                ? `<span class="cell sc-${lvOf(s)}">${s.toFixed(2)}</span>${att > 1 ? `<div class="text-[9px] tx-mu font-semibold">${att}x uji</div>` : ""}`
+                : `<span class="tx-mu opacity-40">–</span>`}</td>`;
+            }).join("")}
+            <td class="px-3 py-2 text-center">
+              <span class="cell big sc-${lvOf(c.avg)}">${c.avg.toFixed(2)}</span>
+              <div class="text-[10px] tx-mu mt-0.5">${c.n}/${MODULES.length} materi</div>
+            </td>
+            <td class="px-3 py-2 text-center whitespace-nowrap">
+              ${c.passed
+                ? `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full badge-ok">${svgIcon("check", 11)}Lulus</span>`
+                : `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full badge-warn">${svgIcon("alert", 11)}Re-Training</span>`}
+            </td>
+          </tr>`;
+        }).join("")
+        : `<tr><td colspan="${MODULES.length + 3}" class="py-10 text-center tx-mu"><div class="flex flex-col items-center gap-2">${svgIcon("inbox", 24, "opacity-50")}<span>Belum ada nilai crew yang sesuai filter.</span></div></td></tr>`;
+      } else {
+        bodyEl.innerHTML = "";
+      }
+    }
 
-    const sortedHistory = [...rows].sort((a, b) => b.date - a.date || b.i - a.i);
-    const showRows = sortedHistory.slice(0, historyLimit);
+    renderPaginationBar("crew-pagination", cachedDisplayCrews.length, crewPage, DASHBOARD_PAGE_SIZE, "setCrewPage", "crew");
+  }
+
+  function renderHistoryPageDOM() {
+    const start = (historyPage - 1) * DASHBOARD_PAGE_SIZE;
+    const showRows = cachedSortedHistory.slice(start, start + DASHBOARD_PAGE_SIZE);
     $("history-body").innerHTML = showRows.length ? showRows.map(({ r, score, tcDay }) => {
       const ok = score > 0;
       const vInfo = r.validator_name ? `${r.validator_name}${r.validator_role ? ` (${r.validator_role})` : ""}` : "-";
@@ -5668,17 +7275,37 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
       </tr>`;
     }).join("") : `<tr><td colspan="10" class="py-8 text-center tx-mu">Belum ada data yang sesuai filter.</td></tr>`;
 
-    const pg = $("history-pagination");
-    if (pg) {
-      const rem = sortedHistory.length - showRows.length;
-      pg.innerHTML = `<span>Menampilkan <b class="tx-main">${showRows.length}</b> dari <b class="tx-main">${sortedHistory.length}</b> riwayat</span>`
-        + (rem > 0 ? `<button type="button" onclick="App.loadMoreHistory()" class="btn btn-main !py-1.5 !px-3.5 text-xs gap-1.5">${svgIcon("chevronDown", 13)}<span>Muat ${Math.min(50, rem)} Data Lagi (sisa ${rem})</span></button>` : "");
+    renderPaginationBar("history-pagination", cachedSortedHistory.length, historyPage, DASHBOARD_PAGE_SIZE, "setHistoryPage", "riwayat");
+  }
+
+  function setCrewPage(p) {
+    const totalPages = Math.max(1, Math.ceil(cachedDisplayCrews.length / DASHBOARD_PAGE_SIZE));
+    const next = Math.max(1, Math.min(Number(p) || 1, totalPages));
+    if (next === crewPage) return;
+    crewPage = next;
+    renderCrewPageDOM();
+    const card = $("crew-summary-card");
+    if (card) {
+      const top = card.getBoundingClientRect().top;
+      if (top < 64) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function setHistoryPage(p) {
+    const totalPages = Math.max(1, Math.ceil(cachedSortedHistory.length / DASHBOARD_PAGE_SIZE));
+    const next = Math.max(1, Math.min(Number(p) || 1, totalPages));
+    if (next === historyPage) return;
+    historyPage = next;
+    renderHistoryPageDOM();
+    const card = $("history-summary-card");
+    if (card) {
+      const top = card.getBoundingClientRect().top;
+      if (top < 64) card.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
   function loadMoreHistory() {
-    historyLimit += 50;
-    renderAll(true);
+    setHistoryPage(historyPage + 1);
   }
 
   function renderCrewRadarSVG(c) {
@@ -5957,11 +7584,19 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
           ${svgIcon("share", 14)} <span>Bagikan / Kirim WA</span>
         </button>
         <button type="button" data-crew-key="${esc(c.key)}" onclick="App.copyCrewProfileText(this.dataset.crewKey)"
-          class="btn btn-main !py-2 !px-4 text-xs sm:text-sm gap-1.5 sm:flex-initial">
+          class="btn btn-main !py-2 !px-3.5 text-xs sm:text-sm gap-1.5 sm:flex-initial">
           ${svgIcon("copy", 14)} <span>Salin Teks</span>
         </button>
+        <button type="button" data-crew-key="${esc(c.key)}" onclick="App.downloadCrewProfilePNG(this.dataset.crewKey)"
+          class="btn btn-soft !py-2 !px-3.5 text-xs sm:text-sm gap-1.5 sm:flex-initial">
+          ${svgIcon("image", 14)} <span>Gambar PNG</span>
+        </button>
+        <button type="button" onclick="App.printCrewProfile()"
+          class="btn btn-soft !py-2 !px-3.5 text-xs sm:text-sm gap-1.5 sm:flex-initial">
+          ${svgIcon("print", 14)} <span>PDF / Cetak</span>
+        </button>
         <button type="button" onclick="App.closeModal('crew-detail-modal')"
-          class="btn btn-soft !py-2 !px-5 text-xs sm:text-sm sm:flex-initial">
+          class="btn btn-soft col-span-2 sm:col-span-1 !py-2 !px-5 text-xs sm:text-sm sm:flex-initial">
           Tutup
         </button>
       </div>`;
@@ -5976,6 +7611,282 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
         if (arc) arc.style.strokeDashoffset = targetOffset;
       }));
     }
+  }
+
+  function printCrewProfile() {
+    document.body.dataset.printTarget = "crew";
+    window.print();
+  }
+
+  function downloadCrewProfilePNG(crewKey) {
+    const c = lastAggMap[crewKey];
+    if (!c) return;
+    const W = 1080, H = 1280;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) { showToast("Browser tidak mendukung ekspor PNG.", "err"); return; }
+
+    const LV_HEX = ["#D91E18", "#F36515", "#D98A00", "#2563EB", "#0B9B49"];
+    const lvIdx = lvOf(c.avg) - 1;
+    const lvColor = LV_HEX[lvIdx] || "#D91E18";
+    const rr = (x, y, w, h, r) => {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    };
+
+    // Paper Background
+    ctx.fillStyle = "#F5F4F0";
+    ctx.fillRect(0, 0, W, H);
+
+    // Outer Card
+    rr(36, 36, W - 72, H - 72, 28);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#DEDAD2";
+    ctx.stroke();
+
+    // Brand Ribbon
+    const ribY = 36, ribW = W - 72;
+    ctx.save();
+    rr(36, 36, ribW, 12, [28, 28, 0, 0]);
+    ctx.clip();
+    ctx.fillStyle = "#D91E18"; ctx.fillRect(36, ribY, ribW * 0.42, 12);
+    ctx.fillStyle = "#F36515"; ctx.fillRect(36 + ribW * 0.42, ribY, ribW * 0.30, 12);
+    ctx.fillStyle = "#FAC400"; ctx.fillRect(36 + ribW * 0.72, ribY, ribW * 0.12, 12);
+    ctx.fillStyle = "#0B9B49"; ctx.fillRect(36 + ribW * 0.84, ribY, ribW * 0.16, 12);
+    ctx.restore();
+
+    // Header Band
+    rr(68, 74, 88, 88, 20);
+    ctx.fillStyle = "#D91E18";
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "800 32px 'Plus Jakarta Sans', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(getInitials(c.name), 112, 118);
+
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#D91E18";
+    ctx.font = "800 16px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("KARTU PROFIL EVALUASI CREW GO — GEPREKIN AJA", 176, 98);
+
+    ctx.fillStyle = "#14171F";
+    ctx.font = "800 36px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(String(c.name || "").slice(0, 32), 176, 136);
+
+    ctx.fillStyle = "#5A6272";
+    ctx.font = "600 18px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(`${c.outlet || "-"}  •  ${c.email || "-"}`, 176, 166);
+
+    // TC Day Strip
+    const tcInfo = getTcDayInfo(c.tcDayLatest);
+    const tcBg = tcInfo.isOnTime === true ? "#EAF9F0" : tcInfo.isOnTime === false ? "#FDECEC" : "#EFECE6";
+    const tcBorder = tcInfo.isOnTime === true ? "#0B9B49" : tcInfo.isOnTime === false ? "#D91E18" : "#DEDAD2";
+    rr(68, 192, W - 136, 62, 16);
+    ctx.fillStyle = tcBg;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = tcBorder;
+    ctx.stroke();
+
+    ctx.fillStyle = "#14171F";
+    ctx.font = "800 20px 'Plus Jakarta Sans', sans-serif";
+    const tcText = tcInfo.hasValue ? `Gabung: ${tcInfo.display}${tcInfo.statusLabel ? ` (${tcInfo.statusLabel})` : ""}` : "Gabung TC Day: Belum tercatat";
+    ctx.fillText(tcText, 92, 230);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#5A6272";
+    ctx.font = "700 17px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(`Update: ${c.lastDate || getTodayLocalISO()}`, W - 92, 229);
+    ctx.textAlign = "left";
+
+    // Scorecard Box
+    rr(68, 278, W - 136, 290, 22);
+    ctx.fillStyle = "#FAF9F6";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#DEDAD2";
+    ctx.stroke();
+
+    // Semicircle Gauge
+    const gCx = 210, gCy = 445, gR = 104;
+    ctx.beginPath();
+    ctx.arc(gCx, gCy, gR, Math.PI, 0, false);
+    ctx.lineWidth = 20;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#DEDAD2";
+    ctx.stroke();
+
+    const ratio = Math.max(0, Math.min(1, c.avg / 5));
+    if (ratio > 0) {
+      ctx.beginPath();
+      ctx.arc(gCx, gCy, gR, Math.PI, Math.PI + Math.PI * ratio, false);
+      ctx.lineWidth = 20;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = lvColor;
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#14171F";
+    ctx.textAlign = "center";
+    ctx.font = "800 50px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(c.avg.toFixed(2), gCx, gCy - 12);
+    ctx.fillStyle = "#5A6272";
+    ctx.font = "700 18px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("dari 5.00", gCx, gCy + 18);
+
+    // Predikat & Stamp
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#5A6272";
+    ctx.font = "800 15px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("PREDIKAT KOMPETENSI", 365, 338);
+    ctx.fillStyle = "#14171F";
+    ctx.font = "800 28px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(getPredikat(c.avg), 365, 374);
+
+    rr(365, 396, 260, 44, 10);
+    ctx.fillStyle = c.passed ? "#EAF9F0" : "#FEF3C7";
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = c.passed ? "#0B9B49" : "#C96A04";
+    ctx.stroke();
+    ctx.fillStyle = c.passed ? "#0B9B49" : "#C96A04";
+    ctx.font = "800 17px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(c.passed ? "LULUS KKM >= 3.50" : "RE-TRAINING < 3.50", 384, 424);
+
+    ctx.fillStyle = "#5A6272";
+    ctx.font = "700 18px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(`Kelengkapan: ${c.n}/${MODULES.length} materi  •  Total Uji: ${c.history.length}x`, 365, 480);
+
+    // Radar Chart on Right
+    const rCx = 845, rCy = 425, rRad = 96;
+    const N = MODULES.length;
+    if (N >= 3) {
+      const rPt = (idx, r) => {
+        const a = -Math.PI / 2 + (idx * 2 * Math.PI) / N;
+        return [rCx + rRad * r * Math.cos(a), rCy + rRad * r * Math.sin(a)];
+      };
+      [0.25, 0.5, 0.75, 1].forEach(ring => {
+        ctx.beginPath();
+        MODULES.forEach((_, i) => {
+          const [px, py] = rPt(i, ring);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#DEDAD2";
+        ctx.stroke();
+      });
+      // KKM polygon
+      ctx.save();
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      MODULES.forEach((_, i) => {
+        const [px, py] = rPt(i, PASSING_SCORE / 5);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.closePath();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#0B9B49";
+      ctx.stroke();
+      ctx.restore();
+      // Score polygon
+      ctx.beginPath();
+      MODULES.forEach((m, i) => {
+        const s = c.by[m.id] != null ? Math.max(0, Math.min(5, c.by[m.id])) : 0;
+        const [px, py] = rPt(i, s / 5);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "rgba(217, 30, 24, 0.22)";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#D91E18";
+      ctx.stroke();
+
+      ctx.fillStyle = "#5A6272";
+      ctx.font = "700 13px 'Plus Jakarta Sans', sans-serif";
+      MODULES.forEach((m, i) => {
+        const [lx, ly] = rPt(i, 1.24);
+        ctx.textAlign = Math.abs(lx - rCx) < 10 ? "center" : lx > rCx ? "left" : "right";
+        ctx.fillText(m.short.replace(/^SOP\s+/i, "").slice(0, 11), lx, ly + 4);
+      });
+      ctx.textAlign = "left";
+    }
+
+    // Module Cards Grid (2 columns)
+    ctx.fillStyle = "#5A6272";
+    ctx.font = "800 16px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("CAPAIAN PER MATERI", 68, 610);
+
+    const cardW = (W - 136 - 24) / 2;
+    const cardH = 148;
+    MODULES.slice(0, 6).forEach((m, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const x = 68 + col * (cardW + 24);
+      const y = 632 + row * (cardH + 18);
+      const s = c.by[m.id];
+      const hasS = s != null;
+      const mCol = hasS ? LV_HEX[lvOf(s) - 1] : "#98A2B6";
+
+      rr(x, y, cardW, cardH, 18);
+      ctx.fillStyle = hasS ? "#FFFFFF" : "#F5F4F0";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#DEDAD2";
+      ctx.stroke();
+
+      ctx.fillStyle = "#14171F";
+      ctx.font = "800 20px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(m.short, x + 22, y + 38);
+
+      ctx.fillStyle = "#5A6272";
+      ctx.font = "600 15px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`Validasi Ke-${m.validasi}`, x + 22, y + 62);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = mCol;
+      ctx.font = "800 26px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(hasS ? s.toFixed(2) : "Belum", x + cardW - 22, y + 44);
+      ctx.textAlign = "left";
+
+      // Bar
+      rr(x + 22, y + 82, cardW - 44, 12, 6);
+      ctx.fillStyle = "#EFECE6";
+      ctx.fill();
+      if (hasS) {
+        rr(x + 22, y + 82, Math.max(12, (cardW - 44) * (s / 5)), 12, 6);
+        ctx.fillStyle = mCol;
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "#5A6272";
+      ctx.font = "700 15px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(hasS ? getPredikat(s) : "Menunggu validasi", x + 22, y + 122);
+    });
+
+    // Footer
+    ctx.fillStyle = "#5A6272";
+    ctx.textAlign = "center";
+    ctx.font = "600 15px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText("PT Olah Kuliner Nusantara · Geprekin Aja Validasi Crew GO", W / 2, H - 62);
+
+    canvas.toBlob(blob => {
+      if (!blob) { showToast("Gagal membuat gambar PNG.", "err"); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const slug = String(c.name || "crew").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      a.href = url;
+      a.download = `rapor-crew-${slug || "geprekin"}-${getTodayLocalISO()}.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Gambar Rapor PNG berhasil diunduh!", "ok");
+    }, "image/png");
   }
 
   function buildCrewProfileText(crewKey) {
@@ -6263,10 +8174,12 @@ ${modLines}`;
       }
       if (Array.isArray(d.outlets) && d.outlets.length) {
         OUTLETS = d.outlets;
+        rebuildOutletsIndex();
         try { localStorage.setItem(STORAGE_KEYS.outlets, JSON.stringify(OUTLETS)); } catch (e) {}
         changed = true;
       }
       if (changed) {
+        if (recs.length) rebuildRecordsIndex();
         renderSidebar();
         refreshModuleFilterOptions();
         if (activeView === "form") renderModule(cur);
@@ -6291,6 +8204,7 @@ ${modLines}`;
 
   function saveOutletsStore() {
     if (!isAdminAuthenticated()) return;
+    rebuildOutletsIndex();
     try { localStorage.setItem(STORAGE_KEYS.outlets, JSON.stringify(OUTLETS)); } catch (e) {}
     const hc = $("hero-chips");
     if (activeView === "admin" && hc) {
@@ -6572,6 +8486,7 @@ ${modLines}`;
     if (!isAdminAuthenticated()) return;
     if (!(await askConfirm("Reset Default", "Kembalikan semua soal dan daftar outlet ke data bawaan awal?"))) return;
     OUTLETS = cloneData(DEFAULT_OUTLETS);
+    rebuildOutletsIndex();
     MODULES = cloneData(DEFAULT_MODULES);
     try { localStorage.removeItem(STORAGE_KEYS.outlets); localStorage.removeItem(STORAGE_KEYS.modules); } catch (e) {}
     markAdminDirty(false);
@@ -6605,6 +8520,7 @@ ${modLines}`;
       { group: "Aksi Cepat", label: "Ganti Tema (Terang / Gelap)", sub: "Toggle Light & Carbon Dark Mode", ic: document.documentElement.dataset.theme === "dark" ? "sun" : "moon", run: () => toggleTheme() },
       { group: "Aksi Cepat", label: autoNextEnabled ? "Matikan Auto-Gulir Soal" : "Aktifkan Auto-Gulir Soal", sub: "Otomatis pindah ke soal kosong berikutnya", ic: "bolt", run: () => toggleAutoNext() },
       { group: "Aksi Cepat", label: "Buka Panduan Rubrik Skala 1–5", sub: "Kriteria Pemula hingga Ahli", ic: "info", run: () => openModal("level-modal") },
+      { group: "Aksi Cepat", label: "Kelola Antrean Offline", sub: `${loadQueue().length} data tertunda di perangkat`, ic: "cloudUp", run: () => openOfflineQueueModal() },
       { group: "Aksi Cepat", label: "Panel Admin", sub: isAdminAuthenticated() ? "Kelola soal & outlet" : "Login admin", ic: "shield", run: () => handleAdminNavClick() }
     );
     if (activeView === "form") {
@@ -6729,6 +8645,14 @@ ${modLines}`;
     onOutletComboKeydown,
     pickOutletByIndex,
     clearOutletSelection,
+    openCrewCombo,
+    closeCrewCombo,
+    onCrewComboInput,
+    onCrewComboKeydown,
+    pickKnownCrew,
+    startNewCrewSession,
+    startNewCrewFromResult,
+    continueNextModuleFromResult,
     onTcDayInput,
     onTcDayKeydown,
     pickTcDayPreset,
@@ -6740,15 +8664,30 @@ ${modLines}`;
     jumpToNextUnanswered,
     resetCurrentForm,
     handleFormSubmit,
+    triggerFormSubmit,
     copyResultText,
     shareResultWA,
     printReceipt,
+    printCrewProfile,
+    downloadCrewProfilePNG,
     copyCrewProfileText,
     shareCrewProfileWA,
+    openOfflineQueueModal,
+    copyQueuedItemWA,
+    retrySingleQueueItem,
+    deleteQueueItem,
+    exportOfflineQueueJSON,
     syncOfflineQueue,
     fetchDashboardData,
     onFilterChange,
+    resetDashboardFilters,
+    setTriageFilter,
+    setMatrixSort,
+    onMobileSortChange,
+    filterByModuleJump,
     toggleMobileMatrix,
+    setCrewPage,
+    setHistoryPage,
     loadMoreHistory,
     openCrewDetail,
     exportCSV,
@@ -6776,13 +8715,6 @@ ${modLines}`;
   /* ==================== INIT ==================== */
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
-    const GH_ASSET_BASE = "https://rfflprdts001.github.io/VALIDASI-CREWW/";
-    const favProbe = new Image();
-    favProbe.onerror = () => {
-      const fav = $("app-favicon");
-      if (fav) fav.href = `${GH_ASSET_BASE}pt-olah-kuliner-nusantara-geprekin.png`;
-    };
-    favProbe.src = "pt-olah-kuliner-nusantara-geprekin.png";
 
     $("level-guide").innerHTML = LEVELS.map(L => `<li class="flex items-center gap-1.5"><span style="color:${L.c}" class="inline-flex">${svgIcon(L.ic, 12)}</span><b style="color:${L.c}">${L.n}:</b> <span>${esc(L.t)}</span></li>`).join("");
     $("level-list").innerHTML = LEVELS.map(L => `<div class="p-3 rounded-xl surf-soft border-l-4" style="border-color:${L.c}"><strong class="inline-flex items-center gap-1.5" style="color:${L.c}">${svgIcon(L.ic, 14)}<span>Level ${L.n} — ${esc(L.t)}</span></strong><p class="mt-0.5 text-xs tx-mu">${esc(L.d)}</p></div>`).join("");
@@ -6790,14 +8722,50 @@ ${modLines}`;
     const heroEl = $("hero-banner"), ctxBar = $("sticky-ctx-bar");
     if (heroEl && ctxBar && typeof IntersectionObserver === "function") {
       new IntersectionObserver(entries => {
-        ctxBar.classList.toggle("show", !entries[0].isIntersecting);
+        const show = !entries[0].isIntersecting;
+        ctxBar.classList.toggle("show", show);
+        if (show) updateStickyContext();
       }, { threshold: 0.05 }).observe(heroEl);
+    }
+
+    window.addEventListener("pagehide", flushStorageWrites);
+    const scrollBar = $("scroll-progress"), toTopBtn = $("back-to-top");
+    let scrollTick = false;
+    window.addEventListener("scroll", () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+        if (scrollBar) scrollBar.style.transform = `scaleX(${p.toFixed(3)})`;
+        if (toTopBtn) toTopBtn.classList.toggle("show", scrollY > 480);
+        scrollTick = false;
+      });
+    }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") flushStorageWrites();
+    });
+    const mdMq = window.matchMedia("(min-width: 768px)");
+    const onMdChange = () => { if (activeView === "dashboard") renderCrewPageDOM(); };
+    if (typeof mdMq.addEventListener === "function") mdMq.addEventListener("change", onMdChange);
+    else if (typeof mdMq.addListener === "function") mdMq.addListener(onMdChange);
+
+    const submitEl = $("submit-btn");
+    if (submitEl && typeof IntersectionObserver === "function") {
+      new IntersectionObserver(entries => {
+        submitBtnInView = entries[0].isIntersecting;
+        calculateLiveScore();
+      }, { threshold: 0.1 }).observe(submitEl);
     }
 
     document.addEventListener("pointerdown", ev => {
       const dd = $("outlet-dropdown");
       if (dd && !dd.classList.contains("hidden") && !ev.target.closest("#outlet-combobox")) {
         closeOutletCombo();
+      }
+      const cdd = $("crew-dropdown");
+      if (cdd && !cdd.classList.contains("hidden") && !ev.target.closest("#crew-combobox")) {
+        closeCrewCombo();
       }
     });
 
@@ -6810,17 +8778,38 @@ ${modLines}`;
         return;
       }
 
+      if (ev.key === "Tab") {
+        const openModals = ALL_MODAL_IDS.map(id => $(id)).filter(m => m && !m.classList.contains("hidden"));
+        if (openModals.length) {
+          const topModal = openModals[openModals.length - 1];
+          const focusables = getModalFocusables(topModal);
+          if (focusables.length) {
+            const first = focusables[0], last = focusables[focusables.length - 1];
+            if (ev.shiftKey && (document.activeElement === first || !topModal.contains(document.activeElement))) {
+              ev.preventDefault();
+              last.focus();
+            } else if (!ev.shiftKey && (document.activeElement === last || !topModal.contains(document.activeElement))) {
+              ev.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      }
+
       if (ev.key === "Escape") {
         const dd = $("outlet-dropdown");
         if (dd && !dd.classList.contains("hidden")) { closeOutletCombo(); return; }
+        const cdd = $("crew-dropdown");
+        if (cdd && !cdd.classList.contains("hidden")) { closeCrewCombo(); return; }
         const cm = $("cmd-modal");
         if (cm && !cm.classList.contains("hidden")) { closeCommandPalette(); return; }
         const cfm = $("confirm-modal");
         if (cfm && !cfm.classList.contains("hidden")) { $("confirm-cancel-btn")?.click(); return; }
         let closedModal = false;
-        ["module-sheet-modal", "level-modal", "result-modal", "crew-detail-modal", "admin-login-modal"].forEach(id => {
+        ALL_MODAL_IDS.forEach(id => {
+          if (id === "confirm-modal" || id === "cmd-modal") return;
           const m = $(id);
-          if (m && !m.classList.contains("hidden")) { m.classList.add("hidden"); closedModal = true; }
+          if (m && !m.classList.contains("hidden")) { closeModal(id); closedModal = true; }
         });
         if (!closedModal && innerWidth < 1024 && !$("sidebar")?.classList.contains("-translate-x-full")) {
           closeSide();
@@ -6830,10 +8819,10 @@ ${modLines}`;
 
       // Keyboard-First Rapid Scoring (1-5, ArrowUp/Down, J/K)
       if (activeView !== "form") return;
-      const anyModalOpen = ["module-sheet-modal", "level-modal", "result-modal", "crew-detail-modal", "admin-login-modal", "confirm-modal", "cmd-modal"]
-        .some(id => !$(id)?.classList.contains("hidden"));
+      const anyModalOpen = ALL_MODAL_IDS.some(id => !$(id)?.classList.contains("hidden"));
       if (anyModalOpen) return;
       if (!$("outlet-dropdown")?.classList.contains("hidden")) return;
+      if (!$("crew-dropdown")?.classList.contains("hidden")) return;
 
       const ae = document.activeElement;
       const tag = ae?.tagName || "";
@@ -6873,8 +8862,12 @@ ${modLines}`;
       }
     });
 
-    window.addEventListener("online", () => syncOfflineQueue(false));
+    window.addEventListener("online", () => { updateNetworkStatusUI(); syncOfflineQueue(false); });
+    window.addEventListener("offline", updateNetworkStatusUI);
+    updateNetworkStatusUI();
     updateOfflineQueueUI();
+    initMobileSheetSwipe();
+    initPWAManifest();
 
     refreshModuleFilterOptions();
     populateMonthFilter();
