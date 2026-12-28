@@ -5998,9 +5998,18 @@ select.inp option {
   }
 
   /* ==================== PENGIRIMAN DATA NYATA & ANTREAN OFFLINE ==================== */
+  const FETCH_TIMEOUT_MS = 20000;
+  async function fetchWithTimeout(url, opts = {}, ms = FETCH_TIMEOUT_MS) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try { return await fetch(url, { ...opts, signal: ctrl.signal }); }
+    finally { clearTimeout(timer); }
+  }
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
   async function postToSheetVerified(payload) {
     ensurePayloadTcDay(payload);
-    const res = await fetch(APPS_SCRIPT_URL, {
+    const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
@@ -6014,7 +6023,10 @@ select.inp option {
     let json = null;
     try { json = JSON.parse(text); } catch (_) { return true; }
     if (json && json.status === "error") {
-      throw new Error(json.message || "Apps Script menolak penyimpanan");
+      const e = new Error(json.message || "Apps Script menolak penyimpanan");
+      // Pesan "sibuk" bersifat sementara; selain itu data ditolak server (validasi)
+      e.serverRejected = !/sibuk|busy|too many|terlalu banyak/i.test(e.message);
+      throw e;
     }
     return true;
   }
@@ -6033,38 +6045,77 @@ select.inp option {
     }
   }
 
+  let queueRetryTimer = null;
+  let queueRetryAttempt = 0;
+  const MAX_ITEM_FAILS = 8;
+
+  function scheduleQueueRetry() {
+    if (queueRetryTimer) return;
+    const eligible = loadQueue().some(it => (it.fails || 0) < MAX_ITEM_FAILS);
+    if (!eligible) return;
+    // Exponential backoff + jitter: ~5s, 10s, 20s ... maksimal 5 menit
+    const base = Math.min(5 * 60 * 1000, 5000 * Math.pow(2, queueRetryAttempt));
+    const delay = base / 2 + Math.random() * (base / 2);
+    queueRetryAttempt++;
+    queueRetryTimer = setTimeout(() => { queueRetryTimer = null; syncOfflineQueue(false); }, delay);
+  }
+
   async function syncOfflineQueue(manual = false) {
-      if (isSyncingQueue) return;
-    const q = loadQueue();
-    if (!q.length) {
+    if (isSyncingQueue) return;
+    if (!manual && !navigator.onLine) return;
+    const snapshot = loadQueue().slice();
+    if (!snapshot.length) {
       if (manual) showToast("Tidak ada antrean tertunda.", "info");
       return;
     }
     isSyncingQueue = true;
+    if (queueRetryTimer) { clearTimeout(queueRetryTimer); queueRetryTimer = null; }
     const ic = $("offline-queue-icon");
     if (ic) ic.innerHTML = svgIcon("spinner", 14, "animate-spin");
 
-    const remaining = [];
-    let sent = 0;
-    for (const item of q) {
+    // Jitter awal agar banyak perangkat yang online bersamaan tidak menyerbu server
+    if (!manual) await sleep(Math.random() * 3000);
+
+    const sentIds = new Set();
+    const failUpdates = new Map();
+    let networkDown = false;
+    for (let i = 0; i < snapshot.length; i++) {
+      const item = snapshot[i];
+      if (networkDown) break;
+      if (!manual && (item.fails || 0) >= MAX_ITEM_FAILS) continue;
       try {
         await postToSheetVerified(item.payload);
-        sent++;
+        sentIds.add(item.id);
       } catch (err) {
-        remaining.push(item);
+        if (err && err.serverRejected) {
+          failUpdates.set(item.id, { fails: (item.fails || 0) + 1, lastError: String(err.message || "").slice(0, 200) });
+        } else {
+          networkDown = true;   // gangguan jaringan/server sibuk: hentikan, coba lagi nanti
+        }
       }
+      if (!networkDown && i < snapshot.length - 1) await sleep(300);
     }
+
+    // Baca ulang antrean terbaru agar data yang baru masuk saat sinkron tidak hilang
+    const remaining = loadQueue()
+      .filter(it => !sentIds.has(it.id))
+      .map(it => failUpdates.has(it.id) ? { ...it, ...failUpdates.get(it.id) } : it);
     saveQueue(remaining);
     isSyncingQueue = false;
     if (ic) ic.innerHTML = svgIcon("cloudUp", 14);
 
+    const sent = sentIds.size;
     if (sent > 0) {
+      queueRetryAttempt = 0;
       lastDashboardFetchAt = 0;
       showToast(`${sent} data antrean offline berhasil terkirim ke Google Sheet!`, "ok");
       setTimeout(() => fetchDashboardData(false), 1000);
     }
-    if (remaining.length > 0 && manual) {
-      showToast(`${remaining.length} data masih tertunda. Cek sinyal internet Anda.`, "err");
+    if (remaining.length > 0) {
+      if (manual) showToast(`${remaining.length} data masih tertunda. Cek sinyal internet Anda.`, "err");
+      scheduleQueueRetry();
+    } else {
+      queueRetryAttempt = 0;
     }
   }
 
@@ -6561,32 +6612,47 @@ ${sc.length ? `--------------------------------------\nRincian Nilai:\n${sc.map(
     knownCrewsCache = null;
   }
 
+  let dashboardFetchInFlight = null;
   async function fetchDashboardData(spin) {
-    const st = $("dashboard-status"), ic = $("refresh-icon");
-    if (spin && ic) ic.classList.add("animate-spin");
-    if (st) st.textContent = "Sinkronisasi...";
-    if (activeView === "dashboard" && !recs.length) renderDashboardSkeleton();
-
-    try {
-      const res = await fetch(`${APPS_SCRIPT_URL}?action=list&t=${Date.now()}`);
-      const d = await res.json();
-      if (d && d.status === "success" && Array.isArray(d.records)) {
-        recs = d.records;
-        lastDashboardFetchAt = Date.now();
-        rebuildRecordsIndex();
-        populateMonthFilter();
-        populateOutletAndValidatorFilters();
-        if (activeView === "dashboard") { renderAll(true); updateStickyContext(); }
-        else if (activeView === "form") { updateModuleProgressBadges(cur); }
-        if (st) st.textContent = `${recs.length} data tersinkron`;
-      } else if (st) {
-        st.textContent = d?.message || "Tidak ada data.";
-      }
-    } catch (err) {
-      if (st) st.textContent = "Gagal memuat (cek koneksi / deploy Apps Script)";
-    } finally {
-      if (ic) ic.classList.remove("animate-spin");
+    if (dashboardFetchInFlight) return dashboardFetchInFlight;
+    if (spin && recs.length && Date.now() - lastDashboardFetchAt < 5000) {
+      const st0 = $("dashboard-status");
+      if (st0) st0.textContent = `${recs.length} data tersinkron`;
+      return;
     }
+    dashboardFetchInFlight = (async () => {
+      const st = $("dashboard-status"), ic = $("refresh-icon");
+      if (spin && ic) ic.classList.add("animate-spin");
+      if (st) st.textContent = "Sinkronisasi...";
+      if (activeView === "dashboard" && !recs.length) renderDashboardSkeleton();
+
+      try {
+        const res = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=list&t=${Date.now()}`, {}, 45000);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const d = await res.json();
+        if (d && d.status === "success" && Array.isArray(d.records)) {
+          recs = d.records;
+          lastDashboardFetchAt = Date.now();
+          rebuildRecordsIndex();
+          populateMonthFilter();
+          populateOutletAndValidatorFilters();
+          if (activeView === "dashboard") { renderAll(true); updateStickyContext(); }
+          else if (activeView === "form") { updateModuleProgressBadges(cur); }
+          if (st) st.textContent = `${recs.length} data tersinkron`;
+        } else if (st) {
+          st.textContent = d?.message || "Tidak ada data.";
+        }
+      } catch (err) {
+        // Data lama tetap ditampilkan bila sudah ada
+        if (st) st.textContent = recs.length
+          ? `${recs.length} data (gagal menyegarkan, koneksi lambat)`
+          : "Gagal memuat (cek koneksi / deploy Apps Script)";
+      } finally {
+        if (ic) ic.classList.remove("animate-spin");
+      }
+    })();
+    try { return await dashboardFetchInFlight; }
+    finally { dashboardFetchInFlight = null; }
   }
 
   function renderDashboardSkeleton() {
@@ -8015,17 +8081,17 @@ ${modLines}`;
     btn.disabled = true;
     btn.innerHTML = `${svgIcon("spinner", 14, "animate-spin mr-1.5")}Memverifikasi...`;
     try {
-      const res = await fetch(APPS_SCRIPT_URL, {
+      const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ action: "login", username: u, password: p })
       });
       const d = await res.json();
-      if (d && d.status === "success") {
+      if (d && d.status === "success" && d.admin_token) {
         adminSession = {
           active: true,
           username: d.username || u,
-          token: d.admin_token || `sess_${Date.now()}_${Math.random().toString(36).slice(2)}`,
+          token: d.admin_token,
           expiresAt: Date.now() + ADMIN_SESSION_TTL_MS
         };
         closeAdminLogin();
@@ -8033,7 +8099,7 @@ ${modLines}`;
         openAdminPanel();
         showToast(`Selamat datang, ${adminSession.username}!`, "ok");
       } else {
-        err.textContent = d?.message || "Username atau password admin tidak valid.";
+        err.textContent = (d && d.status === "success") ? "Server belum diperbarui: token sesi tidak diterima." : (d?.message || "Username atau password admin tidak valid.");
         err.classList.remove("hidden");
       }
     } catch (ex) {
@@ -8145,7 +8211,7 @@ ${modLines}`;
       return false;
     }
     try {
-      const res = await fetch(APPS_SCRIPT_URL, {
+      const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
@@ -8163,7 +8229,7 @@ ${modLines}`;
 
   async function syncConfigFromSheet() {
     try {
-      const res = await fetch(`${APPS_SCRIPT_URL}?action=config&t=${Date.now()}`);
+      const res = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=config&t=${Date.now()}`);
       const d = await res.json();
       if (!d || d.status !== "success") return;
       let changed = false;
@@ -8392,7 +8458,7 @@ ${modLines}`;
     btn.disabled = true;
     btn.innerHTML = `${svgIcon("spinner", 14, "animate-spin")}<span>Menyimpan...</span>`;
     try {
-      const res = await fetch(APPS_SCRIPT_URL, {
+      const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
