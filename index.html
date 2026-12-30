@@ -4089,10 +4089,8 @@ select.inp option {
       return raw ? (JSON.parse(raw) || {}) : {};
     } catch (e) { return {}; }
   }
-  function loadQueue() {
   function loadStoredJsonArray(key) {
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.offlineQueue);
       const raw = localStorage.getItem(key);
       const parsed = raw ? JSON.parse(raw) : [];
       return Array.isArray(parsed) ? parsed : [];
@@ -4237,8 +4235,6 @@ select.inp option {
       r["Kandidat tersebut TC Day Keberapa?"] ?? r["TC Day"] ?? r["tc day"] ?? ""
     );
     if (fromSheet) return fromSheet;
-    const fromFloor = extractTcDayFromFloor(r.training_floor);
-    if (fromFloor) return fromFloor;
     return lookupTcDayLocalCache(crewKey, mid, r.training_date);
   }
 
@@ -4675,8 +4671,11 @@ select.inp option {
     if (activeView === "home") renderHomeView();
   }
 
-  const getDrafts = () => loadObj(STORAGE_KEYS.draft);
   const getDrafts = () => draftsMem;
+  let lastFocusedEl = null;
+  let recsDoneIndex = new Map();
+  let outletComboTimer = null, crewComboTimer = null;
+  let crewComboMatches = [], crewComboHighlightIdx = -1;
 
   function saveAnswerDraft(modId, qIdx, val) {
     const d = getDrafts();
@@ -5183,14 +5182,10 @@ select.inp option {
     });
   }
 
-  function updateBottomDock() {
-    $("mob-tab-form")?.classList.toggle("on", activeView === "form");
-    $("mob-tab-dashboard")?.classList.toggle("on", activeView === "dashboard");
-    $("mob-tab-more")?.classList.toggle("on", activeView === "admin");
-  }
 
   function renderSidebar() {
     const drafts = getDrafts();
+    const doneMap = getActiveCrewDoneMap();
     let h = `<button type="button" onclick="App.openHome()" class="nav ${activeView === "home" ? "on" : ""}"><span class="nav-ic">${svgIcon("home", 15)}</span><span>Beranda Modul<small>Pilih materi &amp; progres</small></span></button>`;
     h += `<button type="button" onclick="App.openDashboard()" class="nav ${activeView === "dashboard" ? "on" : ""}"><span class="nav-ic">${svgIcon("dashboard", 15)}</span><span>Dashboard<small>Analitik, tren &amp; profil crew</small></span></button>`;
     [1, 2].forEach(v => {
@@ -5315,9 +5310,6 @@ select.inp option {
     const rawQ = inp.value.trim().toLowerCase();
     if (clr) clr.classList.toggle("hidden", !rawQ && !hid?.value);
     const tokens = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
-    const matched = tokens.length
-      ? OUTLETS.filter(o => { const low = o.toLowerCase(); return tokens.every(t => low.includes(t)); })
-      : OUTLETS;
     let matched;
     if (tokens.length) {
       matched = [];
@@ -5955,6 +5947,8 @@ select.inp option {
 
   /* ==================== PENGIRIMAN DATA NYATA & ANTREAN OFFLINE ==================== */
   const FETCH_TIMEOUT_MS = 25000;
+  function triggerFormSubmit() { $("validation-form")?.requestSubmit(); }
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
   async function fetchWithTimeout(url, opts = {}, ms = FETCH_TIMEOUT_MS) {
     if (typeof AbortController !== "function") return fetch(url, opts);
     const ctrl = new AbortController();
@@ -5964,7 +5958,6 @@ select.inp option {
   }
 
   async function postToSheetVerified(payload) {
-    const res = await fetch(APPS_SCRIPT_URL, {
     const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -5979,7 +5972,6 @@ select.inp option {
     let json = null;
     try { json = JSON.parse(text); } catch (_) { return true; }
     if (json && json.status === "error") {
-      throw new Error(json.message || "Apps Script menolak penyimpanan");
       const e = new Error(json.message || "Apps Script menolak penyimpanan");
       // Pesan "sibuk" bersifat sementara; selain itu data ditolak server (validasi)
       e.serverRejected = !/sibuk|busy|too many|terlalu banyak/i.test(e.message);
@@ -6019,8 +6011,6 @@ select.inp option {
 
   async function syncOfflineQueue(manual = false) {
     if (isSyncingQueue) return;
-    const q = loadQueue();
-    if (!q.length) {
     if (!manual && !navigator.onLine) return;
     const snapshot = loadQueue().slice();
     if (!snapshot.length) {
@@ -6032,9 +6022,6 @@ select.inp option {
     const ic = $("offline-queue-icon");
     if (ic) ic.innerHTML = svgIcon("spinner", 14, "animate-spin");
 
-    const remaining = [];
-    let sent = 0;
-    for (const item of q) {
     // Jitter awal agar banyak perangkat yang online bersamaan tidak menyerbu server
     if (!manual) await sleep(Math.random() * 3000);
 
@@ -6047,10 +6034,8 @@ select.inp option {
       if (!manual && (item.fails || 0) >= MAX_ITEM_FAILS) continue;
       try {
         await postToSheetVerified(item.payload);
-        sent++;
         sentIds.add(item.id);
       } catch (err) {
-        remaining.push(item);
         if (err && err.serverRejected) {
           failUpdates.set(item.id, { fails: (item.fails || 0) + 1, lastError: String(err.message || "").slice(0, 200) });
         } else {
@@ -6071,12 +6056,10 @@ select.inp option {
     const sent = sentIds.size;
     if (sent > 0) {
       queueRetryAttempt = 0;
-      lastDashboardFetchAt = 0;
+      lastDashboardSyncAt = 0;
       showToast(`${sent} data antrean offline berhasil terkirim ke Google Sheet!`, "ok");
       setTimeout(() => fetchDashboardData(false, true), 1000);
     }
-    if (remaining.length > 0 && manual) {
-      showToast(`${remaining.length} data masih tertunda. Cek sinyal internet Anda.`, "err");
     if (remaining.length > 0) {
       if (manual) showToast(`${remaining.length} data masih tertunda. Cek sinyal internet Anda.`, "err");
       scheduleQueueRetry();
@@ -6156,7 +6139,6 @@ select.inp option {
       return;
     }
 
-    // 3. Validasi seluruh pertanyaan skala 1-5
     // 3. Validasi seluruh pertanyaan 
     const fd = new FormData(f);
     const scores = [];
@@ -6201,7 +6183,6 @@ select.inp option {
       tc_day: tcDayVal,
       tc_status: tcInfo.statusLabel,
       training_floor: m.floor ? fd.get("training_floor") : "-",
-      training_floor: encodeTcDayInFloor(rawFloor, tcDayVal),
       total_score: total,
       avg_score: avg,
       predikat: pred,
@@ -6224,7 +6205,7 @@ select.inp option {
     try {
       await postToSheetVerified(payload);
       syncOk = true;
-      lastDashboardFetchAt = 0;
+      lastDashboardSyncAt = 0;
       statusLabel = `Tersimpan di tab ${TARGET_TAB}`;
       markModuleSubmitted(cKey, payload.training_date, m.id, avg, isPass);
       clearModuleDraft(m.id);
@@ -6300,7 +6281,6 @@ select.inp option {
 • Tanggal       : ${payload.training_date}
 • Validasi Ke-  : ${payload.validasi_ke}
 • Gabung TC Day : ${tcInfo.display} (${tcInfo.statusLabel})
-${m.floor ? `• Floor         : ${payload.training_floor}\n` : ""}--------------------------------------
 ${m.floor ? `• Floor         : ${rawFloor}\n` : ""}--------------------------------------
 📊 *SKOR RATA-RATA : ${avg.toFixed(2)} / 5.00* (${isPass ? "✅ LULUS KKM (≥ 3.50)" : "⚠️ RE-TRAINING (< 3.50)"})
 🏅 *PREDIKAT       : ${pred}*
@@ -6419,6 +6399,13 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
       };
     }
     mapped.sort((a, b) => a.date - b.date || a.i - b.i);
+    recsDoneIndex = new Map();
+    mapped.forEach(x => {
+      if (!x.crewKey || !(x.score > 0)) return;
+      const key = `${x.crewKey}|${String(x.r.training_date || "").trim()}`;
+      if (!recsDoneIndex.has(key)) recsDoneIndex.set(key, {});
+      recsDoneIndex.get(key)[x.mid] = { avg: x.score, passed: x.score >= PASSING_SCORE };
+    });
     indexedRecs = mapped;
     availMonthKeys = [...monthSet].sort();
 
@@ -6497,7 +6484,6 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     if (activeView === "dashboard" && !recs.length) renderDashboardSkeleton();
 
     try {
-      const res = await fetch(`${APPS_SCRIPT_URL}?action=list&t=${Date.now()}`);
       const res = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=list&t=${Date.now()}`, {}, 45000);
       const d = await res.json();
       if (d && d.status === "success" && Array.isArray(d.records)) {
@@ -6560,48 +6546,6 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     knownCrewsCache = null;
   }
 
-  let dashboardFetchInFlight = null;
-  async function fetchDashboardData(spin) {
-    if (dashboardFetchInFlight) return dashboardFetchInFlight;
-    if (spin && recs.length && Date.now() - lastDashboardFetchAt < 5000) {
-      const st0 = $("dashboard-status");
-      if (st0) st0.textContent = `${recs.length} data tersinkron`;
-      return;
-    }
-    dashboardFetchInFlight = (async () => {
-      const st = $("dashboard-status"), ic = $("refresh-icon");
-      if (spin && ic) ic.classList.add("animate-spin");
-      if (st) st.textContent = "Sinkronisasi...";
-      if (activeView === "dashboard" && !recs.length) renderDashboardSkeleton();
-
-      try {
-        const res = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=list&t=${Date.now()}`, {}, 45000);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const d = await res.json();
-        if (d && d.status === "success" && Array.isArray(d.records)) {
-          recs = d.records;
-          lastDashboardFetchAt = Date.now();
-          rebuildRecordsIndex();
-          populateMonthFilter();
-          populateOutletAndValidatorFilters();
-          if (activeView === "dashboard") { renderAll(true); updateStickyContext(); }
-          else if (activeView === "form") { updateModuleProgressBadges(cur); }
-          if (st) st.textContent = `${recs.length} data tersinkron`;
-        } else if (st) {
-          st.textContent = d?.message || "Tidak ada data.";
-        }
-      } catch (err) {
-        // Data lama tetap ditampilkan bila sudah ada
-        if (st) st.textContent = recs.length
-          ? `${recs.length} data (gagal menyegarkan, koneksi lambat)`
-          : "Gagal memuat (cek koneksi / deploy Apps Script)";
-      } finally {
-        if (ic) ic.classList.remove("animate-spin");
-      }
-    })();
-    try { return await dashboardFetchInFlight; }
-    finally { dashboardFetchInFlight = null; }
-  }
 
   function renderDashboardSkeleton() {
     const mobCards = $("mobile-crew-cards");
@@ -7795,19 +7739,16 @@ ${modLines}`;
     btn.disabled = true;
     btn.innerHTML = `${svgIcon("spinner", 14, "animate-spin mr-1.5")}Memverifikasi...`;
     try {
-      const res = await fetch(APPS_SCRIPT_URL, {
       const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ action: "login", username: u, password: p })
       });
       const d = await res.json();
-      if (d && d.status === "success") {
       if (d && d.status === "success" && d.admin_token) {
         adminSession = {
           active: true,
           username: d.username || u,
-          token: d.admin_token || `sess_${Date.now()}_${Math.random().toString(36).slice(2)}`,
           token: d.admin_token,
           expiresAt: Date.now() + ADMIN_SESSION_TTL_MS
         };
@@ -7816,7 +7757,6 @@ ${modLines}`;
         openAdminPanel();
         showToast(`Selamat datang, ${adminSession.username}!`, "ok");
       } else {
-        err.textContent = d?.message || "Username atau password admin tidak valid.";
         err.textContent = (d && d.status === "success") ? "Server belum diperbarui: token sesi tidak diterima." : (d?.message || "Username atau password admin tidak valid.");
         err.classList.remove("hidden");
       }
@@ -7932,7 +7872,6 @@ ${modLines}`;
       return false;
     }
     try {
-      const res = await fetch(APPS_SCRIPT_URL, {
       const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -7951,7 +7890,6 @@ ${modLines}`;
 
   async function syncConfigFromSheet() {
     try {
-      const res = await fetch(`${APPS_SCRIPT_URL}?action=config&t=${Date.now()}`);
       const res = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=config&t=${Date.now()}`);
       const d = await res.json();
       if (!d || d.status !== "success") return;
@@ -8183,7 +8121,6 @@ ${modLines}`;
     btn.disabled = true;
     btn.innerHTML = `${svgIcon("spinner", 14, "animate-spin")}<span>Menyimpan...</span>`;
     try {
-      const res = await fetch(APPS_SCRIPT_URL, {
       const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
