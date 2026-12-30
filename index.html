@@ -1583,6 +1583,7 @@ select.inp option {
     <div class="brand-ribbon shrink-0"></div>
     <div class="p-4 pb-3 flex items-center justify-between gap-2">
       <div class="logo-chip">
+        <img src="pt-olah-kuliner-nusantara-geprekin.png" alt="Geprekin Aja" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/pt-olah-kuliner-nusantara-geprekin.png';return;}this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
         <img src="https://rfflprdts001.github.io/VALIDASI-CREWW/pt-olah-kuliner-nusantara-geprekin.png" alt="Geprekin Aja" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
         <div class="hidden flex items-center gap-2 text-slate-900 font-extrabold text-sm leading-tight">
           <span class="w-8 h-8 rounded-lg bg-[#D91E18] text-white grid place-items-center">
@@ -4088,8 +4089,10 @@ select.inp option {
       return raw ? (JSON.parse(raw) || {}) : {};
     } catch (e) { return {}; }
   }
+  function loadQueue() {
   function loadStoredJsonArray(key) {
     try {
+      const raw = localStorage.getItem(STORAGE_KEYS.offlineQueue);
       const raw = localStorage.getItem(key);
       const parsed = raw ? JSON.parse(raw) : [];
       return Array.isArray(parsed) ? parsed : [];
@@ -4128,6 +4131,7 @@ select.inp option {
     return offlineQueueMem;
   }
   function saveQueue(q) {
+    try { localStorage.setItem(STORAGE_KEYS.offlineQueue, JSON.stringify(q)); } catch (e) {}
     offlineQueueMem = Array.isArray(q) ? q : [];
     knownCrewsCache = null;
     try { localStorage.setItem(STORAGE_KEYS.offlineQueue, JSON.stringify(offlineQueueMem)); } catch (e) {}
@@ -4152,6 +4156,7 @@ select.inp option {
   function formatTcDayDisplay(raw) {
     const s = cleanTcDay(raw);
     if (!s) return "";
+    if (/^\d+$/.test(s)) return `TC Day ${s}`;
     if (/^\d+(?:[.,]\d+)?$/.test(s)) return `TC Day ${s}`;
     if (/^day\b/i.test(s)) return `TC ${s.replace(/^day/i, "Day")}`;
     if (/^tc\s*day\b/i.test(s)) return s.replace(/^tc\s*day/i, "TC Day");
@@ -4342,6 +4347,8 @@ select.inp option {
     }, 3400);
   }
 
+  function openModal(id) { $(id)?.classList.remove("hidden"); }
+  function closeModal(id) { $(id)?.classList.add("hidden"); }
   function getModalFocusables(modalEl) {
     if (!modalEl) return [];
     return [...modalEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
@@ -4668,23 +4675,36 @@ select.inp option {
     if (activeView === "home") renderHomeView();
   }
 
+  const getDrafts = () => loadObj(STORAGE_KEYS.draft);
   const getDrafts = () => draftsMem;
 
   function saveAnswerDraft(modId, qIdx, val) {
+    const d = getDrafts();
+    if (!d[modId]) d[modId] = {};
+    d[modId][qIdx] = val;
+    try { localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify(d)); } catch (e) {}
     if (!draftsMem[modId]) draftsMem[modId] = {};
     draftsMem[modId][qIdx] = val;
     scheduleStorageWrite(STORAGE_KEYS.draft, () => draftsMem, 150);
   }
 
   function saveTcDayDraft(modId, val) {
+    const d = getDrafts();
+    if (!d[modId]) d[modId] = {};
     if (!draftsMem[modId]) draftsMem[modId] = {};
     const clean = cleanTcDay(val);
+    if (clean) d[modId].__tc_day = clean;
+    else delete d[modId].__tc_day;
+    try { localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify(d)); } catch (e) {}
     if (clean) draftsMem[modId].__tc_day = clean;
     else delete draftsMem[modId].__tc_day;
     scheduleStorageWrite(STORAGE_KEYS.draft, () => draftsMem, 200);
   }
 
   function clearModuleDraft(modId) {
+    const d = getDrafts();
+    delete d[modId];
+    try { localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify(d)); } catch (e) {}
     delete draftsMem[modId];
     scheduleStorageWrite(STORAGE_KEYS.draft, () => draftsMem, 80);
   }
@@ -5295,6 +5315,9 @@ select.inp option {
     const rawQ = inp.value.trim().toLowerCase();
     if (clr) clr.classList.toggle("hidden", !rawQ && !hid?.value);
     const tokens = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
+    const matched = tokens.length
+      ? OUTLETS.filter(o => { const low = o.toLowerCase(); return tokens.every(t => low.includes(t)); })
+      : OUTLETS;
     let matched;
     if (tokens.length) {
       matched = [];
@@ -5333,6 +5356,7 @@ select.inp option {
     const hid = $("outlet-hidden"), inp = $("outlet-combo-input");
     if (hid && inp && hid.value && inp.value.trim() !== hid.value) hid.value = "";
     $("outlet-dropdown")?.classList.remove("hidden");
+    updateOutletComboList();
     clearTimeout(outletComboTimer);
     outletComboTimer = setTimeout(updateOutletComboList, 75);
   }
@@ -5376,6 +5400,7 @@ select.inp option {
     if (comboMatches[idx]) setSelectedOutlet(comboMatches[idx]);
   }
 
+  /* ==================== RENDER FORM VALIDASI ==================== */
   /* ==================== COMBOBOX AUTOCOMPLETE CREW ==================== */
   function openCrewCombo() {
     updateCrewComboList();
@@ -5939,6 +5964,7 @@ select.inp option {
   }
 
   async function postToSheetVerified(payload) {
+    const res = await fetch(APPS_SCRIPT_URL, {
     const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -5953,6 +5979,7 @@ select.inp option {
     let json = null;
     try { json = JSON.parse(text); } catch (_) { return true; }
     if (json && json.status === "error") {
+      throw new Error(json.message || "Apps Script menolak penyimpanan");
       const e = new Error(json.message || "Apps Script menolak penyimpanan");
       // Pesan "sibuk" bersifat sementara; selain itu data ditolak server (validasi)
       e.serverRejected = !/sibuk|busy|too many|terlalu banyak/i.test(e.message);
@@ -5992,6 +6019,8 @@ select.inp option {
 
   async function syncOfflineQueue(manual = false) {
     if (isSyncingQueue) return;
+    const q = loadQueue();
+    if (!q.length) {
     if (!manual && !navigator.onLine) return;
     const snapshot = loadQueue().slice();
     if (!snapshot.length) {
@@ -6003,6 +6032,9 @@ select.inp option {
     const ic = $("offline-queue-icon");
     if (ic) ic.innerHTML = svgIcon("spinner", 14, "animate-spin");
 
+    const remaining = [];
+    let sent = 0;
+    for (const item of q) {
     // Jitter awal agar banyak perangkat yang online bersamaan tidak menyerbu server
     if (!manual) await sleep(Math.random() * 3000);
 
@@ -6015,8 +6047,10 @@ select.inp option {
       if (!manual && (item.fails || 0) >= MAX_ITEM_FAILS) continue;
       try {
         await postToSheetVerified(item.payload);
+        sent++;
         sentIds.add(item.id);
       } catch (err) {
+        remaining.push(item);
         if (err && err.serverRejected) {
           failUpdates.set(item.id, { fails: (item.fails || 0) + 1, lastError: String(err.message || "").slice(0, 200) });
         } else {
@@ -6041,6 +6075,8 @@ select.inp option {
       showToast(`${sent} data antrean offline berhasil terkirim ke Google Sheet!`, "ok");
       setTimeout(() => fetchDashboardData(false, true), 1000);
     }
+    if (remaining.length > 0 && manual) {
+      showToast(`${remaining.length} data masih tertunda. Cek sinyal internet Anda.`, "err");
     if (remaining.length > 0) {
       if (manual) showToast(`${remaining.length} data masih tertunda. Cek sinyal internet Anda.`, "err");
       scheduleQueueRetry();
@@ -6120,6 +6156,7 @@ select.inp option {
       return;
     }
 
+    // 3. Validasi seluruh pertanyaan skala 1-5
     // 3. Validasi seluruh pertanyaan 
     const fd = new FormData(f);
     const scores = [];
@@ -6163,6 +6200,7 @@ select.inp option {
       validasi_ke: String(m.validasi),
       tc_day: tcDayVal,
       tc_status: tcInfo.statusLabel,
+      training_floor: m.floor ? fd.get("training_floor") : "-",
       training_floor: encodeTcDayInFloor(rawFloor, tcDayVal),
       total_score: total,
       avg_score: avg,
@@ -6170,6 +6208,7 @@ select.inp option {
       scores
     };
 
+    // Simpan cache lokal TC Day agar langsung muncul di Kartu Profil Crew
     // Simpan cache lokal TC Day 
     const cKey = normalizeCrewKey(payload);
     saveTcDayLocalCache(cKey, m.id, payload.training_date, tcDayVal);
@@ -6261,6 +6300,7 @@ select.inp option {
 • Tanggal       : ${payload.training_date}
 • Validasi Ke-  : ${payload.validasi_ke}
 • Gabung TC Day : ${tcInfo.display} (${tcInfo.statusLabel})
+${m.floor ? `• Floor         : ${payload.training_floor}\n` : ""}--------------------------------------
 ${m.floor ? `• Floor         : ${rawFloor}\n` : ""}--------------------------------------
 📊 *SKOR RATA-RATA : ${avg.toFixed(2)} / 5.00* (${isPass ? "✅ LULUS KKM (≥ 3.50)" : "⚠️ RE-TRAINING (< 3.50)"})
 🏅 *PREDIKAT       : ${pred}*
@@ -6457,6 +6497,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     if (activeView === "dashboard" && !recs.length) renderDashboardSkeleton();
 
     try {
+      const res = await fetch(`${APPS_SCRIPT_URL}?action=list&t=${Date.now()}`);
       const res = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=list&t=${Date.now()}`, {}, 45000);
       const d = await res.json();
       if (d && d.status === "success" && Array.isArray(d.records)) {
@@ -7754,16 +7795,19 @@ ${modLines}`;
     btn.disabled = true;
     btn.innerHTML = `${svgIcon("spinner", 14, "animate-spin mr-1.5")}Memverifikasi...`;
     try {
+      const res = await fetch(APPS_SCRIPT_URL, {
       const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ action: "login", username: u, password: p })
       });
       const d = await res.json();
+      if (d && d.status === "success") {
       if (d && d.status === "success" && d.admin_token) {
         adminSession = {
           active: true,
           username: d.username || u,
+          token: d.admin_token || `sess_${Date.now()}_${Math.random().toString(36).slice(2)}`,
           token: d.admin_token,
           expiresAt: Date.now() + ADMIN_SESSION_TTL_MS
         };
@@ -7772,6 +7816,7 @@ ${modLines}`;
         openAdminPanel();
         showToast(`Selamat datang, ${adminSession.username}!`, "ok");
       } else {
+        err.textContent = d?.message || "Username atau password admin tidak valid.";
         err.textContent = (d && d.status === "success") ? "Server belum diperbarui: token sesi tidak diterima." : (d?.message || "Username atau password admin tidak valid.");
         err.classList.remove("hidden");
       }
@@ -7887,6 +7932,7 @@ ${modLines}`;
       return false;
     }
     try {
+      const res = await fetch(APPS_SCRIPT_URL, {
       const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -7905,6 +7951,7 @@ ${modLines}`;
 
   async function syncConfigFromSheet() {
     try {
+      const res = await fetch(`${APPS_SCRIPT_URL}?action=config&t=${Date.now()}`);
       const res = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=config&t=${Date.now()}`);
       const d = await res.json();
       if (!d || d.status !== "success") return;
@@ -8136,6 +8183,7 @@ ${modLines}`;
     btn.disabled = true;
     btn.innerHTML = `${svgIcon("spinner", 14, "animate-spin")}<span>Menyimpan...</span>`;
     try {
+      const res = await fetch(APPS_SCRIPT_URL, {
       const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
