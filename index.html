@@ -2,6 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FBDB4A">
 <title>Form &amp; Dashboard Validasi Crew GO — Geprekin Aja</title>
@@ -2112,8 +2114,9 @@ select.inp option {
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2.5">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1 min-w-[260px]">
-              <select id="filter-month" onchange="App.onSelectFilterChange()" class="inp w-full"></select>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1 min-w-[260px]">
+              <select id="filter-year" onchange="App.onSelectFilterChange()" class="inp w-full" aria-label="Tahun"></select>
+              <select id="filter-month" onchange="App.onSelectFilterChange()" aria-label="Bulan" onchange="App.onSelectFilterChange()" class="inp w-full"></select>
               <select id="filter-module" onchange="App.onSelectFilterChange()" class="inp w-full"></select>
               <select id="filter-status" onchange="App.onSelectFilterChange()" class="inp w-full">
                 <option value="ALL">Semua Status</option>
@@ -2794,8 +2797,10 @@ select.inp option {
     day1_ops: { bg: "#B8F2E6", soft: "#EAFCF8", fg: "#0B7A66", border: "#7EE0CC", label: "Day 1 · Demo SOP" },
     day2_admin: { bg: "#C9D6FF", soft: "#EEF2FF", fg: "#3949AB", border: "#9DB2FA", label: "Day 2 · Administrasi" },
     day3_praktek: { bg: "#C7F5B6", soft: "#EFFCEB", fg: "#257D1E", border: "#95E07B", label: "Day 3 · Floor Opening" },
-    day4_5_admin: { bg: "#FFD6A5", soft: "#FFF5E8", fg: "#B85300", border: "#F9B668", label: "Day 4–5 · Admin & Opening" },
-    day6_7_shift: { bg: "#FFC8D6", soft: "#FFF1F5", fg: "#B81D4E", border: "#F796B0", label: "Day 6–7 · Shift 2 & Closing" },
+    day4_5_admin: { bg: "#FFD6A5", soft: "#FFF5E8", fg: "#B85300", border: "#F9B668", label: "Day 4 · Admin & Opening" },
+    day5_admin: { bg: "#FFE0B8", soft: "#FFF7EC", fg: "#9A4A00", border: "#F5C27A", label: "Day 5" },
+    day7_shift: { bg: "#E8D0F5", soft: "#F9F0FD", fg: "#7B2A9E", border: "#D0A0E8", label: "Day 7" },
+    day6_7_shift: { bg: "#FFC8D6", soft: "#FFF1F5", fg: "#B81D4E", border: "#F796B0", label: "Day 6 · Shift 2 & Closing" },
     default: { bg: "#FFE57A", soft: "#FFF8DB", fg: "#F4590E", border: "#F7CE38", label: "SOP" }
   };
   const getModTheme = id => MOD_THEMES[id] || MOD_THEMES.default;
@@ -4191,7 +4196,7 @@ select.inp option {
       "Seberapa paham trainee menyaring dan menyimpan sisa sauce saat closing?",
       "Seberapa rapi trainee menata display dan menyajikan produk?"
     ] },
-    { id: "day4_5_admin", validasi: 1, short: "Day 4 & 5: Admin & Opening", sub: "Opening, DSC, Sold Item, Inventory, Logbook & Setoran", radarLbl: "Day 4–5", icon: "fa-calculator", badge: "Validasi Ke-1 • Day 4 & 5", title: "DAY 4 & 5: ADMINISTRASI & OPENING OUTLET", sect: "Day 4 & 5: Administrasi & Opening Outlet", desc: "Penilaian praktek administrasi dan opening outlet pada Day 4 & 5 meliputi urutan open outlet, checklist, input omset DSC, sold item, inventory, logbook, dan Clean As You Go.", pts: 10, floor: false, questions: [
+    { id: "day4_5_admin", validasi: 1, short: "Day 4: Admin & Opening", sub: "Admin & Opening", radarLbl: "Day 4", icon: "fa-calculator", badge: "Validasi Ke-1 • Day 4", title: "DAY 4: ADMIN & OPENING", sect: "Day 4 & 5: Administrasi & Opening Outlet", desc: "Penilaian praktek administrasi dan opening outlet pada Day 4 & 5 meliputi urutan open outlet, checklist, input omset DSC, sold item, inventory, logbook, dan Clean As You Go.", pts: 10, floor: false, questions: [
       "Seberapa mampu trainee melakukan open outlet dengan urut?",
       "Seberapa tepat waktu trainee mengisi Daily Checklist Report?",
       "Seberapa tepat trainee menginput omset di DSC?",
@@ -4203,7 +4208,8 @@ select.inp option {
       "Seberapa cepat trainee bekerja dengan tetap sesuai SOP?",
       "Seberapa bersih trainee membersihkan equipment dan menutup outlet?"
     ] },
-    { id: "day6_7_shift", validasi: 1, short: "Day 6 & 7: Shift 2 & Closing", sub: "Shift 2, Closing, Six Step Kasir & Validasi Akhir", radarLbl: "Day 6–7", icon: "fa-business-time", badge: "Validasi Ke-1 • Day 6 & 7", title: "DAY 6 & 7: SHIFT 2, CLOSING & VALIDASI", sect: "Day 6 & 7: Shift 2, Closing & Validasi", desc: "Penilaian kesiapan trainee pada Day 6 & 7 dalam menjalankan overhandle shift 2, administrasi closing, kebersihan rombong/equipment, Six Step Kasir, upselling, dan validasi akhir.", pts: 10, floor: false, questions: [
+    { id: "day5_admin", validasi: 1, short: "Day 5", sub: "Soal ditambahkan manual", radarLbl: "Day 5", icon: "fa-calculator", badge: "Validasi Ke-1 • Day 5", title: "DAY 5", sect: "Day 4 & 5: Administrasi & Opening Outlet", desc: "Penilaian praktek administrasi dan opening outlet pada Day 4 & 5 meliputi urutan open outlet, checklist, input omset DSC, sold item, inventory, logbook, dan Clean As You Go.", pts: 10, floor: false, questions: [] },
+    { id: "day6_7_shift", validasi: 1, short: "Day 6: Shift 2 & Closing", sub: "Shift 2 & Closing", radarLbl: "Day 6", icon: "fa-business-time", badge: "Validasi Ke-1 • Day 6", title: "DAY 6: SHIFT 2 & CLOSING", sect: "Day 6 & 7: Shift 2, Closing & Validasi", desc: "Penilaian kesiapan trainee pada Day 6 & 7 dalam menjalankan overhandle shift 2, administrasi closing, kebersihan rombong/equipment, Six Step Kasir, upselling, dan validasi akhir.", pts: 10, floor: false, questions: [
       "Seberapa baik trainee melakukan overhandle shift 1 ke shift 2?",
       "Seberapa tepat trainee mengisi DSC dan logbook shift 2?",
       "Seberapa paham trainee menyiapkan setoran sales shift 2 beserta buktinya?",
@@ -4215,6 +4221,7 @@ select.inp option {
       "Seberapa baik trainee menawarkan menu tambahan (up selling)?",
       "Seberapa siap trainee pada validasi seluruh SOP dan administrasi?"
     ] },
+    { id: "day7_shift", validasi: 1, short: "Day 7", sub: "Soal ditambahkan manual", radarLbl: "Day 7", icon: "fa-business-time", badge: "Validasi Ke-1 • Day 7", title: "DAY 7", sect: "Day 6 & 7: Shift 2, Closing & Validasi", desc: "Penilaian kesiapan trainee pada Day 6 & 7 dalam menjalankan overhandle shift 2, administrasi closing, kebersihan rombong/equipment, Six Step Kasir, upselling, dan validasi akhir.", pts: 10, floor: false, questions: [] },
     { id: "kasir", validasi: 2, short: "Six Step Kasir", radarLbl: "Kasir", icon: "fa-cash-register", badge: "Validasi Ke-2 • Kasir", title: "VALIDASI SIX STEP KASIR CREW GO", sect: SECT1, desc: D1, pts: 10, floor: false, questions: [
       "Demonstrasikan bagaimana Anda menyapa customer yang datang",
       "Demonstrasikan cara Anda menawarkan produk promo dan upselling saat customer memesan 1 paket geprek hemat + extra nasi + extra sambal.",
@@ -4490,6 +4497,9 @@ select.inp option {
         if (!def) return m;
         const isLegacyDay = /^day[1-6]/.test(m.id) && /^(VALIDASI PEMAHAMAN DAY|VALIDASI DAY )/i.test(String(m.title || ""));
         if (isLegacyDay) return cloneData(def);
+        if (/[45] ?& ?5|6 ?& ?7/.test(`${m.short || ""} ${m.title || ""}`)) {
+          return { ...def, questions: Array.isArray(m.questions) && m.questions.length ? m.questions : def.questions };
+        }
         const syncedBadge = String(m.badge || def.badge || "").replace(/Validasi Ke-[12]/i, `Validasi Ke-${def.validasi}`);
         return {
           ...def,
@@ -4594,6 +4604,8 @@ select.inp option {
   function isSuperAdmin() {
     return isAuthenticated() && normalizeUserRole(adminSession.role, adminSession.username) === "SUPERADMIN";
   }
+
+  function canSee(m) { return Boolean(m) && (m.validasi !== 2 || isSuperAdmin()); }
 
   function isAdminAuthenticated() {
     return isSuperAdmin();
@@ -4850,27 +4862,35 @@ select.inp option {
   const getPredikat = n => LEVELS[lvOf(parseFloat(n) || 0) - 1].t;
   const strip = q => String(q || "").replace(/^\d+\.\s*/, "");
 
+  const MIN_DATA_DATE = "2024-01-01";
+  // Kembalikan "YYYY-MM-DD" bila tanggal masuk akal, "" bila anomali
+  function cleanDate(val) {
+    const s = String(val == null ? "" : val).trim();
+    let y, mo, d, m;
+    if (/^\d{4}-\d{2}-\d{2}T.*(Z|[+-]\d{2}:?\d{2})$/.test(s)) {
+      const t = new Date(s); // ISO berzona waktu: konversi ke waktu lokal agar tidak mundur 1 hari
+      if (isNaN(t)) return "";
+      y = t.getFullYear(); mo = t.getMonth() + 1; d = t.getDate();
+    } else if ((m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/))) { [y, mo, d] = [+m[1], +m[2], +m[3]]; }
+    else if ((m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4}|\d{2})(?!\d)/))) { [d, mo, y] = [+m[1], +m[2], +m[3]]; if (y < 100) y += 2000; }
+    else {
+      const t = new Date(s);
+      if (!s || isNaN(t)) return "";
+      y = t.getFullYear(); mo = t.getMonth() + 1; d = t.getDate();
+    }
+    const c = new Date(y, mo - 1, d);
+    if (c.getFullYear() !== y || c.getMonth() !== mo - 1 || c.getDate() !== d) return "";
+    const iso = `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    return iso >= MIN_DATA_DATE && iso <= getTodayLocalISO() ? iso : "";
+  }
+
   function parseMonthKey(dStr) {
-    const s = String(dStr || "").trim();
-    if (!s) return "";
-    const iso = s.match(/^(\d{4})[-/](\d{1,2})/);
-    if (iso) return `${iso[1]}-${String(iso[2]).padStart(2, "0")}`;
-    const idm = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-    if (idm) return `${idm[3]}-${String(idm[2]).padStart(2, "0")}`;
-    const dt = new Date(s);
-    if (!isNaN(dt.getTime())) return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
-    return "";
+    return cleanDate(dStr).slice(0, 7);
   }
 
   function parseDateTimestamp(dStr) {
-    const s = String(dStr || "").trim();
-    if (!s) return 0;
-    const iso = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-    if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])).getTime();
-    const idm = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-    if (idm) return new Date(Number(idm[3]), Number(idm[2]) - 1, Number(idm[1])).getTime();
-    const parsed = Date.parse(s);
-    return isNaN(parsed) ? 0 : parsed;
+    const iso = cleanDate(dStr);
+    return iso ? new Date(`${iso}T00:00:00`).getTime() : 0;
   }
 
   function formatMonthLabel(key, shortMode = false) {
@@ -5197,7 +5217,7 @@ select.inp option {
 
     const drafts = getDrafts();
     let totalItems = 0, answeredItems = 0, doneModules = 0;
-    MODULES.forEach(m => {
+    MODULES.filter(canSee).forEach(m => {
       const tot = m.questions.length + 1;
       const ans = countModuleDraftAnswers(drafts[m.id], m.questions.length);
       totalItems += tot;
@@ -5223,7 +5243,7 @@ select.inp option {
         : (outTxt ? `Outlet: ${outTxt}` : "Siap menilai Crew GO");
     }
     if ($("home-progress-sub")) {
-      $("home-progress-sub").textContent = `${doneModules} dari ${MODULES.length} modul lengkap (${answeredItems}/${totalItems} item)`;
+      $("home-progress-sub").textContent = `${doneModules} dari ${MODULES.filter(canSee).length} modul lengkap (${answeredItems}/${totalItems} item)`;
     }
     const contBtn = $("home-continue-btn");
     if (contBtn) {
@@ -5232,10 +5252,11 @@ select.inp option {
     }
 
     const stageTabs = [
-      { v: 0, lbl: `Semua (${MODULES.length})` },
+      { v: 0, lbl: `Semua (${MODULES.filter(canSee).length})` },
       { v: 1, lbl: `Ke-1 · ${VMETA[1]}` },
       { v: 2, lbl: `Ke-2 · ${VMETA[2]}` }
-    ];
+    ].filter(t => t.v !== 2 || isSuperAdmin());
+    if (!isSuperAdmin() && homeStageFilter === 2) homeStageFilter = 0;
     const pillsEl = $("home-stage-pills");
     if (pillsEl) {
       pillsEl.innerHTML = stageTabs.map(t => `<button type="button" onclick="App.setHomeStageFilter(${t.v})" class="px-3 py-1 rounded-full text-[11px] font-bold border transition ${homeStageFilter === t.v ? "bg-[var(--a)] border-[var(--a)] text-white" : "surf-paper bdr-line tx-main hover:bdr-ink"}">${esc(t.lbl)}</button>`).join("");
@@ -5243,7 +5264,7 @@ select.inp option {
 
     const gridEl = $("home-modules-grid");
     if (gridEl) {
-      const list = MODULES.map((m, i) => ({ m, i })).filter(item => homeStageFilter === 0 || item.m.validasi === homeStageFilter);
+      const list = MODULES.map((m, i) => ({ m, i })).filter(item => canSee(item.m) && (homeStageFilter === 0 || item.m.validasi === homeStageFilter));
       gridEl.innerHTML = list.map(({ m, i }) => {
         const th = getModTheme(m.id);
         const tot = m.questions.length + 1;
@@ -5292,6 +5313,7 @@ select.inp option {
   }
 
   async function goModule(i) {
+    if (!canSee(MODULES[i])) { showToast("SOP Station hanya untuk SUPERADMIN.", "err"); return; }
     if (activeView === "form" && i === cur) return;
     if (!(await confirmLeaveAdminIfDirty())) return;
     adminDirty = false;
@@ -5343,7 +5365,7 @@ select.inp option {
     const list = $("module-sheet-list");
     if (list) {
       let html = "";
-      [1, 2].forEach(v => {
+      [1, 2].filter(v => v === 1 || isSuperAdmin()).forEach(v => {
         html += `<div class="text-[10px] font-extrabold uppercase tracking-wider tx-mu pt-2 pb-1 px-1">Validasi Ke-${v} · ${esc(VMETA[v])}</div>`;
         MODULES.forEach((m, i) => {
           if (m.validasi !== v) return;
@@ -5399,6 +5421,7 @@ select.inp option {
     const drafts = getDrafts();
     const dm = doneMap || getActiveCrewDoneMap();
     rail.innerHTML = MODULES.map((m, i) => {
+      if (!canSee(m)) return "";
       const totalQ = m.questions.length + 1;
       const ans = countModuleDraftAnswers(drafts[m.id], m.questions.length);
       const submitted = dm[m.id];
@@ -5435,7 +5458,7 @@ select.inp option {
     if (superOn) {
       h += `<button type="button" onclick="App.openDashboard()" class="nav ${activeView === "dashboard" ? "on" : ""}"><span class="nav-ic">${svgIcon("dashboard", 15)}</span><span>Dashboard<small>Validasi 1 &amp; 2 · Profil crew</small></span></button>`;
     }
-    [1, 2].forEach(v => {
+    [1, 2].filter(v => v === 1 || isSuperAdmin()).forEach(v => {
       h += `<p class="nav-h">Validasi Ke-${v} · ${esc(VMETA[v])}</p>`;
       MODULES.forEach((m, i) => {
         if (m.validasi === v) {
@@ -5902,6 +5925,7 @@ select.inp option {
 
   function renderModule(idx) {
     activeView = "form";
+    if (!canSee(MODULES[idx])) idx = 0;
     cur = idx;
     focusedQIdx = 0;
     questionFilter = "all";
@@ -5916,7 +5940,7 @@ select.inp option {
     $("form-title").textContent = m.title;
     $("hero-desc").textContent = m.desc;
     $("hero-chips").innerHTML = [`1 TC Day`, `${m.questions.length} Soal`, `${m.pts} Poin/Soal`, "KKM ≥ 3.50"].map(t => `<span class="chip">${esc(t)}</span>`).join("");
-    $("vstepper").innerHTML = [1, 2].map(v => `<button type="button" onclick="App.selectValidasi(${v})" class="vpill ${v === m.validasi ? "on" : ""}"><b>Validasi Ke-${v}</b><small>${esc(VMETA[v])}</small></button>`).join("");
+    $("vstepper").innerHTML = [1, 2].filter(v => v === 1 || isSuperAdmin()).map(v => `<button type="button" onclick="App.selectValidasi(${v})" class="vpill ${v === m.validasi ? "on" : ""}"><b>Validasi Ke-${v}</b><small>${esc(VMETA[v])}</small></button>`).join("");
     const sibs = MODULES.map((x, i) => [x, i]).filter(a => a[0].validasi === m.validasi);
     const activeDoneMap = getActiveCrewDoneMap();
     $("modchips").innerHTML = sibs.length > 1
@@ -5959,7 +5983,7 @@ select.inp option {
       + fld("4. Nama Leader Buddy's / Validator", `<input type="text" name="validator_name" required placeholder="Nama validator" class="inp">`)
       + fld("5. Jabatan Buddy's / Validator", `<select name="validator_role" required class="inp"><option value="">-- Pilih Jabatan --</option><option value="TRAINER">TRAINER</option><option value="LEADER">LEADER</option></select>`)
       + outletField
-      + fld("7. Tanggal Training / Validasi", `<input type="date" name="training_date" required class="inp">`)
+      + fld("7. Tanggal Training / Validasi", `<input type="date" name="training_date" required min="${MIN_DATA_DATE}" max="${getTodayLocalISO()}" class="inp">`)
       + `<div><label class="lbl">8. Materi &amp; Tahap Aktif</label><div class="inp !bg-[var(--soft)] font-bold flex items-center justify-between gap-2"><span class="inline-flex items-center gap-2 truncate">${modIcon(m.icon, 15, "text-[var(--a)]")}<span class="truncate">${esc(m.short)}</span></span><span class="text-xs px-2.5 py-0.5 rounded-full badge-accent font-extrabold shrink-0">Ke-${m.validasi}</span></div></div>`;
 
     if (m.floor) {
@@ -6214,7 +6238,7 @@ select.inp option {
     const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ ...payload, admin_token: adminSession?.token || "" })
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const text = (await res.text()).trim();
@@ -6227,7 +6251,7 @@ select.inp option {
     if (json && json.status === "error") {
       const e = new Error(json.message || "Apps Script menolak penyimpanan");
       // Pesan "sibuk" bersifat sementara; selain itu data ditolak server (validasi)
-      e.serverRejected = !/sibuk|busy|too many|terlalu banyak/i.test(e.message);
+      e.serverRejected = !/sibuk|busy|too many|terlalu banyak|sesi/i.test(e.message);
       throw e;
     }
     return true;
@@ -6323,6 +6347,8 @@ select.inp option {
 
   async function handleFormSubmit(e) {
     e.preventDefault();
+    if (!canSee(MODULES[cur])) { showToast("Anda tidak memiliki akses ke materi ini.", "err"); return; }
+    if (!MODULES[cur].questions.length) { showToast("Soal materi ini belum ditambahkan.", "info"); return; }
     flushStorageWrites();
     const f = e.target;
     const m = MODULES[cur];
@@ -6375,6 +6401,12 @@ select.inp option {
         showToast("Pilih jenis Training Floor (Validasi SOP / Uji Praktek).", "err");
         return;
       }
+    }
+
+    if (!cleanDate(f.elements.training_date?.value)) {
+      if (identityCollapsed) toggleIdentityCollapse(false);
+      showToast("Tanggal training tidak wajar (tidak boleh melewati hari ini).", "err");
+      return;
     }
 
     // 2. Validasi Soal Pertama: "Crew tersebut sudah menjalani TC Day berapa per hari ini?"
@@ -6711,14 +6743,25 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
   }
 
   function populateMonthFilter() {
-    const sel = $("filter-month");
-    if (!sel) return;
-    const sig = availMonthKeys.join(",");
-    if (sig === lastMonthKeysSig && sel.options.length > 0) return;
+    const ms = $("filter-month"), ys = $("filter-year");
+    if (!ms || !ys) return;
+    const bad = recs.filter(r => !cleanDate(r.training_date)).length;
+    const sig = `${availMonthKeys.join(",")}|${bad}`;
+    if (sig === lastMonthKeysSig && ys.options.length > 0) return;
     lastMonthKeysSig = sig;
-    const prev = sel.value || "ALL";
-    sel.innerHTML = `<option value="ALL">Semua Bulan</option>` + availMonthKeys.map(k => `<option value="${esc(k)}">${esc(formatMonthLabel(k))}</option>`).join("");
-    sel.value = (prev === "ALL" || availMonthKeys.includes(prev)) ? prev : "ALL";
+    const py = ys.value || "ALL", pm = ms.value || "ALL";
+    const years = [...new Set(availMonthKeys.map(k => k.slice(0, 4)))].sort().reverse();
+    ys.innerHTML = `<option value="ALL">Semua Tahun</option>` + years.map(y => `<option value="${esc(y)}">${esc(y)}</option>`).join("")
+      + (bad ? `<option value="BAD">⚠ Tanggal anomali (${bad})</option>` : "");
+    ms.innerHTML = `<option value="ALL">Semua Bulan</option>` + MONTHS_ID.map((n, i) => `<option value="${String(i + 1).padStart(2, "0")}">${n}</option>`).join("");
+    ys.value = [...ys.options].some(o => o.value === py) ? py : "ALL";
+    ms.value = pm;
+  }
+
+  function getPeriod() {
+    const y = $("filter-year")?.value || "ALL", m = $("filter-month")?.value || "ALL";
+    const label = y === "BAD" ? "Tanggal anomali" : `${m === "ALL" ? "Semua Bulan" : MONTHS_ID[+m - 1]}${y === "ALL" ? "" : ` ${y}`}`;
+    return { y, m, label, active: y !== "ALL" || m !== "ALL" };
   }
 
   async function fetchDashboardData(spin = false, force = false) {
@@ -6739,10 +6782,10 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     if (activeView === "dashboard" && !recs.length) renderDashboardSkeleton();
 
     try {
-      const res = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=list&t=${Date.now()}`, {}, 45000);
+      const res = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=list&admin_token=${encodeURIComponent(adminSession?.token || "")}&t=${Date.now()}`, {}, 45000);
       const d = await res.json();
       if (d && d.status === "success" && Array.isArray(d.records)) {
-        recs = d.records;
+        recs = d.records.map(r => ({ ...r, training_date: cleanDate(r && r.training_date) || String((r && r.training_date) || "") }));
         lastDashboardSyncAt = Date.now();
         rebuildIndexedRecords();
         populateMonthFilter();
@@ -6835,6 +6878,8 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
       ["DAY 2", "day2_admin"],
       ["DAY 3", "day3_praktek"],
       ["DAY 4", "day4_5_admin"],
+      ["DAY 5", "day5_admin"],
+      ["DAY 7", "day7_shift"],
       ["DAY 6", "day6_7_shift"],
       ["ON SHIFT", "day6_7_shift"],
       ["KASIR", "kasir"],
@@ -6867,18 +6912,22 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     const outTokens = outQ ? outQ.split(/\s+/).filter(Boolean) : [];
 
     const mf = $("filter-module")?.value || "ALL";
-    const mKey = $("filter-month")?.value || "ALL";
+    const period = getPeriod();
     const stFilter = $("filter-status")?.value || "ALL";
-    const hasAnyFilter = mKey !== "ALL" || mf !== "ALL" || stFilter !== "ALL" || Boolean(q) || outTokens.length > 0 || dashStageFilter !== 0;
+    const hasAnyFilter = period.active || mf !== "ALL" || stFilter !== "ALL" || Boolean(q) || outTokens.length > 0 || dashStageFilter !== 0;
     $("filter-reset-btn")?.classList.toggle("hidden", !hasAnyFilter);
 
-    if (mKey === "ALL" && mf === "ALL" && stFilter === "ALL" && !q && !outTokens.length) {
+    if (!period.active && mf === "ALL" && stFilter === "ALL" && !q && !outTokens.length) {
       return indexedRecs;
     }
     const out = [];
     for (let i = 0; i < indexedRecs.length; i++) {
       const x = indexedRecs[i];
-      if (mKey !== "ALL" && x.mKey !== mKey) continue;
+      if (period.y === "BAD") { if (x.mKey) continue; }
+      else {
+        if (period.y !== "ALL" && x.mKey.slice(0, 4) !== period.y) continue;
+        if (period.m !== "ALL" && x.mKey.slice(5, 7) !== period.m) continue;
+      }
       if (mf !== "ALL" && x.mid !== mf) continue;
       if (stFilter === "PASS" && x.score < PASSING_SCORE) continue;
       if (stFilter === "RETRAIN" && (x.score <= 0 || x.score >= PASSING_SCORE)) continue;
@@ -7056,6 +7105,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     if ($("filter-search")) $("filter-search").value = "";
     if ($("filter-outlet")) $("filter-outlet").value = "";
     if ($("filter-month")) $("filter-month").value = "ALL";
+    if ($("filter-year")) $("filter-year").value = "ALL";
     refreshModuleFilterOptions();
     if ($("filter-module")) $("filter-module").value = "ALL";
     if ($("filter-status")) $("filter-status").value = "ALL";
@@ -7438,7 +7488,6 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
   }
 
   function renderOutletTrainerSummary(rows) {
-    const mKey = $("filter-month")?.value || "ALL";
     const byOutlet = {};
     for (let i = 0; i < rows.length; i++) {
       const x = rows[i];
@@ -7453,7 +7502,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     }
     lastOutletList = Object.values(byOutlet).sort((a, b) => b.count - a.count || a.outlet.localeCompare(b.outlet));
     if ($("month-outlet-summary-badge")) {
-      $("month-outlet-summary-badge").textContent = `${formatMonthLabel(mKey)} · ${lastOutletList.length} Outlet`;
+      $("month-outlet-summary-badge").textContent = `${getPeriod().label} · ${lastOutletList.length} Outlet`;
     }
     renderOutletCardsFromList();
   }
@@ -8132,7 +8181,7 @@ ${modLines}`;
       ];
       filename = `rekap-matriks-crew-${getTodayLocalISO()}.csv`;
     }
-    const csv = csvRows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    const csv = csvRows.map(r => r.map(v => `"${String(v ?? "").replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`).join(",")).join("\n");
     const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
     const a = document.createElement("a");
     a.href = url;
@@ -8494,6 +8543,7 @@ ${modLines}`;
 
   function logoutAdmin() {
     saveAuthSession(null);
+    recs = []; indexedRecs = []; lastDashboardSyncAt = 0;
     adminDirty = false;
     closeModal("account-modal");
     closeSide();
@@ -8991,6 +9041,7 @@ ${modLines}`;
       items.push({ group: "Navigasi", label: "Dashboard Monitoring", sub: `${recs.length} data tersinkron`, ic: "dashboard", run: () => openDashboard() });
     }
     MODULES.forEach((m, i) => {
+      if (!canSee(m)) return;
       const ans = countModuleDraftAnswers(drafts[m.id], m.questions.length);
       items.push({
         group: "Modul Validasi",
