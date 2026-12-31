@@ -246,7 +246,17 @@ h1, h2, h3, h4, .badge, .sec-h, .stat-num, .gavg, .card-h, .cp-title, .cp-score-
   flex-shrink: 0;
   transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
-.nav small { display: block; font-size: 10.5px; font-weight: 500; color: var(--mu); }
+.nav small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+  line-height: 1.32;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--mu);
+}
 .nav:hover {
   background: var(--soft);
   border-color: var(--line);
@@ -1546,7 +1556,7 @@ select.inp option {
 
 @media print {
   #sidebar, #sidebar-backdrop, header.top-bar, #mobile-mod-rail-wrap, #mobile-bottom-nav,
-  #stage, #toast-container, #level-modal, #crew-detail-modal, #admin-login-modal, #confirm-modal, #cmd-modal, #module-sheet-modal {
+  #stage, #toast-container, #level-modal, #crew-detail-modal, #admin-login-modal, #account-modal, #auth-gate, #confirm-modal, #cmd-modal, #module-sheet-modal {
     display: none !important;
   }
   #result-modal {
@@ -1575,6 +1585,46 @@ select.inp option {
 </style>
 </head>
 <body>
+<!-- ==================== FULLSCREEN LOGIN GATE ==================== -->
+<div id="auth-gate" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+  <div class="card w-full max-w-md overflow-hidden">
+    <div class="brand-ribbon"></div>
+    <div class="p-5 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="logo-chip">
+          <img src="pt-olah-kuliner-nusantara-geprekin.png" alt="Geprekin Aja" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/pt-olah-kuliner-nusantara-geprekin.png';return;}this.style.display='none'">
+        </div>
+        <button type="button" id="gate-theme-btn" onclick="App.toggleTheme()" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema" class="btn btn-soft !min-h-[36px] !py-1.5 !px-2.5 text-xs shrink-0"></button>
+      </div>
+
+      <div class="flex items-center gap-3.5 p-3.5 rounded-2xl surf-soft border bdr-line">
+        <img src="nailong-geprekin.png" alt="Maskot Nailong Geprekin Aja" class="w-14 h-16 object-contain shrink-0 nailong-mascot-float" onerror="if(!this.dataset.gh){this.dataset.gh='1';this.src='https://rfflprdts001.github.io/VALIDASI-CREWW/nailong-geprekin.png';return;}this.style.display='none'">
+        <div class="min-w-0">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--a)]">Validasi Crew GO · v2.5</div>
+          <h1 class="apt-title text-lg sm:text-xl font-bold tx-main leading-tight">Masuk ke Sistem Validasi</h1>
+        </div>
+      </div>
+
+      <form onsubmit="App.handleGateLogin(event)" class="space-y-3.5">
+        <div>
+          <label class="lbl" for="gate-login-user">Email / Username</label>
+          <input type="text" id="gate-login-user" required autocomplete="username" placeholder="Contoh: trainer@geprekinaja.com" class="inp">
+        </div>
+        <div>
+          <label class="lbl" for="gate-login-pass">Password</label>
+          <div class="relative">
+            <input type="password" id="gate-login-pass" required autocomplete="current-password" placeholder="Masukkan password" class="inp !pr-16">
+            <button type="button" onclick="App.togglePassVisibility('gate-login-pass', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg surf-soft text-[11px] font-bold tx-mu hover:tx-main">Lihat</button>
+          </div>
+        </div>
+        <p id="gate-login-error" class="hidden text-xs font-bold badge-bad rounded-xl px-3 py-2"></p>
+        <button type="submit" id="gate-login-btn" class="w-full btn btn-main !py-3 text-sm gap-2">Masuk</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="app-shell" class="hidden">
 <div class="flex min-h-screen">
   <div id="sidebar-backdrop" onclick="App.toggleSidebar()" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"></div>
 
@@ -1613,13 +1663,19 @@ select.inp option {
 
     <nav id="nav-menu" class="flex-1 overflow-y-auto px-3 pb-3 space-y-1" aria-label="Menu Modul Validasi"></nav>
 
-    <div class="px-3 pb-2">
-      <button id="sidebar-admin-btn" type="button" onclick="App.handleAdminNavClick()" class="nav border bdr-line">
-        <span class="nav-ic">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-        </span>
-        <span><b id="sidebar-admin-label">Login Admin</b><small id="sidebar-admin-sub">Edit soal &amp; kelola outlet</small></span>
-      </button>
+    <div id="sidebar-account-card" class="mx-3 mb-2 p-2.5 rounded-2xl surf-soft border bdr-line space-y-2">
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <div class="min-w-0">
+          <div id="sidebar-user-name" class="text-xs font-extrabold tx-main truncate">-</div>
+          <div id="sidebar-user-role-wrap" class="mt-0.5">
+            <span id="sidebar-user-role" class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full badge-accent">TRAINER</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button type="button" onclick="App.openAccountModal()" class="py-1.5 px-2 surf-paper border bdr-line hover:bdr-ink rounded-lg font-bold transition text-[11px] tx-main">Ganti Password</button>
+        <button type="button" onclick="App.logoutAdmin()" class="py-1.5 px-2 badge-bad rounded-lg font-bold transition text-[11px]">Logout</button>
+      </div>
     </div>
 
     <div class="p-3 surf-soft m-3 mt-1 rounded-2xl border bdr-line text-xs">
@@ -1688,9 +1744,9 @@ select.inp option {
 
         <button type="button" id="header-theme-btn" onclick="App.toggleTheme()" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema" class="btn btn-soft !min-h-[36px] !py-1.5 !px-2.5 text-xs shrink-0"></button>
 
-        <button id="header-admin-btn" type="button" onclick="App.handleAdminNavClick()" class="hidden sm:inline-flex btn btn-soft !min-h-[36px] !py-1.5 !px-3 text-xs shrink-0 gap-1.5">
+        <button id="header-admin-btn" type="button" onclick="App.openAdminTab('questions')" class="hidden btn btn-soft !min-h-[36px] !py-1.5 !px-3 text-xs shrink-0 gap-1.5">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-          <span id="header-admin-label">Admin</span>
+          <span id="header-admin-label">Kelola Soal &amp; Outlet</span>
         </button>
       </div>
     </header>
@@ -1808,7 +1864,7 @@ select.inp option {
                 <div class="min-w-0">
                   <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-[var(--a)]">Progres Validasi Aktif</div>
                   <div id="home-active-crew" class="text-sm sm:text-base font-bold tx-main truncate mt-0.5">Siap menilai Crew GO</div>
-                  <div id="home-progress-sub" class="text-[11px] tx-mu font-medium truncate">0 dari 6 modul selesai diisi</div>
+                  <div id="home-progress-sub" class="text-[11px] tx-mu font-medium truncate">0 dari 10 modul lengkap</div>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2">
@@ -1816,7 +1872,7 @@ select.inp option {
                   <span>Mulai Validasi</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                 </button>
-                <button type="button" onclick="App.openDashboard()" class="btn btn-soft !min-h-[42px] !py-2 !px-3.5 text-xs gap-1.5">
+                <button type="button" id="home-progres-btn" onclick="App.openDashboard()" class="btn btn-soft !min-h-[42px] !py-2 !px-3.5 text-xs gap-1.5">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
                   <span>Progres Sheet</span>
                 </button>
@@ -1841,29 +1897,57 @@ select.inp option {
           <div id="home-modules-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
         </section>
 
-        <!-- Quick Shortcut List (APTIVO Profile Style) -->
-        <section class="grid sm:grid-cols-2 gap-3">
+        <!-- Quick Shortcut List (Role-based) -->
+        <section id="home-superadmin-shortcuts" class="hidden grid sm:grid-cols-3 gap-3">
           <button type="button" onclick="App.openDashboard()" class="card p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left lift">
             <div class="flex items-center gap-3 min-w-0">
               <span class="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--a)_14%,var(--paper))] text-[var(--a)] grid place-items-center shrink-0">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
               </span>
               <div class="min-w-0">
-                <div class="font-bold text-sm tx-main truncate">Dashboard Progres &amp; Rekap Crew</div>
-                <div class="text-[11px] tx-mu truncate">Sinkron Google Sheets · MONITORING VALIDASI V2</div>
+                <div class="font-bold text-sm tx-main truncate">Dashboard Monitoring</div>
+                <div class="text-[11px] tx-mu truncate">Validasi 1 &amp; 2 terpisah</div>
               </div>
             </div>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tx-mu shrink-0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
           </button>
 
-          <button type="button" onclick="App.handleAdminNavClick()" class="card p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left lift">
+          <button type="button" onclick="App.openAdminTab('questions')" class="card p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left lift">
             <div class="flex items-center gap-3 min-w-0">
               <span class="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--nailong)_32%,var(--paper))] text-[#9A6B00] grid place-items-center shrink-0">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               </span>
               <div class="min-w-0">
-                <div class="font-bold text-sm tx-main truncate">Panel Admin Soal &amp; Outlet</div>
-                <div class="text-[11px] tx-mu truncate">Kelola soal SOP &amp; 1.340 daftar outlet</div>
+                <div class="font-bold text-sm tx-main truncate">Ganti &amp; Edit Soal</div>
+                <div class="text-[11px] tx-mu truncate">Ubah soal Validasi 1 &amp; 2</div>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tx-mu shrink-0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <button type="button" onclick="App.openAdminTab('outlets')" class="card p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left lift">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--ok)_16%,var(--paper))] text-[var(--ok)] grid place-items-center shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.4-4.4A2 2 0 0 1 7.8 2h8.4a2 2 0 0 1 1.4.6L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="font-bold text-sm tx-main truncate">Tambah &amp; Kelola Outlet</div>
+                <div class="text-[11px] tx-mu truncate">Tambah / ubah lokasi outlet</div>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tx-mu shrink-0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </section>
+
+        <section id="home-trainer-account-card" class="hidden">
+          <button type="button" onclick="App.openAccountModal()" class="w-full card p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left lift">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--a)_14%,var(--paper))] text-[var(--a)] grid place-items-center shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="font-bold text-sm tx-main truncate">Pengaturan Akun &amp; Ganti Password</div>
+                <div class="text-[11px] tx-mu truncate">Ubah password akun Trainer Anda yang tersambung ke Google Sheet</div>
               </div>
             </div>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tx-mu shrink-0" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
@@ -1957,6 +2041,9 @@ select.inp option {
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </button>
         </div>
+
+        <!-- PEMISAH VALIDASI KE-1 & VALIDASI KE-2 -->
+        <section id="dash-stage-overview" class="space-y-3"></section>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           <div class="card stat p-3.5 sm:p-5 lift">
@@ -2289,6 +2376,43 @@ select.inp option {
               </button>
             </form>
 
+            <div class="border-t bdr-line pt-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-extrabold tx-main">Kelola Akun User (Trainer &amp; Superadmin)</h3>
+                  <p class="text-[11px] tx-mu">Tambah email/username baru untuk Trainer atau Superadmin agar bisa login &amp; terhubung ke tab ADMIN_USERS.</p>
+                </div>
+                <button type="button" onclick="App.fetchAdminUsers()" class="btn btn-soft !py-1.5 !px-3 text-xs gap-1.5">Muat Daftar Akun</button>
+              </div>
+
+              <form onsubmit="App.handleSuperadminSaveUser(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-end surf-soft p-3.5 rounded-2xl border bdr-line">
+                <div>
+                  <label class="lbl" for="sa-user-email">Email / Username</label>
+                  <input type="text" id="sa-user-email" required placeholder="trainer@geprekin.com" class="inp !py-2 text-xs">
+                </div>
+                <div>
+                  <label class="lbl" for="sa-user-name">Nama (Opsional)</label>
+                  <input type="text" id="sa-user-name" placeholder="Nama Trainer" class="inp !py-2 text-xs">
+                </div>
+                <div>
+                  <label class="lbl" for="sa-user-pass">Password</label>
+                  <input type="password" id="sa-user-pass" required minlength="6" placeholder="Min. 6 karakter" class="inp !py-2 text-xs">
+                </div>
+                <div>
+                  <label class="lbl" for="sa-user-role">Role</label>
+                  <select id="sa-user-role" class="inp !py-2 text-xs">
+                    <option value="TRAINER">TRAINER (Hanya Validasi)</option>
+                    <option value="SUPERADMIN">SUPERADMIN (Akses Penuh)</option>
+                  </select>
+                </div>
+                <button type="submit" id="sa-save-user-btn" class="btn btn-main !py-2 !px-4 text-xs">Simpan User</button>
+              </form>
+
+              <div id="superadmin-users-list" class="space-y-2 max-h-64 overflow-y-auto">
+                <div class="text-xs tx-mu py-3">Klik "Muat Daftar Akun" untuk melihat akun terdaftar di Google Sheet.</div>
+              </div>
+            </div>
+
             <div class="border-t bdr-line pt-5 flex flex-wrap gap-3 items-center justify-between">
               <div class="flex flex-wrap gap-2">
                 <button type="button" onclick="App.exportAdminConfig()" class="btn btn-soft !py-2.5 !px-4 text-xs gap-1.5">
@@ -2328,12 +2452,17 @@ select.inp option {
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
       <span class="mob-tab-lbl">Progres</span>
     </button>
+    <button type="button" id="mob-tab-account" onclick="App.openAccountModal()" class="mob-tab hidden">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="mob-tab-lbl">Akun</span>
+    </button>
     <button type="button" id="mob-tab-more" onclick="App.openCommandPalette()" class="mob-tab">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       <span class="mob-tab-lbl">Menu</span>
     </button>
   </div>
 </nav>
+</div>
 
 <!-- MODAL 0: MOBILE MODULE PICKER BOTTOM SHEET -->
 <div id="module-sheet-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Pilih Modul Validasi" onclick="if(event.target===this)App.closeModal('module-sheet-modal')">
@@ -2479,6 +2608,50 @@ select.inp option {
   </div>
 </div>
 
+<!-- MODAL 4B: AKUN SAYA & GANTI PASSWORD SENDIRI -->
+<div id="account-modal" class="modal hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)App.closeModal('account-modal')">
+  <div class="w-full max-w-md p-5 sm:p-6">
+    <div class="sheet-handle"></div>
+    <div class="flex justify-between items-center border-b bdr-line pb-3 mb-4">
+      <h3 class="text-lg font-extrabold tx-main flex items-center gap-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--a)]" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        Akun Saya &amp; Ganti Password
+      </h3>
+      <button type="button" onclick="App.closeModal('account-modal')" aria-label="Tutup akun" class="p-1.5 rounded-lg surf-soft tx-mu hover:tx-main">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="p-3 rounded-xl surf-soft border bdr-line mb-4 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="text-[10px] font-extrabold uppercase tx-mu">Masuk Sebagai</div>
+        <div id="account-modal-user" class="text-sm font-extrabold tx-main truncate">-</div>
+      </div>
+      <span id="account-modal-role" class="text-[10.5px] font-extrabold uppercase px-2.5 py-1 rounded-full badge-accent shrink-0">TRAINER</span>
+    </div>
+
+    <form onsubmit="App.handleSelfPasswordChange(event)" class="space-y-3.5">
+      <div>
+        <label class="lbl" for="self-old-pass">Password Saat Ini</label>
+        <input type="password" id="self-old-pass" required autocomplete="current-password" placeholder="Masukkan password lama" class="inp">
+      </div>
+      <div>
+        <label class="lbl" for="self-new-pass">Password Baru (min. 6 karakter)</label>
+        <input type="password" id="self-new-pass" required minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter" class="inp">
+      </div>
+      <div>
+        <label class="lbl" for="self-confirm-pass">Konfirmasi Password Baru</label>
+        <input type="password" id="self-confirm-pass" required minlength="6" autocomplete="new-password" placeholder="Ulangi password baru" class="inp">
+      </div>
+      <p id="self-pass-error" class="hidden text-xs font-bold badge-bad rounded-xl px-3 py-2"></p>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="App.logoutAdmin()" class="btn badge-bad !px-3.5">Logout</button>
+        <button type="submit" id="self-pass-btn" class="flex-1 btn btn-main">Simpan Password Baru</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- MODAL 5: KONFIRMASI -->
 <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true">
   <div class="w-full max-w-md p-5 sm:p-6">
@@ -2586,7 +2759,10 @@ select.inp option {
     lock: `<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
     cloudUp: `<path d="M12 13v8"/><path d="m16 17-4-4-4 4"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>`,
     share: `<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>`,
-    spinner: `<path d="M21 12a9 9 0 1 1-6.219-8.56"/>`
+    spinner: `<path d="M21 12a9 9 0 1 1-6.219-8.56"/>`,
+    bookOpen: `<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>`,
+    clipboardList: `<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/>`,
+    calculator: `<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>`
   };
   const svgIcon = (name, size = 14, cls = "") =>
     `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${SVG_ICONS[name] || ""}</svg>`;
@@ -2597,7 +2773,11 @@ select.inp option {
     "fa-pepper-hot": "chili",
     "fa-drumstick-bite": "drumstick",
     "fa-file-invoice": "invoice",
-    "fa-lightbulb": "bulb"
+    "fa-book-open": "bookOpen",
+    "fa-clipboard-list": "clipboardList",
+    "fa-user-check": "userCheck",
+    "fa-calculator": "calculator",
+    "fa-business-time": "clock"
   };
   const modIcon = (faName, size = 15, cls = "") => svgIcon(MOD_ICON_MAP[faName] || "layers", size, cls);
 
@@ -2611,7 +2791,11 @@ select.inp option {
     sambal: { bg: "#FFC5BE", soft: "#FFF0EE", fg: "#D91E18", border: "#FA9B90", label: "Sambal" },
     ayam: { bg: "#FFE57A", soft: "#FFF8DB", fg: "#C96A04", border: "#F7CE38", label: "Station Ayam" },
     admin: { bg: "#DFC8FF", soft: "#F6EEFF", fg: "#7536C7", border: "#C49EFA", label: "Admin" },
-    inisiatif: { bg: "#FFC4DF", soft: "#FFF0F7", fg: "#C8236E", border: "#FA98C4", label: "Inisiatif" },
+    day1_ops: { bg: "#B8F2E6", soft: "#EAFCF8", fg: "#0B7A66", border: "#7EE0CC", label: "Day 1 · Demo SOP" },
+    day2_admin: { bg: "#C9D6FF", soft: "#EEF2FF", fg: "#3949AB", border: "#9DB2FA", label: "Day 2 · Administrasi" },
+    day3_praktek: { bg: "#C7F5B6", soft: "#EFFCEB", fg: "#257D1E", border: "#95E07B", label: "Day 3 · Floor Opening" },
+    day4_5_admin: { bg: "#FFD6A5", soft: "#FFF5E8", fg: "#B85300", border: "#F9B668", label: "Day 4–5 · Admin & Opening" },
+    day6_7_shift: { bg: "#FFC8D6", soft: "#FFF1F5", fg: "#B81D4E", border: "#F796B0", label: "Day 6–7 · Shift 2 & Closing" },
     default: { bg: "#FFE57A", soft: "#FFF8DB", fg: "#F4590E", border: "#F7CE38", label: "SOP" }
   };
   const getModTheme = id => MOD_THEMES[id] || MOD_THEMES.default;
@@ -2623,7 +2807,7 @@ select.inp option {
     { n: 4, c: "var(--lv4)", ic: "star", s: "Mahir", t: "Mahir (Komandan)", d: "Konsisten bekerja sesuai norma, memiliki pengalaman yang memadai, mampu bertindak sebagai pemecah masalah, serta dapat mengajarkan pengetahuan kepada orang lain." },
     { n: 5, c: "var(--lv5)", ic: "crown", s: "Ahli", t: "Ahli (Panglima)", d: "Memiliki kemampuan di atas norma, berperan sebagai penasihat, serta mampu membimbing dan menjadi teladan bagi rekan kerja lainnya." }
   ];
-  const VMETA = { 1: "SOP Station", 2: "Inisiatif" };
+  const VMETA = { 1: "Training Day 1–7", 2: "SOP Station" };
 
   const DEFAULT_OUTLETS = [
   "G. EXPRESS NGABLAK, SEMARANG",
@@ -3971,7 +4155,67 @@ select.inp option {
   const D1 = "Crew mendemonstrasikan langsung SOP station di depan validator, lalu dinilai dari level 1 sampai 5.";
   const SECT1 = "Penilaian Praktik & Pemahaman SOP";
   const DEFAULT_MODULES = [
-    { id: "kasir", validasi: 1, short: "Six Step Kasir", icon: "fa-cash-register", badge: "Validasi Ke-1 • Kasir", title: "VALIDASI SIX STEP KASIR CREW GO", sect: SECT1, desc: D1, pts: 10, floor: false, questions: [
+    { id: "day1_ops", validasi: 1, short: "Day 1: Penjelasan & Demo SOP", sub: "Penjelasan & Demonstrasi SOP", radarLbl: "Day 1", icon: "fa-book-open", badge: "Validasi Ke-1 • Day 1", title: "DAY 1: PENJELASAN & DEMONSTRASI SOP", sect: "Day 1: Penjelasan & Demonstrasi SOP", desc: "Penilaian pemahaman dan demonstrasi awal SOP dasar, grooming, hygiene, FIFO, thawing, takaran, serta dasar administrasi harian pada Day 1.", pts: 10, floor: false, questions: [
+      "Seberapa rapi grooming trainee (seragam, celana kain hitam, sepatu hitam, kaos kaki)?",
+      "Seberapa paham trainee tentang aturan kuku, aksesoris, dan jam tangan di area kerja?",
+      "Seberapa paham trainee tentang cuci tangan dan pemakaian hand glove?",
+      "Seberapa mampu trainee menjelaskan arti FIFO?",
+      "Seberapa paham trainee tentang cara thawing ayam dan sambal di wadah terpisah?",
+      "Seberapa mampu trainee menyebutkan bahan untuk membuat ayam goreng?",
+      "Seberapa paham trainee tentang takaran air nasi (1,4 liter per 1 kg beras)?",
+      "Seberapa paham trainee tentang gramasi nasi (180 gr) dan sambal (25 gr)?",
+      "Seberapa mampu trainee menjelaskan cara memotong timun sesuai SOP (khusus area yang memakai timun)?",
+      "Seberapa paham trainee tentang dasar administrasi harian (checklist, inventory, setoran)?"
+    ] },
+    { id: "day2_admin", validasi: 1, short: "Day 2: Administrasi Outlet", sub: "WAG, Inventory, Mutasi, Non-Tunai & Setoran", radarLbl: "Day 2", icon: "fa-clipboard-list", badge: "Validasi Ke-1 • Day 2", title: "DAY 2: ADMINISTRASI OUTLET", sect: "Day 2: Administrasi Outlet", desc: "Penilaian pemahaman administrasi outlet pada Day 2 meliputi laporan WAG, inventory book, purchase/mutasi, waste, transaksi non-tunai, pengeluaran, dan setoran.", pts: 10, floor: false, questions: [
+      "Seberapa mampu trainee membuat laporan outlet lewat WAG?",
+      "Seberapa mampu trainee menimbang dan menghitung stok bahan?",
+      "Seberapa teliti trainee mencatat stok di Inventory Book?",
+      "Seberapa paham trainee tentang arti Purchase In dan Ending?",
+      "Seberapa paham trainee tentang arti Mutasi In dan Mutasi Out?",
+      "Seberapa paham trainee membedakan Waste Bahan dan Waste Produk?",
+      "Seberapa mampu trainee mencatat transaksi non-tunai?",
+      "Seberapa mampu trainee mencatat pengeluaran outlet?",
+      "Seberapa paham trainee tentang alur pembelian bahan?",
+      "Seberapa paham trainee tentang setoran harian dan batas waktunya?"
+    ] },
+    { id: "day3_praktek", validasi: 1, short: "Day 3: Praktek Floor Opening", sub: "Praktek Floor Opening (SOP Produksi)", radarLbl: "Day 3", icon: "fa-user-check", badge: "Validasi Ke-1 • Day 3", title: "DAY 3: PRAKTEK FLOOR OPENING (SOP PRODUKSI)", sect: "Day 3: Praktek Floor Opening (SOP Produksi)", desc: "Penilaian praktek langsung SOP produksi saat floor opening pada Day 3 dari thawing FIFO, breading, memasak nasi, sambal, saus gangnam, hingga display.", pts: 10, floor: false, questions: [
+      "Seberapa baik trainee melakukan thawing ayam secara FIFO?",
+      "Seberapa tepat trainee melakukan breading ayam?",
+      "Seberapa baik trainee meniriskan ayam (10 detik, lalu diamkan 1 menit)?",
+      "Seberapa tepat trainee mencuci beras (3 kali) dan menakar air?",
+      "Seberapa rapi dan higienis trainee melakukan wrapping nasi 180 gr?",
+      "Seberapa tepat trainee memanaskan sambal dengan api kecil sambil diaduk?",
+      "Seberapa tepat trainee menimbang, packing, dan menyimpan sambal?",
+      "Seberapa baik trainee melakukan celup sauce Gangnam sampai terbalur rata?",
+      "Seberapa paham trainee menyaring dan menyimpan sisa sauce saat closing?",
+      "Seberapa rapi trainee menata display dan menyajikan produk?"
+    ] },
+    { id: "day4_5_admin", validasi: 1, short: "Day 4 & 5: Admin & Opening", sub: "Opening, DSC, Sold Item, Inventory, Logbook & Setoran", radarLbl: "Day 4–5", icon: "fa-calculator", badge: "Validasi Ke-1 • Day 4 & 5", title: "DAY 4 & 5: ADMINISTRASI & OPENING OUTLET", sect: "Day 4 & 5: Administrasi & Opening Outlet", desc: "Penilaian praktek administrasi dan opening outlet pada Day 4 & 5 meliputi urutan open outlet, checklist, input omset DSC, sold item, inventory, logbook, dan Clean As You Go.", pts: 10, floor: false, questions: [
+      "Seberapa mampu trainee melakukan open outlet dengan urut?",
+      "Seberapa tepat waktu trainee mengisi Daily Checklist Report?",
+      "Seberapa tepat trainee menginput omset di DSC?",
+      "Seberapa tepat trainee menginput Sold Item?",
+      "Seberapa teliti trainee mengisi inventory harian?",
+      "Seberapa mampu trainee mengisi logbook sales?",
+      "Seberapa paham trainee tentang batas setoran S1 (15.00) dan S2 (H+1, 09.00)?",
+      "Seberapa konsisten trainee menerapkan Clean As You Go?",
+      "Seberapa cepat trainee bekerja dengan tetap sesuai SOP?",
+      "Seberapa bersih trainee membersihkan equipment dan menutup outlet?"
+    ] },
+    { id: "day6_7_shift", validasi: 1, short: "Day 6 & 7: Shift 2 & Closing", sub: "Shift 2, Closing, Six Step Kasir & Validasi Akhir", radarLbl: "Day 6–7", icon: "fa-business-time", badge: "Validasi Ke-1 • Day 6 & 7", title: "DAY 6 & 7: SHIFT 2, CLOSING & VALIDASI", sect: "Day 6 & 7: Shift 2, Closing & Validasi", desc: "Penilaian kesiapan trainee pada Day 6 & 7 dalam menjalankan overhandle shift 2, administrasi closing, kebersihan rombong/equipment, Six Step Kasir, upselling, dan validasi akhir.", pts: 10, floor: false, questions: [
+      "Seberapa baik trainee melakukan overhandle shift 1 ke shift 2?",
+      "Seberapa tepat trainee mengisi DSC dan logbook shift 2?",
+      "Seberapa paham trainee menyiapkan setoran sales shift 2 beserta buktinya?",
+      "Seberapa mampu trainee mengerjakan laporan sales saat closing?",
+      "Seberapa baik trainee membersihkan kompor dan equipment?",
+      "Seberapa baik trainee membersihkan rombong (mematikan listrik lebih dulu)?",
+      "Seberapa mampu trainee melakukan closing outlet secara mandiri?",
+      "Seberapa lancar trainee menjalankan Six Step Kasir?",
+      "Seberapa baik trainee menawarkan menu tambahan (up selling)?",
+      "Seberapa siap trainee pada validasi seluruh SOP dan administrasi?"
+    ] },
+    { id: "kasir", validasi: 2, short: "Six Step Kasir", radarLbl: "Kasir", icon: "fa-cash-register", badge: "Validasi Ke-2 • Kasir", title: "VALIDASI SIX STEP KASIR CREW GO", sect: SECT1, desc: D1, pts: 10, floor: false, questions: [
       "Demonstrasikan bagaimana Anda menyapa customer yang datang",
       "Demonstrasikan cara Anda menawarkan produk promo dan upselling saat customer memesan 1 paket geprek hemat + extra nasi + extra sambal.",
       "Demonstrasikan cara mengulangi pesanan jika customer membeli : 1 paket geprek hemat, 2 paket geprek jumbo",
@@ -3982,7 +4226,7 @@ select.inp option {
       "Demonstrasikan penyajian serta menyebutkan harga paket geprek hemat dan isi dari paket tersebut.",
       "Demonstrasikan penyajian serta menyebutkan harga paket geprek jumbo",
       "Demonstrasikan Greeting penutup yang benar adalah?"] },
-    { id: "nasi", validasi: 1, short: "SOP Nasi", icon: "fa-bowl-rice", badge: "Validasi Ke-1 • Station Nasi", title: "VALIDASI SOP NASI CREW GO", sect: SECT1, desc: D1, pts: 10, floor: false, questions: [
+    { id: "nasi", validasi: 2, short: "SOP Nasi", radarLbl: "Nasi", icon: "fa-bowl-rice", badge: "Validasi Ke-2 • Station Nasi", title: "VALIDASI SOP NASI CREW GO", sect: SECT1, desc: D1, pts: 10, floor: false, questions: [
       "Demonstrasikan proses penimbangan beras, berapa kilo minimal masak dan maksimal masak rice cooker Getra dan Miyako?",
       "Demonstrasikan proses pencucian beras dan penyaringan pencucian beras",
       "Demonstrasikan proses pemasakan nasi sampai pemberian Air, berapa liter air yang di butuhkan untuk 1 kg beras",
@@ -3993,7 +4237,7 @@ select.inp option {
       "Apa yang harus dilakukan terhadap nasi sisa penjualan kemarin malam?",
       "Demonstrasikan cara display nasi atau penyimpanan nasi yang sudah di bungkus",
       "Demonstrasikan perilaku Clean As You Go saat memasak nasi dan setelah wrapping"] },
-    { id: "sambal", validasi: 1, short: "SOP Sambal & Gangnam", icon: "fa-pepper-hot", badge: "Validasi Ke-1 • Sambal, Gangnam & Timun", title: "VALIDASI SOP SAMBAL, GANGNAM & TIMUN CREW GO", sect: SECT1, desc: D1, pts: 10, floor: false, questions: [
+    { id: "sambal", validasi: 2, short: "SOP Sambal & Gangnam", radarLbl: "Sambal", icon: "fa-pepper-hot", badge: "Validasi Ke-2 • Sambal, Gangnam & Timun", title: "VALIDASI SOP SAMBAL, GANGNAM & TIMUN CREW GO", sect: SECT1, desc: D1, pts: 10, floor: false, questions: [
       "Peralatan yang perlu dicek dan disiapkan sebelum memasak sambal",
       "Demonstrasikan cara thawing sambal",
       "Demonstrasikan Cara pemasakan sambal geprek dan penyajiannya",
@@ -4006,7 +4250,7 @@ select.inp option {
       "Bagaimana Handling Sisa Saus Gangnam Saat Closing Shift 2",
       "Demonstrasikan bagaimana cara mengelupas timun",
       "Demonstrasikan cara memotong timun"] },
-    { id: "ayam", validasi: 1, short: "SOP Ayam", icon: "fa-drumstick-bite", badge: "Validasi Ke-1 • Station Ayam", title: "VALIDASI SOP AYAM CREW GO", sect: SECT1, desc: D1, pts: 10, floor: false, questions: [
+    { id: "ayam", validasi: 2, short: "SOP Ayam", radarLbl: "Ayam", icon: "fa-drumstick-bite", badge: "Validasi Ke-2 • Station Ayam", title: "VALIDASI SOP AYAM CREW GO", sect: SECT1, desc: D1, pts: 10, floor: false, questions: [
       "Jelaskan ada berapa Jenis Potongan Ayam yang dipakai oleh Geprekinaja? Jika ditemukan potongan ayam tidak sesuai gramasi apa yang harus dilakukan?",
       "Demonstrasikan Prosedur Thawing yang benar?",
       "Peralatan apa saja yang harus dicek sebelum melakukan penggorengan ayam?",
@@ -4017,7 +4261,7 @@ select.inp option {
       "Demonstrasikan cara proses perendapan dan tanyakan berapa jam air di ganti",
       "Demonstrasikan Cara breader ayam yang ke 2 dan jelaskan berapa kg tepung baru di tambahkan",
       "Demonstrasikan proses penggorengan sampai proses display, berapa lama penggorengan dan menit ke berapa di balik"] },
-    { id: "admin", validasi: 1, short: "Administrasi Outlet", icon: "fa-file-invoice", badge: "Validasi Ke-1 • Administrasi", title: "VALIDASI ADMINISTRASI CREW GO", sect: SECT1, desc: D1, pts: 5, floor: true, questions: [
+    { id: "admin", validasi: 2, short: "Administrasi Outlet", radarLbl: "Admin", icon: "fa-file-invoice", badge: "Validasi Ke-2 • Administrasi", title: "VALIDASI ADMINISTRASI CREW GO", sect: SECT1, desc: D1, pts: 5, floor: true, questions: [
       "Demonstrasikan pengisian DSC",
       "Bagaimanakah seharusnya opening, closing dan update di outlet",
       "Demonstrasikan Cara Mengerjakan Laporan Sales Harian",
@@ -4029,33 +4273,13 @@ select.inp option {
       "Ketika Update display apakah yang harus diperhatikan",
       "Demonstrasikan Cara Buka dan Tutup Kasir",
       "Demonstrasikan Pengisian inventory (Stok Opname / Keluar Masuk)",
-      "Demonstrasikan setoran sales"] },
-    { id: "inisiatif", validasi: 2, short: "Inisiatif", icon: "fa-lightbulb", badge: "Validasi Ke-2 • Minggu Ke-2", title: "PENILAIAN MINGGU KE-2 INISIATIF", sect: "Penilaian Inisiatif Crew • Minggu Ke-2", desc: "Menilai seberapa sering crew bergerak lebih dulu, dari persiapan opening sampai laporan closing.", pts: 5, floor: false, questions: [
-      "Bagaimana Crew datang lebih awal untuk memastikan semua persiapan opening berjalan dengan lancar ?",
-      "Bagaimana Crew memastikan semua perlengkapan kasir sudah siap di gunakan ?",
-      "Bagaimana Crew memeriksa kebersihan area outlet sebelum pelanggan datang.",
-      "Bagaimana Crew memeriksa stok bahan baku sebelum jam operasional dimulai?",
-      "Bagaimana Crew membantu rekan kerja lain yang kesulitan menyiapkan area kerja saat opening.",
-      "Bagaimana Crew jika menemukan area outlet yang kotor saat jam operasional",
-      "Bagaimana Crew menjaga agar stok barang tidak putus produk selama jam kerja berlangsung.",
-      "Bagaimana Crew memastikan area outlet tetap rapi selama jam oprasional.",
-      "Bagaimana Crew memastikan semua peralatan dan mesin dimatikan dengan benar setelah jam operasional.",
-      "Bagaimana Crew memastikan pelanggan mendapatkan pelayanan cepat dan tepat",
-      "Bagaimana Crew menjaga komunikasi yang baik agar pekerjaan berjalan lancar?",
-      "Apakah Crew memastikan semua sampah sudah dibuang dan area dalam keadaan bersih.",
-      "Apakah Crew selalu berkoordinasi dengan tim jika ada kendala operasional mendadak.",
-      "Apakah Crew segera meminta maaf jika terjadi kesalahan dalam oprasional.",
-      "Bagaimana Crew menjaga suasana kerja agar tetap produktif ?.",
-      "Bagaimana Crew memastikan stok produk tetap aman selama jam operasional",
-      "Bagaimana Crew merapikan area kerja agar siap digunakan untuk shift berikutnya.",
-      "Bagaimana Crew berinisiatif mencari solusi jika ada kendala dalam proses closing.",
-      "Apakah Crew membantu membersihkan area outlet setelah outlet tutup.",
-      "Bagaimana Crew melaporkan hasil penjualan , Administrasi dan kondisi outlet kepada Leader dengan tepat waktu"] }
+      "Demonstrasikan setoran sales"] }
   ];
 
   const STORAGE_KEYS = {
     outlets: "geprekin_admin_outlets_v1",
-    modules: "geprekin_admin_modules_v1",
+    modules: "geprekin_admin_modules_v3",
+    authSession: "geprekin_auth_session_v1",
     draft: "geprekin_form_draft_v1",
     idDraft: "geprekin_form_id_v1",
     offlineQueue: "geprekin_offline_queue_v1",
@@ -4101,6 +4325,7 @@ select.inp option {
   }
 
   let draftsMem = loadObj(STORAGE_KEYS.draft);
+  if (draftsMem.inisiatif) { delete draftsMem.inisiatif; }
   let tcDayCacheMem = loadObj(STORAGE_KEYS.tcDayCache);
   let scoreDetailCacheMem = loadObj(STORAGE_KEYS.scoreDetailCache);
   let submittedSessionMem = loadObj(STORAGE_KEYS.submittedSession);
@@ -4255,7 +4480,39 @@ select.inp option {
   function rebuildOutletsIndex() {
     outletsLower = OUTLETS.map(o => String(o || "").toLowerCase());
   }
-  let MODULES = loadStoredArray(STORAGE_KEYS.modules, DEFAULT_MODULES);
+  function normalizeModulesConfig(arr) {
+    const defById = new Map(DEFAULT_MODULES.map(m => [m.id, m]));
+    const defOrder = new Map(DEFAULT_MODULES.map((m, idx) => [m.id, idx]));
+    const cleaned = (Array.isArray(arr) ? arr : [])
+      .filter(m => m && typeof m === "object" && m.id !== "inisiatif" && String(m.short || "").trim().toLowerCase() !== "inisiatif")
+      .map(m => {
+        const def = defById.get(m.id);
+        if (!def) return m;
+        const isLegacyDay = /^day[1-6]/.test(m.id) && /^(VALIDASI PEMAHAMAN DAY|VALIDASI DAY )/i.test(String(m.title || ""));
+        if (isLegacyDay) return cloneData(def);
+        const syncedBadge = String(m.badge || def.badge || "").replace(/Validasi Ke-[12]/i, `Validasi Ke-${def.validasi}`);
+        return {
+          ...def,
+          ...m,
+          validasi: def.validasi,
+          badge: syncedBadge,
+          sub: m.sub || def.sub || "",
+          radarLbl: m.radarLbl || def.radarLbl || ""
+        };
+      });
+    const existingIds = new Set(cleaned.map(m => m.id));
+    DEFAULT_MODULES.forEach(def => {
+      if (!existingIds.has(def.id)) cleaned.push(cloneData(def));
+    });
+    cleaned.sort((a, b) => {
+      if (a.validasi !== b.validasi) return a.validasi - b.validasi;
+      const oa = defOrder.has(a.id) ? defOrder.get(a.id) : 999;
+      const ob = defOrder.has(b.id) ? defOrder.get(b.id) : 999;
+      return oa - ob;
+    });
+    return cleaned.length ? cleaned : cloneData(DEFAULT_MODULES);
+  }
+  let MODULES = normalizeModulesConfig(loadStoredArray(STORAGE_KEYS.modules, DEFAULT_MODULES));
   let activeView = "form";
   let cur = 0;
   let recs = [];
@@ -4283,19 +4540,63 @@ select.inp option {
   let isSyncingQueue = false;
   let lastAggMap = {};
   let activeAdminModIdx = 0;
+  let activeAdminTab = "questions";
   let adminDirty = false;
   const animFrames = {};
   let adminSession = null;
 
-  function isAdminAuthenticated() {
-    if (!adminSession || !adminSession.active) return false;
-    if (Date.now() > adminSession.expiresAt) {
-      adminSession = null;
+  function normalizeUserRole(rawRole, username) {
+    const r = String(rawRole || "").trim().toUpperCase();
+    if (r.includes("TRAINER")) return "TRAINER";
+    if (r.includes("SUPER") || r.includes("ADMIN") || r === "OWNER") return "SUPERADMIN";
+    const u = String(username || "").trim().toLowerCase();
+    if (!r && (u === "admin" || u === "superadmin")) return "SUPERADMIN";
+    return "TRAINER";
+  }
+
+  function loadSavedAuthSession() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.authSession);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.active && parsed.token && Date.now() <= Number(parsed.expiresAt || 0)) {
+        parsed.role = normalizeUserRole(parsed.role, parsed.username);
+        return parsed;
+      }
+      localStorage.removeItem(STORAGE_KEYS.authSession);
+    } catch (e) {}
+    return null;
+  }
+
+  function saveAuthSession(sess) {
+    adminSession = sess;
+    try {
+      if (sess) localStorage.setItem(STORAGE_KEYS.authSession, JSON.stringify(sess));
+      else localStorage.removeItem(STORAGE_KEYS.authSession);
+    } catch (e) {}
+  }
+
+  adminSession = loadSavedAuthSession();
+
+  function isAuthenticated() {
+    if (!adminSession || !adminSession.active || !adminSession.token) return false;
+    if (Date.now() > Number(adminSession.expiresAt || 0)) {
+      saveAuthSession(null);
       updateAdminUI();
+      applyAuthGateUI();
       return false;
     }
     adminSession.expiresAt = Date.now() + ADMIN_SESSION_TTL_MS;
+    try { localStorage.setItem(STORAGE_KEYS.authSession, JSON.stringify(adminSession)); } catch (e) {}
     return true;
+  }
+
+  function isSuperAdmin() {
+    return isAuthenticated() && normalizeUserRole(adminSession.role, adminSession.username) === "SUPERADMIN";
+  }
+
+  function isAdminAuthenticated() {
+    return isSuperAdmin();
   }
 
   let comboMatches = [];
@@ -4306,6 +4607,7 @@ select.inp option {
   let identityCollapsed = false;
   let questionFilter = "all";
   let homeStageFilter = 0;
+  let dashStageFilter = 0;
   let autoNextEnabled = true;
   let mobMatrixVisible = false;
   let autoNextTimer = null;
@@ -4343,8 +4645,6 @@ select.inp option {
     }, 3400);
   }
 
-  function openModal(id) { $(id)?.classList.remove("hidden"); }
-  function closeModal(id) { $(id)?.classList.add("hidden"); }
   function getModalFocusables(modalEl) {
     if (!modalEl) return [];
     return [...modalEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
@@ -4476,6 +4776,11 @@ select.inp option {
     if (hBtn) {
       hBtn.innerHTML = svgIcon(isDark ? "sun" : "moon", 15, "text-[var(--a)]");
       hBtn.title = isDark ? "Ganti ke Tema Terang" : "Ganti ke Tema Gelap";
+    }
+    const gBtn = $("gate-theme-btn");
+    if (gBtn) {
+      gBtn.innerHTML = svgIcon(isDark ? "sun" : "moon", 15, "text-[var(--a)]");
+      gBtn.title = isDark ? "Ganti ke Tema Terang" : "Ganti ke Tema Gelap";
     }
   }
 
@@ -4928,8 +5233,8 @@ select.inp option {
 
     const stageTabs = [
       { v: 0, lbl: `Semua (${MODULES.length})` },
-      { v: 1, lbl: "Ke-1 · SOP Station" },
-      { v: 2, lbl: "Ke-2 · Inisiatif" }
+      { v: 1, lbl: `Ke-1 · ${VMETA[1]}` },
+      { v: 2, lbl: `Ke-2 · ${VMETA[2]}` }
     ];
     const pillsEl = $("home-stage-pills");
     if (pillsEl) {
@@ -4953,6 +5258,7 @@ select.inp option {
           </div>
           <div class="apt-mod-body">
             <div class="apt-title font-bold text-sm sm:text-base tx-main leading-tight line-clamp-1">${esc(m.short)}</div>
+            ${m.sub ? `<div class="text-[10.5px] tx-mu font-medium leading-snug line-clamp-2">${esc(m.sub)}</div>` : ""}
             <div class="text-[11px] tx-mu font-semibold">${m.questions.length} Soal · ${m.pts}p</div>
             <div class="apt-mod-track"><div class="apt-mod-fill" style="width:${mPct}%"></div></div>
             <div class="flex items-center justify-between text-[10.5px] font-extrabold mt-0.5">
@@ -5003,83 +5309,14 @@ select.inp option {
   }
 
   async function openDashboard() {
+    if (!isSuperAdmin()) {
+      showToast("Dashboard hanya dapat diakses oleh role SUPERADMIN.", "err");
+      return;
+    }
     if (activeView === "dashboard") return;
     if (!(await confirmLeaveAdminIfDirty())) return;
     adminDirty = false;
     keepId(); closeSide(); swap(renderDashboardView, false);
-  }
-
-  async function goFormFromDock() {
-    if (activeView === "form") {
-      scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    if (!(await confirmLeaveAdminIfDirty())) return;
-    adminDirty = false;
-    closeSide();
-    swap(() => renderModule(cur));
-  }
-
-  function openModuleSheet() {
-    const drafts = getDrafts();
-    const list = $("module-sheet-list");
-    if (list) {
-      let html = "";
-      [1, 2].forEach(v => {
-        html += `<div class="text-[10px] font-extrabold uppercase tracking-wider tx-mu pt-2 pb-1 px-1">Validasi Ke-${v} · ${esc(VMETA[v])}</div>`;
-        MODULES.forEach((m, i) => {
-          if (m.validasi !== v) return;
-          const totalQ = m.questions.length + 1;
-          const ansCount = countModuleDraftAnswers(drafts[m.id], m.questions.length);
-          const pct = Math.round((ansCount / totalQ) * 100);
-          const isOn = activeView === "form" && i === cur;
-          html += `
-            <button type="button" onclick="App.pickModuleFromSheet(${i})" class="w-full p-3 rounded-2xl border text-left transition flex items-center justify-between gap-3 ${isOn ? "border-[var(--a)] bg-[color-mix(in_srgb,var(--a)_9%,var(--paper))]" : "bdr-line surf-paper hover:bdr-ink"}">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="w-9 h-9 rounded-xl ${isOn ? "bg-[var(--a)] text-white" : "surf-soft border bdr-line text-[var(--a)]"} grid place-items-center shrink-0">${modIcon(m.icon, 16)}</span>
-                <div class="min-w-0">
-                  <div class="font-extrabold text-sm tx-main truncate">${esc(m.short)}</div>
-                  <div class="text-[11px] tx-mu">${ansCount}/${totalQ} terjawab · ${m.pts} poin/soal</div>
-                  <div class="w-32 h-1.5 rounded-full surf-soft overflow-hidden mt-1"><div class="h-full rounded-full ${ansCount === totalQ ? "bg-[var(--ok)]" : "bg-[var(--a)]"}" style="width:${pct}%"></div></div>
-                </div>
-              </div>
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 ${ansCount === totalQ ? "badge-ok" : isOn ? "badge-accent" : "surf-soft tx-mu"}">${ansCount === totalQ ? "Lengkap" : isOn ? "Aktif" : `${ansCount}/${totalQ}`}</span>
-            </button>`;
-        });
-      });
-      list.innerHTML = html;
-    }
-    openModal("module-sheet-modal");
-  }
-
-  function pickModuleFromSheet(i) {
-    closeModal("module-sheet-modal");
-    goModule(i);
-  }
-
-  function renderMobileRail() {
-    const wrap = $("mobile-mod-rail-wrap"), rail = $("mobile-mod-rail");
-    if (!wrap || !rail) return;
-    if (activeView !== "form") {
-      wrap.classList.add("hidden");
-      return;
-    }
-    wrap.classList.remove("hidden");
-    const drafts = getDrafts();
-    rail.innerHTML = MODULES.map((m, i) => {
-      const totalQ = m.questions.length + 1;
-      const ans = countModuleDraftAnswers(drafts[m.id], m.questions.length);
-      const isDone = ans === totalQ;
-      const isOn = i === cur;
-      return `<button type="button" id="rail-mod-${i}" onclick="App.goModule(${i})" class="rail-pill ${isOn ? "on" : ""}">
-        ${modIcon(m.icon, 13)}
-        <span>${esc(m.short)}</span>
-        <span class="rail-cnt ${isDone ? "done" : ""}">${isDone ? "✓" : `${ans}/${totalQ}`}</span>
-      </button>`;
-    }).join("");
-    requestAnimationFrame(() => {
-      $("rail-mod-" + cur)?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    });
   }
 
   function updateBottomDock() {
@@ -5183,11 +5420,21 @@ select.inp option {
   }
 
 
+  function formatModuleNavSub(m, ansCount, totalQ, submitted) {
+    if (ansCount > 0) return `${ansCount}/${totalQ} terjawab${m.sub ? ` · ${m.sub}` : ""}`;
+    if (submitted) return `Terkirim ✓ (${Number(submitted.avg).toFixed(2)})${m.sub ? ` · ${m.sub}` : ""}`;
+    if (m.sub) return `${m.sub} · ${totalQ} Pertanyaan`;
+    return `${totalQ} Pertanyaan (TC Day + SOP)`;
+  }
+
   function renderSidebar() {
     const drafts = getDrafts();
     const doneMap = getActiveCrewDoneMap();
+    const superOn = isSuperAdmin();
     let h = `<button type="button" onclick="App.openHome()" class="nav ${activeView === "home" ? "on" : ""}"><span class="nav-ic">${svgIcon("home", 15)}</span><span>Beranda Modul<small>Pilih materi &amp; progres</small></span></button>`;
-    h += `<button type="button" onclick="App.openDashboard()" class="nav ${activeView === "dashboard" ? "on" : ""}"><span class="nav-ic">${svgIcon("dashboard", 15)}</span><span>Dashboard<small>Analitik, tren &amp; profil crew</small></span></button>`;
+    if (superOn) {
+      h += `<button type="button" onclick="App.openDashboard()" class="nav ${activeView === "dashboard" ? "on" : ""}"><span class="nav-ic">${svgIcon("dashboard", 15)}</span><span>Dashboard<small>Validasi 1 &amp; 2 · Profil crew</small></span></button>`;
+    }
     [1, 2].forEach(v => {
       h += `<p class="nav-h">Validasi Ke-${v} · ${esc(VMETA[v])}</p>`;
       MODULES.forEach((m, i) => {
@@ -5195,11 +5442,17 @@ select.inp option {
           const totalQ = m.questions.length + 1;
           const ansCount = countModuleDraftAnswers(drafts[m.id], m.questions.length);
           const submitted = doneMap[m.id];
-          const progSub = ansCount > 0 ? `${ansCount}/${totalQ} terjawab` : `${totalQ} Pertanyaan (TC Day + SOP)`;
-          h += `<button type="button" onclick="App.goModule(${i})" class="nav ${activeView === "form" && i === cur ? "on" : ""}"><span class="nav-ic">${modIcon(m.icon, 15)}</span><span class="flex-1 truncate">${esc(m.short)}<small>${esc(progSub)}</small></span></button>`;
+          const progSub = formatModuleNavSub(m, ansCount, totalQ, submitted);
+          h += `<button type="button" onclick="App.goModule(${i})" class="nav ${activeView === "form" && i === cur ? "on" : ""}"><span class="nav-ic">${modIcon(m.icon, 15)}</span><span class="flex-1 min-w-0"><span class="block truncate font-bold">${esc(m.short)}</span><small id="nav-sub-${i}">${esc(progSub)}</small></span></button>`;
         }
       });
     });
+    if (superOn) {
+      h += `<p class="nav-h">Menu Superadmin</p>`;
+      h += `<button type="button" onclick="App.openAdminTab('questions')" class="nav ${activeView === "admin" && activeAdminTab === "questions" ? "on" : ""}"><span class="nav-ic">${svgIcon("sliders", 15)}</span><span class="flex-1 min-w-0"><span class="block truncate font-bold">Edit &amp; Ganti Soal</span><small>Ubah soal Validasi 1 &amp; 2</small></span></button>`;
+      h += `<button type="button" onclick="App.openAdminTab('outlets')" class="nav ${activeView === "admin" && activeAdminTab === "outlets" ? "on" : ""}"><span class="nav-ic">${svgIcon("store", 15)}</span><span class="flex-1 min-w-0"><span class="block truncate font-bold">Tambah &amp; Kelola Outlet</span><small>Kelola ${OUTLETS.length} lokasi outlet</small></span></button>`;
+      h += `<button type="button" onclick="App.openAdminTab('settings')" class="nav ${activeView === "admin" && activeAdminTab === "settings" ? "on" : ""}"><span class="nav-ic">${svgIcon("shield", 15)}</span><span class="flex-1 min-w-0"><span class="block truncate font-bold">Kelola Akun &amp; Role</span><small>Tambah Trainer / Superadmin</small></span></button>`;
+    }
     $("nav-menu").innerHTML = h;
     renderMobileRail();
     updateBottomDock();
@@ -5218,7 +5471,7 @@ select.inp option {
 
     const subEl = $("nav-sub-" + modIdx);
     if (subEl) {
-      subEl.textContent = ansCount > 0 ? `${ansCount}/${totalQ} terjawab` : `${totalQ} Pertanyaan (TC Day + SOP)`;
+      subEl.textContent = formatModuleNavSub(m, ansCount, totalQ, submitted);
     }
     const doneEl = $("nav-done-" + modIdx);
     if (doneEl) {
@@ -6371,9 +6624,11 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     const monthSet = new Set();
     const outletCounts = {};
     const mapped = new Array(recs.length);
+    const modMap = new Map(MODULES.map(m => [m.id, m]));
     for (let i = 0; i < recs.length; i++) {
       const r = recs[i] || {};
       const mid = modIdSet.has(r.module_id) ? r.module_id : inferId(r);
+      const validasiKe = modMap.get(mid)?.validasi || Number(r.validasi_ke) || 0;
       const crew = String(r.crew_name || "").trim();
       const email = String(r.crew_email || "").trim().toLowerCase();
       const outlet = String(r.outlet || "").trim();
@@ -6394,7 +6649,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
       const score = Number(r.avg_score) || 0;
       const searchHay = `${crew} ${email} ${vName} ${vRole} ${outlet} ${r.module_title || ""} ${tcDay} ${tcInfo.display} ${tcInfo.statusLabel}`.toLowerCase();
       mapped[i] = {
-        r, i, mid, score, crew, email, outlet, outletLow, vName, vRole, vLabel,
+        r, i, mid, validasiKe, score, crew, email, outlet, outletLow, vName, vRole, vLabel,
         crewKey, tcDay, tcInfo, tcBadgeHtml, mKey, date, searchHay
       };
     }
@@ -6571,9 +6826,24 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
   }
 
   function inferId(r) {
-    if (MODULES.some(m => m.id === r.module_id)) return r.module_id;
     const t = String(r.module_title || "").toUpperCase();
-    const k = [["KASIR", "kasir"], ["NASI", "nasi"], ["SAMBAL", "sambal"], ["GANGNAM", "sambal"], ["AYAM", "ayam"], ["ADMINISTRASI", "admin"], ["INISIATIF", "inisiatif"]].find(a => t.includes(a[0]));
+    if (r.module_id === "admin" && t.includes("DAY 2")) return "day2_admin";
+    if (r.module_id === "admin" && t.includes("DAY 4")) return "day4_5_admin";
+    if (MODULES.some(m => m.id === r.module_id)) return r.module_id;
+    const k = [
+      ["DAY 1", "day1_ops"],
+      ["DAY 2", "day2_admin"],
+      ["DAY 3", "day3_praktek"],
+      ["DAY 4", "day4_5_admin"],
+      ["DAY 6", "day6_7_shift"],
+      ["ON SHIFT", "day6_7_shift"],
+      ["KASIR", "kasir"],
+      ["NASI", "nasi"],
+      ["SAMBAL", "sambal"],
+      ["GANGNAM", "sambal"],
+      ["AYAM", "ayam"],
+      ["ADMINISTRASI", "admin"]
+    ].find(a => t.includes(a[0]));
     return k ? k[1] : "lainnya";
   }
 
@@ -6585,7 +6855,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     return nm ? `name:${nm}|${out}` : "";
   }
 
-  function getFilteredRecords() {
+  function getBaseFilteredRecords() {
     if (indexedRecs.length !== recs.length) rebuildIndexedRecords();
     const rawQ = $("filter-search")?.value || "";
     const q = rawQ.toLowerCase().trim();
@@ -6598,13 +6868,11 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
 
     const mf = $("filter-module")?.value || "ALL";
     const mKey = $("filter-month")?.value || "ALL";
-    const oFilter = $("filter-outlet")?.value || "ALL";
-    const vFilter = $("filter-validator")?.value || "ALL";
     const stFilter = $("filter-status")?.value || "ALL";
-    const hasAnyFilter = mKey !== "ALL" || mf !== "ALL" || stFilter !== "ALL" || Boolean(q) || outTokens.length > 0;
+    const hasAnyFilter = mKey !== "ALL" || mf !== "ALL" || stFilter !== "ALL" || Boolean(q) || outTokens.length > 0 || dashStageFilter !== 0;
     $("filter-reset-btn")?.classList.toggle("hidden", !hasAnyFilter);
 
-    if (!hasAnyFilter) {
+    if (mKey === "ALL" && mf === "ALL" && stFilter === "ALL" && !q && !outTokens.length) {
       return indexedRecs;
     }
     const out = [];
@@ -6626,6 +6894,24 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
       out.push(x);
     }
     return out;
+  }
+
+  function getFilteredRecords() {
+    const base = getBaseFilteredRecords();
+    if (dashStageFilter === 0) return base;
+    return base.filter(x => x.validasiKe === dashStageFilter);
+  }
+
+  function setDashStageFilter(v) {
+    dashStageFilter = v === 1 || v === 2 ? v : 0;
+    refreshModuleFilterOptions();
+    const sel = $("filter-module");
+    if (sel && dashStageFilter !== 0 && sel.value !== "ALL") {
+      const mod = MODULES.find(m => m.id === sel.value);
+      if (!mod || mod.validasi !== dashStageFilter) sel.value = "ALL";
+    }
+    lastMatrixHeadSig = "";
+    renderAll(false, false);
   }
 
   /* ==================== DASHBOARD OUTLET AUTOCOMPLETE & FILTER ==================== */
@@ -6765,9 +7051,12 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
   }
 
   function resetDashboardFilters() {
+    dashStageFilter = 0;
+    lastMatrixHeadSig = "";
     if ($("filter-search")) $("filter-search").value = "";
     if ($("filter-outlet")) $("filter-outlet").value = "";
     if ($("filter-month")) $("filter-month").value = "ALL";
+    refreshModuleFilterOptions();
     if ($("filter-module")) $("filter-module").value = "ALL";
     if ($("filter-status")) $("filter-status").value = "ALL";
     if ($("outlet-card-search")) $("outlet-card-search").value = "";
@@ -6824,8 +7113,10 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
           c.tcDayHistory.push(disp);
         }
       }
-      c.by[x.mid] = x.score;
-      c.attempts[x.mid] = (c.attempts[x.mid] || 0) + 1;
+      if (mod[x.mid]) {
+        c.by[x.mid] = x.score;
+        c.attempts[x.mid] = (c.attempts[x.mid] || 0) + 1;
+      }
       c.history.push(x);
     }
 
@@ -6834,10 +7125,32 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
       const c = crewArr[i];
       const vals = Object.values(c.by);
       c.n = vals.length;
-      let sum = 0;
-      for (let j = 0; j < vals.length; j++) sum += vals[j];
-      c.avg = vals.length ? (sum / vals.length) : 0;
+      if (vals.length) {
+        let sum = 0;
+        for (let j = 0; j < vals.length; j++) sum += vals[j];
+        c.avg = sum / vals.length;
+      } else if (c.history.length) {
+        let sum = 0;
+        for (let j = 0; j < c.history.length; j++) sum += c.history[j].score;
+        c.avg = sum / c.history.length;
+      } else {
+        c.avg = 0;
+      }
       c.passed = c.avg >= PASSING_SCORE;
+      let v1s = 0, v1c = 0, v2s = 0, v2c = 0;
+      for (let mIdx = 0; mIdx < MODULES.length; mIdx++) {
+        const modItem = MODULES[mIdx];
+        const sc = c.by[modItem.id];
+        if (sc == null) continue;
+        if (modItem.validasi === 1) { v1s += sc; v1c++; }
+        else if (modItem.validasi === 2) { v2s += sc; v2c++; }
+      }
+      c.v1Count = v1c;
+      c.v1Avg = v1c ? (v1s / v1c) : null;
+      c.v1Passed = c.v1Avg != null ? c.v1Avg >= PASSING_SCORE : null;
+      c.v2Count = v2c;
+      c.v2Avg = v2c ? (v2s / v2c) : null;
+      c.v2Passed = c.v2Avg != null ? c.v2Avg >= PASSING_SCORE : null;
     }
     crewArr.sort((a, b) => b.avg - a.avg || b.n - a.n);
 
@@ -6894,12 +7207,70 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     inp.focus();
   }
 
+  function renderDashStageOverview(baseRows) {
+    const el = $("dash-stage-overview");
+    if (!el) return;
+    const summarizeStage = v => {
+      const sub = baseRows.filter(x => x.validasiKe === v);
+      let scored = 0, sum = 0, pass = 0;
+      const crews = new Set();
+      for (let i = 0; i < sub.length; i++) {
+        const x = sub[i];
+        if (x.score > 0) {
+          scored++;
+          sum += x.score;
+          if (x.score >= PASSING_SCORE) pass++;
+        }
+        if (x.crewKey) crews.add(x.crewKey);
+      }
+      return {
+        total: sub.length,
+        crews: crews.size,
+        avg: scored ? (sum / scored) : 0,
+        passPct: scored ? Math.round((pass / scored) * 100) : 0
+      };
+    };
+    const s1 = summarizeStage(1), s2 = summarizeStage(2);
+    const tabs = [
+      { v: 0, lbl: `Semua (${baseRows.length})` },
+      { v: 1, lbl: `Validasi Ke-1 · ${VMETA[1]} (${s1.total})` },
+      { v: 2, lbl: `Validasi Ke-2 · ${VMETA[2]} (${s2.total})` }
+    ];
+    el.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs font-extrabold uppercase tracking-wider tx-mu">Pemisahan Tahap Validasi</div>
+        <div class="flex flex-wrap gap-1.5">
+          ${tabs.map(t => `<button type="button" onclick="App.setDashStageFilter(${t.v})" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${dashStageFilter === t.v ? "bg-[var(--a)] border-[var(--a)] text-white" : "surf-paper bdr-line tx-main hover:bdr-ink"}">${esc(t.lbl)}</button>`).join("")}
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-3">
+        ${[{ v: 1, st: s1 }, { v: 2, st: s2 }].map(({ v, st }) => {
+          const isOn = dashStageFilter === v;
+          return `<button type="button" onclick="App.setDashStageFilter(${isOn ? 0 : v})" class="card p-4 text-left lift transition border-2 ${isOn ? "border-[var(--a)] bg-[color-mix(in_srgb,var(--a)_7%,var(--paper))]" : "bdr-line"}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[var(--a)]">
+                  <span>Validasi Ke-${v}</span>
+                  ${isOn ? `<span class="px-1.5 py-0.5 rounded-full badge-accent text-[9.5px]">Filter Aktif</span>` : ""}
+                </div>
+                <div class="font-extrabold tx-main text-base sm:text-lg truncate mt-0.5">${esc(VMETA[v])}</div>
+                <div class="text-[11px] tx-mu mt-0.5">${st.total} data · ${st.crews} crew · Lulus ${st.passPct}%</div>
+              </div>
+              <div class="gavg sc-${lvOf(st.avg)} shrink-0">${st.avg ? st.avg.toFixed(2) : "-"}<small>rata-rata</small></div>
+            </div>
+          </button>`;
+        }).join("")}
+      </div>`;
+  }
+
   function renderAll(keepLimit = false, animate = false) {
     if (!keepLimit) {
       crewLimit = CREW_PAGE_SIZE;
       outletLimit = OUTLET_PAGE_SIZE;
       historyLimit = HISTORY_PAGE_SIZE;
     }
+    const baseRows = getBaseFilteredRecords();
+    renderDashStageOverview(baseRows);
     const rows = getFilteredRecords();
     const aggregated = agg(rows);
     lastFilteredRows = rows;
@@ -7094,7 +7465,8 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
 
   function renderGroups(aggregated) {
     const { mod } = aggregated;
-    $("mat-groups").innerHTML = [1, 2].map(v => {
+    const stages = dashStageFilter === 0 ? [1, 2] : [dashStageFilter];
+    $("mat-groups").innerHTML = stages.map(v => {
       const ms = MODULES.filter(m => m.validasi === v), have = ms.filter(m => mod[m.id]?.c);
       const ga = have.length ? have.reduce((a, m) => a + mod[m.id].s / mod[m.id].c, 0) / have.length : 0;
       return `<div class="card p-5 lift">
@@ -7119,25 +7491,41 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     }).join("");
   }
 
+  function getVisibleMatrixModules() {
+    return dashStageFilter === 0 ? MODULES : MODULES.filter(m => m.validasi === dashStageFilter);
+  }
+
   function ensureMatrixHeader() {
     const headEl = $("matrix-head");
     if (!headEl) return;
-    const sig = MODULES.map(m => `${m.id}:${m.validasi}:${m.short}`).join("|");
+    const visMods = getVisibleMatrixModules();
+    const sig = `${dashStageFilter}|` + visMods.map(m => `${m.id}:${m.validasi}:${m.short}`).join("|");
     if (sig === lastMatrixHeadSig && headEl.children.length > 0) return;
     lastMatrixHeadSig = sig;
+    const stages = dashStageFilter === 0 ? [1, 2] : [dashStageFilter];
+    const groupHeaders = stages.map(v => {
+      const cnt = visMods.filter(m => m.validasi === v).length;
+      return `<th colspan="${cnt + (dashStageFilter === 0 ? 1 : 0)}" class="th vg">Validasi Ke-${v} · ${esc(VMETA[v])}</th>`;
+    }).join("");
+    const modHeaders = stages.map(v => {
+      const cols = visMods.filter(m => m.validasi === v).map(m => `<th class="th" title="${esc(m.title)}">${esc(m.radarLbl || m.short)}</th>`).join("");
+      return cols + (dashStageFilter === 0 ? `<th class="th">Rata2 V${v}</th>` : "");
+    }).join("");
     headEl.innerHTML = `<tr>
       <th rowspan="2" class="th l">Crew / Outlet</th>
-      ${[1, 2].map(v => `<th colspan="${MODULES.filter(m => m.validasi === v).length}" class="th vg">Validasi Ke-${v}</th>`).join("")}
-      <th rowspan="2" class="th">Rata-rata</th>
+      ${groupHeaders}
+      <th rowspan="2" class="th">${dashStageFilter === 0 ? "Rata2 Total" : `Rata2 V${dashStageFilter}`}</th>
       <th rowspan="2" class="th">Status</th>
     </tr>
-    <tr>${MODULES.map(m => `<th class="th" title="${esc(m.title)}">${esc(m.short)}</th>`).join("")}</tr>`;
+    <tr>${modHeaders}</tr>`;
   }
 
   function renderDesktopMatrix(aggregated) {
     ensureMatrixHeader();
     const list = aggregated?.list || [];
     const showCrews = list.slice(0, crewLimit);
+    const visMods = getVisibleMatrixModules();
+    const stages = dashStageFilter === 0 ? [1, 2] : [dashStageFilter];
     const bodyEl = $("matrix-body");
     if (!bodyEl) return;
     bodyEl.innerHTML = showCrews.length ? showCrews.map((c, i) => `
@@ -7153,16 +7541,25 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
             ${c.tcBadgeLatest || ""}
           </div>
         </td>
-        ${MODULES.map(m => {
-          const s = c.by[m.id];
-          const att = c.attempts[m.id] || 0;
-          return `<td class="px-1.5 py-2 text-center">${s
-            ? `<span class="cell sc-${lvOf(s)}">${s.toFixed(2)}</span>${att > 1 ? `<div class="text-[9px] tx-mu font-semibold">${att}x uji</div>` : ""}`
+        ${stages.map(v => {
+          const cells = visMods.filter(m => m.validasi === v).map(m => {
+            const s = c.by[m.id];
+            const att = c.attempts[m.id] || 0;
+            return `<td class="px-1.5 py-2 text-center">${s
+              ? `<span class="cell sc-${lvOf(s)}">${s.toFixed(2)}</span>${att > 1 ? `<div class="text-[9px] tx-mu font-semibold">${att}x uji</div>` : ""}`
+              : `<span class="tx-mu opacity-40">–</span>`}</td>`;
+          }).join("");
+          if (dashStageFilter !== 0) return cells;
+          const stageAvg = v === 1 ? c.v1Avg : c.v2Avg;
+          const stageCnt = v === 1 ? c.v1Count : c.v2Count;
+          const stageCol = `<td class="px-2 py-2 text-center surf-soft">${stageAvg != null
+            ? `<span class="cell sc-${lvOf(stageAvg)}">${stageAvg.toFixed(2)}</span><div class="text-[9px] tx-mu font-semibold">${stageCnt}/5</div>`
             : `<span class="tx-mu opacity-40">–</span>`}</td>`;
+          return cells + stageCol;
         }).join("")}
         <td class="px-3 py-2 text-center">
           <span class="cell big sc-${lvOf(c.avg)}">${c.avg.toFixed(2)}</span>
-          <div class="text-[10px] tx-mu mt-0.5">${c.n}/${MODULES.length} materi</div>
+          <div class="text-[10px] tx-mu mt-0.5">${c.n}/${visMods.length} materi</div>
         </td>
         <td class="px-3 py-2 text-center whitespace-nowrap">
           ${c.passed
@@ -7170,7 +7567,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
             : `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full badge-warn">${svgIcon("alert", 11)}Re-Training</span>`}
         </td>
       </tr>`).join("")
-      : `<tr><td colspan="${MODULES.length + 3}" class="py-10 text-center tx-mu"><div class="flex flex-col items-center gap-2">${svgIcon("inbox", 24, "opacity-50")}<span>Belum ada nilai crew yang sesuai filter.</span></div></td></tr>`;
+      : `<tr><td colspan="${visMods.length + (dashStageFilter === 0 ? 5 : 3)}" class="py-10 text-center tx-mu"><div class="flex flex-col items-center gap-2">${svgIcon("inbox", 24, "opacity-50")}<span>Belum ada nilai crew yang sesuai filter.</span></div></td></tr>`;
   }
 
   function renderMobileCrewCards(aggregated) {
@@ -7178,7 +7575,8 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     if (!mobCrewEl) return;
     const list = aggregated?.list || [];
     const showCrews = list.slice(0, crewLimit);
-    const shortLabels = MODULES.map(m => ({ id: m.id, lbl: m.short.replace(/^SOP\s+/i, "") }));
+    const visMods = getVisibleMatrixModules();
+    const shortLabels = visMods.map(m => ({ id: m.id, v: m.validasi, lbl: m.radarLbl || m.short.replace(/^SOP\s+/i, "") }));
     mobCrewEl.innerHTML = showCrews.length ? showCrews.map((c, i) => `
       <div role="button" tabindex="0" data-crew-key="${esc(c.key)}" onclick="App.openCrewDetail(this.dataset.crewKey)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openCrewDetail(this.dataset.crewKey);}" class="p-3.5 rounded-2xl surf-paper border bdr-line hover:bdr-ink cursor-pointer space-y-2.5">
         <div class="flex items-start justify-between gap-2.5">
@@ -7202,9 +7600,13 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
         <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t bdr-line text-[11px]">
           <div class="flex flex-wrap items-center gap-1.5">
             ${c.tcBadgeLatest || `<span class="tx-mu text-[10.5px]">TC Day belum diisi</span>`}
-            <span class="tx-mu font-semibold cp-num">· ${c.n}/${MODULES.length} materi</span>
+            <span class="tx-mu font-semibold cp-num">· ${c.n}/${visMods.length} materi</span>
           </div>
-          <span class="text-[var(--a)] font-extrabold inline-flex items-center gap-0.5 text-[11px]">Profil ${svgIcon("arrowUpRight", 11)}</span>
+          <div class="flex items-center gap-1.5">
+            ${c.v1Avg != null ? `<span class="px-1.5 py-0.5 rounded-md surf-soft border bdr-line text-[10px] font-extrabold">V1: ${c.v1Avg.toFixed(2)}</span>` : ""}
+            ${c.v2Avg != null ? `<span class="px-1.5 py-0.5 rounded-md surf-soft border bdr-line text-[10px] font-extrabold">V2: ${c.v2Avg.toFixed(2)}</span>` : ""}
+            <span class="text-[var(--a)] font-extrabold inline-flex items-center gap-0.5 text-[11px]">Profil ${svgIcon("arrowUpRight", 11)}</span>
+          </div>
         </div>
         <div class="grid grid-cols-3 gap-1.5">
           ${shortLabels.map(m => {
@@ -7274,7 +7676,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
         <td class="py-3 px-4 font-semibold tx-main">${esc(x.crew || "-")}</td>
         <td class="py-3 px-4 tx-mu">${esc(x.outlet || "-")}</td>
         <td class="py-3 px-4 tx-main font-medium">${esc(x.vLabel || "-")}</td>
-        <td class="py-3 px-4 text-center cp-num">${esc(r.validasi_ke || "-")}</td>
+        <td class="py-3 px-4 text-center cp-num"><span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full surf-soft border bdr-line">Ke-${esc(x.validasiKe || r.validasi_ke || "-")}</span></td>
         <td class="py-3 px-4 text-center whitespace-nowrap">${x.tcBadgeHtml || `<span class="tx-mu opacity-40">–</span>`}</td>
         <td class="py-3 px-4 text-center">${ok ? `<span class="cell sc-${lvOf(score)}">${score.toFixed(2)}</span>` : "-"}</td>
         <td class="py-3 px-4 whitespace-nowrap tx-mu">${esc(r.predikat || (ok ? getPredikat(score) : "-"))}</td>
@@ -7316,7 +7718,7 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     const axes = MODULES.map((m, i) => {
       const [ax, ay] = pt(i, 1);
       const [lx, ly] = pt(i, 1.24);
-      const lbl = m.short.replace(/^SOP\s+/i, "").slice(0, 12);
+      const lbl = m.radarLbl || m.short.replace(/^SOP\s+/i, "").slice(0, 12);
       const anchor = Math.abs(lx - cx) < 8 ? "middle" : lx > cx ? "start" : "end";
       return `<line x1="${cx}" y1="${cy}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>
         <text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="${anchor}" font-size="9" font-weight="800" fill="var(--mu)">${esc(lbl)}</text>`;
@@ -7565,14 +7967,50 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
         </div>
       </div>
 
-      <!-- Capaian per Materi -->
-      <div>
-        <div class="cp-sec-head">
-          <h4 class="cp-sec-title">${svgIcon("layers", 13, "text-[var(--a)]")} Capaian per Materi</h4>
-          <span class="text-[11px] font-bold tx-mu cp-num">${c.n} dari ${MODULES.length} selesai</span>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-2.5">${modCards}</div>
-      </div>
+      <!-- Capaian per Materi (Dipisah Validasi Ke-1 & Ke-2) -->
+      ${[1, 2].map(v => {
+        const vAvg = v === 1 ? c.v1Avg : c.v2Avg;
+        const vCnt = v === 1 ? c.v1Count : c.v2Count;
+        const vMods = MODULES.filter(m => m.validasi === v);
+        const vCards = vMods.map(m => {
+          const s = c.by[m.id];
+          const att = c.attempts[m.id] || 0;
+          const modTcBadge = renderTcDayBadge(c.tcDayByMod[m.id] || "");
+          const hasScore = s != null;
+          const mLv = hasScore ? lvOf(s) : 0;
+          const barW = hasScore ? (s / 5 * 100).toFixed(1) : 0;
+          return `<div class="cp-mod-card ${hasScore ? "" : "empty"}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-xl ${hasScore ? "badge-accent" : "surf-soft border bdr-line tx-mu"} grid place-items-center shrink-0">
+                  ${modIcon(m.icon, 14)}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold tx-main truncate">${esc(m.short)}</div>
+                  <div class="text-[10px] font-semibold tx-mu">Validasi Ke-${m.validasi}</div>
+                </div>
+              </div>
+              ${hasScore
+                ? `<span class="cell sc-${mLv} shrink-0">${s.toFixed(2)}</span>`
+                : `<span class="text-[11px] font-bold tx-mu px-2 py-0.5 rounded-lg surf-soft border bdr-line shrink-0">Belum</span>`}
+            </div>
+            <div class="cp-bar"><i class="${hasScore ? `b-${mLv}` : ""}" style="width:${barW}%"></i></div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+              <span class="${hasScore ? "tx-main font-semibold" : "tx-mu italic"} truncate">
+                ${hasScore ? `${esc(getPredikat(s))}${att > 1 ? ` · ${att}x uji` : ""}` : "Menunggu validasi"}
+              </span>
+              ${modTcBadge}
+            </div>
+          </div>`;
+        }).join("");
+        return `<div>
+          <div class="cp-sec-head">
+            <h4 class="cp-sec-title">${svgIcon("layers", 13, "text-[var(--a)]")} Validasi Ke-${v} · ${esc(VMETA[v])}</h4>
+            <span class="text-[11px] font-bold tx-mu cp-num">${vCnt}/${vMods.length} selesai${vAvg != null ? ` · Rata-rata <b class="tx-main">${vAvg.toFixed(2)}</b>` : ""}</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2.5">${vCards}</div>
+        </div>`;
+      }).join("")}
 
       <!-- Riwayat Validasi (Timeline) -->
       <div>
@@ -7619,12 +8057,17 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     const tcLine = tcInfo.hasValue
       ? `${tcInfo.display}${tcInfo.statusLabel ? ` (${tcInfo.statusLabel})` : ""}`
       : "Belum tercatat";
-    const modLines = MODULES.map(m => {
-      const s = c.by[m.id];
-      const mInfo = getTcDayInfo(c.tcDayByMod[m.id] || "");
-      const mTcTxt = mInfo.hasValue ? ` · ${mInfo.display}${mInfo.statusLabel ? ` [${mInfo.statusLabel}]` : ""}` : "";
-      return `• ${m.short}: ${s != null ? `${s.toFixed(2)} (${getPredikat(s)})${mTcTxt}` : "Belum divalidasi"}`;
-    }).join("\n");
+    const modLines = [1, 2].map(v => {
+      const vAvg = v === 1 ? c.v1Avg : c.v2Avg;
+      const head = `*Validasi Ke-${v} (${VMETA[v]})*${vAvg != null ? ` — Rata-rata: ${vAvg.toFixed(2)}` : ""}`;
+      const rows = MODULES.filter(m => m.validasi === v).map(m => {
+        const s = c.by[m.id];
+        const mInfo = getTcDayInfo(c.tcDayByMod[m.id] || "");
+        const mTcTxt = mInfo.hasValue ? ` · ${mInfo.display}${mInfo.statusLabel ? ` [${mInfo.statusLabel}]` : ""}` : "";
+        return `• ${m.short}: ${s != null ? `${s.toFixed(2)} (${getPredikat(s)})${mTcTxt}` : "Belum divalidasi"}`;
+      }).join("\n");
+      return `${head}\n${rows}`;
+    }).join("\n\n");
 
     return `🪪 *PROFIL EVALUASI CREW GO — GEPREKINAJA*
 --------------------------------------
@@ -7633,11 +8076,10 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
 • Email         : ${c.email || "-"}
 • Gabung TC Day : ${tcLine}${c.tcDayHistory.length > 1 ? ` | Riwayat: ${c.tcDayHistory.join(" → ")}` : ""}
 --------------------------------------
-📊 *RATA-RATA : ${c.avg.toFixed(2)} / 5.00* (${c.passed ? "✅ LULUS KKM ≥ 3.50" : "⚠️ RE-TRAINING < 3.50"})
-🏅 *PREDIKAT  : ${getPredikat(c.avg)}*
-📚 *KELENGKAPAN : ${c.n}/${MODULES.length} materi (${c.history.length}x validasi)*
+📊 *RATA-RATA TOTAL : ${c.avg.toFixed(2)} / 5.00* (${c.passed ? "✅ LULUS KKM ≥ 3.50" : "⚠️ RE-TRAINING < 3.50"})
+🏅 *PREDIKAT        : ${getPredikat(c.avg)}*
+📚 *KELENGKAPAN     : ${c.n}/${MODULES.length} materi (${c.history.length}x validasi)*
 --------------------------------------
-*Capaian per Materi:*
 ${modLines}`;
   }
 
@@ -7652,6 +8094,7 @@ ${modLines}`;
   }
 
   function exportCSV(mode = "matrix") {
+    if (!isSuperAdmin()) { showToast("Hanya SUPERADMIN yang dapat mengunduh laporan.", "err"); return; }
     const rowsData = getFilteredRecords();
     let csvRows, filename;
     if (mode === "history") {
@@ -7672,13 +8115,16 @@ ${modLines}`;
       filename = `riwayat-validasi-detail-${getTodayLocalISO()}.csv`;
     } else {
       const { list } = agg(rowsData);
+      const visMods = getVisibleMatrixModules();
       csvRows = [
-        ["Crew", "Email Crew", "Outlet", "Gabung TC Day", "Status TC Day", ...MODULES.map(m => m.short), "Rata-rata", "Status"],
+        ["Crew", "Email Crew", "Outlet", "Gabung TC Day", "Status TC Day", ...visMods.map(m => `V${m.validasi} - ${m.short}`), "Rata-rata V1", "Rata-rata V2", "Rata-rata Total", "Status"],
         ...list.map(c => {
           const tci = getTcDayInfo(c.tcDayLatest);
           return [
             c.name, c.email, c.outlet, tci.display || "", tci.statusLabel || "",
-            ...MODULES.map(m => c.by[m.id] != null ? c.by[m.id].toFixed(2) : ""),
+            ...visMods.map(m => c.by[m.id] != null ? c.by[m.id].toFixed(2) : ""),
+            c.v1Avg != null ? c.v1Avg.toFixed(2) : "",
+            c.v2Avg != null ? c.v2Avg.toFixed(2) : "",
             c.avg.toFixed(2),
             c.passed ? "LULUS" : "RE-TRAINING"
           ];
@@ -7699,25 +8145,295 @@ ${modLines}`;
     const sel = $("filter-module");
     if (!sel) return;
     const prev = sel.value || "ALL";
-    sel.innerHTML = `<option value="ALL">Semua Materi</option>`
-      + MODULES.map(m => `<option value="${esc(m.id)}">Ke-${m.validasi} · ${esc(m.short)}</option>`).join("")
-      + `<option value="lainnya">Data Lama / Lainnya</option>`;
+    const stages = dashStageFilter === 0 ? [1, 2] : [dashStageFilter];
+    const groupsHtml = stages.map(v => {
+      const opts = MODULES.filter(m => m.validasi === v)
+        .map(m => `<option value="${esc(m.id)}">Ke-${m.validasi} · ${esc(m.short)}</option>`).join("");
+      return `<optgroup label="Validasi Ke-${v} · ${esc(VMETA[v])}">${opts}</optgroup>`;
+    }).join("");
+    sel.innerHTML = `<option value="ALL">Semua Materi</option>${groupsHtml}<option value="lainnya">Data Lama / Lainnya</option>`;
     if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
   }
 
   /* ==================== ADMIN PANEL ==================== */
+  /* ==================== AUTH GATE, ROLE ACCESS & SELF-SERVICE PASSWORD ==================== */
+  function applyAuthGateUI() {
+    const logged = isAuthenticated();
+    const superOn = isSuperAdmin();
+    $("auth-gate")?.classList.toggle("hidden", logged);
+    $("app-shell")?.classList.toggle("hidden", !logged);
+    $("mobile-bottom-nav")?.classList.toggle("hidden", !logged);
+
+    $("header-admin-btn")?.classList.toggle("hidden", !superOn);
+    if ($("header-admin-btn")) $("header-admin-btn").classList.toggle("sm:inline-flex", superOn);
+    $("home-progres-btn")?.classList.toggle("hidden", !superOn);
+    $("home-superadmin-shortcuts")?.classList.toggle("hidden", !superOn);
+    $("home-trainer-account-card")?.classList.toggle("hidden", !logged || superOn);
+    $("mob-tab-dashboard")?.classList.toggle("hidden", !superOn);
+    $("mob-tab-account")?.classList.toggle("hidden", !logged || superOn);
+
+    if (logged) {
+      const uName = adminSession.name ? `${adminSession.name} (${adminSession.username})` : adminSession.username;
+      const role = normalizeUserRole(adminSession.role, adminSession.username);
+      if ($("sidebar-user-name")) $("sidebar-user-name").textContent = uName;
+      if ($("sidebar-user-role")) {
+        $("sidebar-user-role").textContent = role;
+        $("sidebar-user-role").className = `inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${role === "SUPERADMIN" ? "badge-ok" : "badge-accent"}`;
+      }
+      if (!superOn && (activeView === "dashboard" || activeView === "admin")) {
+        renderHomeView();
+      }
+    }
+  }
+
+  function prefillValidatorFromSession() {
+    if (!isAuthenticated()) return;
+    const u = String(adminSession.username || "").trim();
+    if (!idBackup.validator_email && u.includes("@")) idBackup.validator_email = u;
+    if (!idBackup.validator_name && adminSession.name) idBackup.validator_name = adminSession.name;
+    if (!idBackup.validator_role && adminSession.role === "TRAINER") idBackup.validator_role = "TRAINER";
+    try { localStorage.setItem(STORAGE_KEYS.idDraft, JSON.stringify(idBackup)); } catch (e) {}
+  }
+
+  function togglePassVisibility(inputId, btn) {
+    const inp = $(inputId);
+    if (!inp) return;
+    const isPw = inp.type === "password";
+    inp.type = isPw ? "text" : "password";
+    if (btn) btn.textContent = isPw ? "Tutup" : "Lihat";
+  }
+
+  async function handleGateLogin(e) {
+    e.preventDefault();
+    const u = ($("gate-login-user")?.value || "").trim();
+    const p = $("gate-login-pass")?.value || "";
+    const btn = $("gate-login-btn"), err = $("gate-login-error");
+    err?.classList.add("hidden");
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `${svgIcon("spinner", 14, "animate-spin mr-1.5")}Memverifikasi...`;
+    }
+    try {
+      const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "login", username: u, password: p })
+      });
+      const d = await res.json();
+      if (d && d.status === "success" && d.admin_token) {
+        const role = normalizeUserRole(d.role, d.username || u);
+        saveAuthSession({
+          active: true,
+          username: d.username || u,
+          name: d.name || "",
+          role,
+          token: d.admin_token,
+          expiresAt: Date.now() + ADMIN_SESSION_TTL_MS
+        });
+        if ($("gate-login-pass")) $("gate-login-pass").value = "";
+        prefillValidatorFromSession();
+        applyAuthGateUI();
+        updateAdminUI();
+        renderModule(0);
+        renderHomeView();
+        syncConfigFromSheet();
+        if (role === "SUPERADMIN") fetchDashboardData(false, true);
+        showToast(`Selamat datang, ${adminSession.name || adminSession.username} (${role})!`, "ok");
+      } else {
+        if (err) {
+          err.textContent = d?.message || "Email / Username atau password tidak valid.";
+          err.classList.remove("hidden");
+        }
+      }
+    } catch (ex) {
+      if (err) {
+        err.textContent = "Gagal menghubungi Google Spreadsheet. Cek koneksi internet atau deployment Apps Script.";
+        err.classList.remove("hidden");
+      }
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Masuk";
+      }
+    }
+  }
+
+  function openAccountModal() {
+    if (!isAuthenticated()) return;
+    closeSide();
+    const role = normalizeUserRole(adminSession.role, adminSession.username);
+    if ($("account-modal-user")) $("account-modal-user").textContent = adminSession.name ? `${adminSession.name} · ${adminSession.username}` : adminSession.username;
+    if ($("account-modal-role")) {
+      $("account-modal-role").textContent = role;
+      $("account-modal-role").className = `text-[10.5px] font-extrabold uppercase px-2.5 py-1 rounded-full shrink-0 ${role === "SUPERADMIN" ? "badge-ok" : "badge-accent"}`;
+    }
+    if ($("self-old-pass")) $("self-old-pass").value = "";
+    if ($("self-new-pass")) $("self-new-pass").value = "";
+    if ($("self-confirm-pass")) $("self-confirm-pass").value = "";
+    $("self-pass-error")?.classList.add("hidden");
+    openModal("account-modal");
+    setTimeout(() => $("self-old-pass")?.focus(), 60);
+  }
+
+  async function handleSelfPasswordChange(e) {
+    e.preventDefault();
+    if (!isAuthenticated()) return;
+    const oldP = $("self-old-pass")?.value || "";
+    const newP = $("self-new-pass")?.value || "";
+    const cfmP = $("self-confirm-pass")?.value || "";
+    const err = $("self-pass-error"), btn = $("self-pass-btn");
+    err?.classList.add("hidden");
+    if (newP.length < 6) {
+      if (err) { err.textContent = "Password baru minimal 6 karakter."; err.classList.remove("hidden"); }
+      return;
+    }
+    if (newP !== cfmP) {
+      if (err) { err.textContent = "Konfirmasi password baru tidak sama."; err.classList.remove("hidden"); }
+      return;
+    }
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `${svgIcon("spinner", 14, "animate-spin mr-1.5")}Menyimpan...`;
+    }
+    try {
+      const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "update_admin",
+          old_username: adminSession.username,
+          old_password: oldP,
+          new_username: adminSession.username,
+          new_password: newP,
+          admin_token: adminSession.token
+        })
+      });
+      const d = await res.json();
+      if (d && d.status === "success") {
+        closeModal("account-modal");
+        showToast("Password akun Anda berhasil diperbarui di Google Sheet!", "ok");
+      } else if (err) {
+        err.textContent = d?.message || "Gagal memperbarui password.";
+        err.classList.remove("hidden");
+      }
+    } catch (ex) {
+      if (err) { err.textContent = "Gagal menghubungi Google Spreadsheet."; err.classList.remove("hidden"); }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "Simpan Password Baru"; }
+    }
+  }
+
+  async function fetchAdminUsers() {
+    if (!isSuperAdmin()) return;
+    const list = $("superadmin-users-list");
+    if (list) list.innerHTML = `<div class="text-xs tx-mu py-3">Memuat daftar akun...</div>`;
+    try {
+      const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "list_users", admin_token: adminSession.token })
+      });
+      const d = await res.json();
+      if (d && d.status === "success" && Array.isArray(d.users)) {
+        if (list) {
+          list.innerHTML = d.users.length ? d.users.map(u => {
+            const isSelf = String(u.username || "").toLowerCase() === String(adminSession.username || "").toLowerCase();
+            return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl surf-paper border bdr-line text-xs">
+              <div class="min-w-0">
+                <div class="font-bold tx-main truncate">${esc(u.username)}${u.name ? ` · <span class="tx-mu font-semibold">${esc(u.name)}</span>` : ""}</div>
+                <div class="text-[10.5px] tx-mu">Update: ${esc(u.updated_at || "-")}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${u.role === "SUPERADMIN" ? "badge-ok" : "badge-accent"}">${esc(u.role)}</span>
+                ${isSelf ? `<span class="text-[10px] tx-mu font-semibold px-1.5">Aktif</span>` : `<button type="button" data-user="${esc(u.username)}" onclick="App.deleteAdminUser(this.dataset.user)" class="p-1.5 rounded-lg badge-bad" title="Hapus akun">${svgIcon("trash", 12)}</button>`}
+              </div>
+            </div>`;
+          }).join("") : `<div class="text-xs tx-mu py-3">Belum ada akun user.</div>`;
+        }
+      } else if (list) {
+        list.innerHTML = `<div class="text-xs text-[var(--warn)] py-2">${esc(d?.message || "Apps Script perlu diperbarui ke v4 untuk fitur kelola user.")}</div>`;
+      }
+    } catch (e) {
+      if (list) list.innerHTML = `<div class="text-xs text-[var(--bad)] py-2">Gagal memuat daftar akun.</div>`;
+    }
+  }
+
+  async function handleSuperadminSaveUser(e) {
+    e.preventDefault();
+    if (!isSuperAdmin()) return;
+    const username = ($("sa-user-email")?.value || "").trim();
+    const name = ($("sa-user-name")?.value || "").trim();
+    const password = $("sa-user-pass")?.value || "";
+    const role = $("sa-user-role")?.value || "TRAINER";
+    const btn = $("sa-save-user-btn");
+    if (!username || password.length < 6) {
+      showToast("Email/Username wajib diisi dan password minimal 6 karakter.", "err");
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = "Menyimpan..."; }
+    try {
+      const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "save_user",
+          username,
+          name,
+          password,
+          role,
+          admin_token: adminSession.token
+        })
+      });
+      const d = await res.json();
+      if (d && d.status === "success") {
+        if ($("sa-user-email")) $("sa-user-email").value = "";
+        if ($("sa-user-name")) $("sa-user-name").value = "";
+        if ($("sa-user-pass")) $("sa-user-pass").value = "";
+        showToast(`Akun "${username}" (${role}) berhasil disimpan ke Google Sheet!`, "ok");
+        fetchAdminUsers();
+      } else {
+        showToast(d?.message || "Gagal menyimpan akun user.", "err");
+      }
+    } catch (ex) {
+      showToast("Gagal menghubungi Google Spreadsheet.", "err");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "Simpan User"; }
+    }
+  }
+
+  async function deleteAdminUser(username) {
+    if (!isSuperAdmin() || !username) return;
+    if (!(await askConfirm("Hapus Akun", `Hapus akses login untuk "${username}"?`))) return;
+    try {
+      const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "delete_user", username, admin_token: adminSession.token })
+      });
+      const d = await res.json();
+      if (d && d.status === "success") {
+        showToast(`Akun "${username}" dihapus.`, "info");
+        fetchAdminUsers();
+      } else {
+        showToast(d?.message || "Gagal menghapus akun.", "err");
+      }
+    } catch (ex) {
+      showToast("Gagal menghubungi Google Spreadsheet.", "err");
+    }
+  }
+
   function updateAdminUI() {
-    const on = Boolean(adminSession && adminSession.active && Date.now() <= adminSession.expiresAt);
+    const on = isSuperAdmin();
     const sLbl = $("sidebar-admin-label"), sSub = $("sidebar-admin-sub"), hLbl = $("header-admin-label"), sBtn = $("sidebar-admin-btn");
-    if (sLbl) sLbl.textContent = on ? "Panel Admin (Aktif)" : "Login Admin";
-    if (sSub) sSub.textContent = on ? `Masuk: ${adminSession.username}` : "Verifikasi via Spreadsheet";
-    if (hLbl) hLbl.textContent = on ? "Panel Admin" : "Admin";
+    if (sLbl) sLbl.textContent = on ? "Panel Superadmin" : "Login Admin";
+    if (sSub) sSub.textContent = on ? `Kelola soal, outlet & akun` : "Verifikasi via Spreadsheet";
+    if (hLbl) hLbl.textContent = "Superadmin";
     if (sBtn) sBtn.classList.toggle("on", activeView === "admin");
   }
 
   function handleAdminNavClick() {
-    if (isAdminAuthenticated()) openAdminPanel();
-    else openAdminLogin();
+    if (isSuperAdmin()) openAdminPanel();
+    else showToast("Hanya role SUPERADMIN yang dapat mengakses Panel Admin.", "err");
   }
 
   function openAdminLogin() {
@@ -7746,16 +8462,23 @@ ${modLines}`;
       });
       const d = await res.json();
       if (d && d.status === "success" && d.admin_token) {
-        adminSession = {
+        const role = normalizeUserRole(d.role, d.username || u);
+        saveAuthSession({
           active: true,
           username: d.username || u,
+          name: d.name || "",
+          role,
           token: d.admin_token,
           expiresAt: Date.now() + ADMIN_SESSION_TTL_MS
-        };
+        });
         closeAdminLogin();
+        applyAuthGateUI();
         updateAdminUI();
-        openAdminPanel();
-        showToast(`Selamat datang, ${adminSession.username}!`, "ok");
+        if (role === "SUPERADMIN") {
+          openAdminPanel();
+          fetchDashboardData(false, true);
+        }
+        showToast(`Selamat datang, ${adminSession.username} (${role})!`, "ok");
       } else {
         err.textContent = (d && d.status === "success") ? "Server belum diperbarui: token sesi tidak diterima." : (d?.message || "Username atau password admin tidak valid.");
         err.classList.remove("hidden");
@@ -7770,35 +8493,59 @@ ${modLines}`;
   }
 
   function logoutAdmin() {
-    adminSession = null;
+    saveAuthSession(null);
     adminDirty = false;
+    closeModal("account-modal");
+    closeSide();
     updateAdminUI();
-    showToast("Sesi admin telah diakhiri.", "info");
-    if (activeView === "admin") swap(() => renderModule(0));
+    applyAuthGateUI();
+    if ($("gate-login-pass")) $("gate-login-pass").value = "";
+    showToast("Sesi Anda telah diakhiri.", "info");
   }
 
-  function openAdminPanel() {
-    if (!isAdminAuthenticated()) { openAdminLogin(); return; }
-    if (activeView === "admin") return;
-    keepId(); closeSide(); swap(renderAdminView);
+  function openAdminPanel(initialTab = "questions") {
+    if (!isSuperAdmin()) {
+      showToast("Panel Superadmin hanya untuk role SUPERADMIN.", "err");
+      return;
+    }
+    if (activeView === "admin") {
+      switchAdminTab(initialTab);
+      return;
+    }
+    keepId(); closeSide(); swap(() => renderAdminView(initialTab));
   }
 
-  function renderAdminView() {
+  async function openAdminTab(tab = "questions") {
+    if (!isSuperAdmin()) {
+      showToast("Fitur Edit Soal & Kelola Outlet hanya untuk role SUPERADMIN.", "err");
+      return;
+    }
+    if (activeView === "admin") {
+      switchAdminTab(tab);
+      closeSide();
+      scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    keepId(); closeSide(); swap(() => renderAdminView(tab));
+  }
+
+  function renderAdminView(initialTab = "questions") {
     if (!isAdminAuthenticated()) { openAdminLogin(); return; }
     activeView = "admin";
+    activeAdminTab = initialTab || "questions";
     applyHeroTheme(getModTheme("admin"));
     $("hero-banner")?.classList.remove("hidden");
     $("home-view")?.classList.add("hidden");
     setHeroRightMode("summary");
     renderSidebar();
 
-    $("badge-category").textContent = "ADMIN MODE";
-    $("form-title").textContent = "PANEL ADMIN VALIDASI";
-    $("hero-desc").textContent = "Kelola soal validasi per modul, tambah/ubah daftar outlet, serta atur kredensial admin.";
-    $("hero-chips").innerHTML = [`${MODULES.length} materi`, `${OUTLETS.length} outlet`, "Sesi Terproteksi"].map(t => `<span class="chip">${esc(t)}</span>`).join("");
+    $("badge-category").textContent = "SUPERADMIN MODE";
+    $("form-title").textContent = "PANEL SUPERADMIN VALIDASI";
+    $("hero-desc").textContent = "Kelola soal validasi per modul, tambah/ubah daftar outlet, serta atur akun user & role.";
+    $("hero-chips").innerHTML = [`${MODULES.length} materi`, `${OUTLETS.length} outlet`, "Khusus Superadmin"].map(t => `<span class="chip">${esc(t)}</span>`).join("");
     $("vstepper").innerHTML = "";
     $("modchips").innerHTML = "";
-    $("crumb").innerHTML = `<span class="inline-flex items-center gap-1.5">${svgIcon("shield", 14, "text-[var(--a)]")} Panel Admin</span>`;
+    $("crumb").innerHTML = `<span class="inline-flex items-center gap-1.5">${svgIcon("shield", 14, "text-[var(--a)]")} Panel Superadmin</span>`;
     updateStickyContext();
 
     $("form-view").classList.add("hidden");
@@ -7814,18 +8561,21 @@ ${modLines}`;
     $("admin-set-user").value = adminSession?.username || "admin";
     $("admin-old-pass").value = "";
     $("admin-set-pass").value = "";
-    switchAdminTab("questions");
+    switchAdminTab(activeAdminTab);
   }
 
   function switchAdminTab(tab) {
+    activeAdminTab = tab || "questions";
     ["questions", "outlets", "settings"].forEach(t => {
-      $("admin-panel-" + t)?.classList.toggle("hidden", t !== tab);
+      $("admin-panel-" + t)?.classList.toggle("hidden", t !== activeAdminTab);
       const b = $("admin-tab-" + t);
       if (b) {
-        b.classList.toggle("btn-main", t === tab);
-        b.classList.toggle("btn-soft", t !== tab);
+        b.classList.toggle("btn-main", t === activeAdminTab);
+        b.classList.toggle("btn-soft", t !== activeAdminTab);
       }
     });
+    if (activeAdminTab === "settings" && isSuperAdmin()) fetchAdminUsers();
+    if (activeView === "admin") renderSidebar();
   }
 
   function markAdminDirty(state = true) {
@@ -7895,7 +8645,7 @@ ${modLines}`;
       if (!d || d.status !== "success") return;
       let changed = false;
       if (Array.isArray(d.modules) && d.modules.length) {
-        MODULES = d.modules;
+        MODULES = normalizeModulesConfig(d.modules);
         try { localStorage.setItem(STORAGE_KEYS.modules, JSON.stringify(MODULES)); } catch (e) {}
         changed = true;
       }
@@ -8191,7 +8941,7 @@ ${modLines}`;
             showToast("Struktur modul/soal pada file JSON tidak valid.", "err");
             return;
           }
-          MODULES = d.modules;
+          MODULES = normalizeModulesConfig(d.modules);
           importedAny = true;
         }
         if (!importedAny) {
@@ -8233,10 +8983,13 @@ ${modLines}`;
   /* ==================== COMMAND PALETTE (Ctrl+K) ==================== */
   function buildCommandItems() {
     const drafts = getDrafts();
+    const superOn = isSuperAdmin();
     const items = [
-      { group: "Navigasi", label: "Beranda Pilih Modul (Nailong Hub)", sub: "Tampilan kartu 6 SOP & progres", ic: "home", run: () => openHome() },
-      { group: "Navigasi", label: "Dashboard Monitoring", sub: `${recs.length} data tersinkron`, ic: "dashboard", run: () => openDashboard() }
+      { group: "Navigasi", label: "Beranda Pilih Modul (Nailong Hub)", sub: `Tampilan kartu ${MODULES.length} modul & progres`, ic: "home", run: () => openHome() }
     ];
+    if (superOn) {
+      items.push({ group: "Navigasi", label: "Dashboard Monitoring", sub: `${recs.length} data tersinkron`, ic: "dashboard", run: () => openDashboard() });
+    }
     MODULES.forEach((m, i) => {
       const ans = countModuleDraftAnswers(drafts[m.id], m.questions.length);
       items.push({
@@ -8251,15 +9004,22 @@ ${modLines}`;
       { group: "Aksi Cepat", label: "Ganti Tema (Terang / Gelap)", sub: "Toggle Light & Carbon Dark Mode", ic: document.documentElement.dataset.theme === "dark" ? "sun" : "moon", run: () => toggleTheme() },
       { group: "Aksi Cepat", label: autoNextEnabled ? "Matikan Auto-Gulir Soal" : "Aktifkan Auto-Gulir Soal", sub: "Otomatis pindah ke soal kosong berikutnya", ic: "bolt", run: () => toggleAutoNext() },
       { group: "Aksi Cepat", label: "Buka Panduan Rubrik Skala 1–5", sub: "Kriteria Pemula hingga Ahli", ic: "info", run: () => openModal("level-modal") },
-      { group: "Aksi Cepat", label: "Panel Admin", sub: isAdminAuthenticated() ? "Kelola soal & outlet" : "Login admin", ic: "shield", run: () => handleAdminNavClick() }
+      { group: "Aksi Cepat", label: "Akun Saya & Ganti Password", sub: isAuthenticated() ? adminSession.username : "Pengaturan akun", ic: "key", run: () => openAccountModal() }
     );
+    if (superOn) {
+      items.push(
+        { group: "Superadmin", label: "Edit & Ganti Soal Validasi", sub: "Ubah, tambah, atau hapus soal per modul", ic: "sliders", run: () => openAdminTab("questions") },
+        { group: "Superadmin", label: "Tambah & Kelola Outlet", sub: `Kelola ${OUTLETS.length} lokasi outlet`, ic: "store", run: () => openAdminTab("outlets") },
+        { group: "Superadmin", label: "Kelola Akun User (Trainer & Superadmin)", sub: "Tambah/hapus akun di ADMIN_USERS", ic: "shield", run: () => openAdminTab("settings") }
+      );
+    }
     if (activeView === "form") {
       items.push(
         { group: "Aksi Form", label: "Loncat ke Soal Belum Diisi", sub: "Fokus soal kosong berikutnya", ic: "bolt", run: () => jumpToNextUnanswered() },
         { group: "Aksi Form", label: identityCollapsed ? "Buka Formulir Identitas" : "Lipat Formulir Identitas", sub: "Tampilkan/sembunyikan data diri", ic: "user", run: () => toggleIdentityCollapse() }
       );
     }
-    if (recs.length) {
+    if (superOn && recs.length) {
       if (!Object.keys(lastAggMap).length) agg(getFilteredRecords());
       Object.values(lastAggMap).slice(0, 30).forEach(c => {
         items.push({
@@ -8418,6 +9178,7 @@ ${modLines}`;
     resetDashboardFilters,
     onOutletCardSearch,
     clearOutletCardSearch,
+    setDashStageFilter,
     toggleMobileMatrix,
     loadMoreCrews,
     loadMoreOutlets,
@@ -8425,8 +9186,16 @@ ${modLines}`;
     openCrewDetail,
     exportCSV,
     handleAdminNavClick,
+    openAdminTab,
     closeAdminLogin,
     handleAdminLogin,
+    handleGateLogin,
+    togglePassVisibility,
+    openAccountModal,
+    handleSelfPasswordChange,
+    fetchAdminUsers,
+    handleSuperadminSaveUser,
+    deleteAdminUser,
     logoutAdmin,
     switchAdminTab,
     onAdminSwitchModule,
@@ -8565,11 +9334,15 @@ ${modLines}`;
 
     refreshModuleFilterOptions();
     populateMonthFilter();
+    prefillValidatorFromSession();
+    applyAuthGateUI();
     updateAdminUI();
     renderModule(0);
     renderHomeView();
-    fetchDashboardData(false, true);
-    syncConfigFromSheet();
+    if (isAuthenticated()) {
+      syncConfigFromSheet();
+      if (isSuperAdmin()) fetchDashboardData(false, true);
+    }
     if (navigator.onLine && loadQueue().length > 0) {
       setTimeout(() => syncOfflineQueue(false), 2000);
     }
