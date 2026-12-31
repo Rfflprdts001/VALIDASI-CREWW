@@ -4558,7 +4558,7 @@ select.inp option {
   function normalizeUserRole(rawRole, username) {
     const r = String(rawRole || "").trim().toUpperCase();
     if (r.includes("TRAINER")) return "TRAINER";
-    if (r.includes("SUPER") || r.includes("ADMIN") || r === "OWNER") return "SUPERADMIN";
+    if (["SUPERADMIN", "SUPER ADMIN", "SUPER_ADMIN", "ADMIN"].includes(r)) return "SUPERADMIN";
     const u = String(username || "").trim().toLowerCase();
     if (!r && (u === "admin" || u === "superadmin")) return "SUPERADMIN";
     return "TRAINER";
@@ -5280,7 +5280,7 @@ select.inp option {
           <div class="apt-mod-body">
             <div class="apt-title font-bold text-sm sm:text-base tx-main leading-tight line-clamp-1">${esc(m.short)}</div>
             ${m.sub ? `<div class="text-[10.5px] tx-mu font-medium leading-snug line-clamp-2">${esc(m.sub)}</div>` : ""}
-            <div class="text-[11px] tx-mu font-semibold">${m.questions.length} Soal · ${m.pts}p</div>
+            <div class="text-[11px] tx-mu font-semibold">${m.questions.length} Soal · ${esc(m.pts)}p</div>
             <div class="apt-mod-track"><div class="apt-mod-fill" style="width:${mPct}%"></div></div>
             <div class="flex items-center justify-between text-[10.5px] font-extrabold mt-0.5">
               <span style="color:${isDone ? "var(--ok)" : th.fg}">${isDone ? "Lengkap ✓" : (ans > 0 ? "Berjalan" : "Siap diisi")}</span>
@@ -5375,10 +5375,10 @@ select.inp option {
           const pct = submitted && ansCount === 0 ? 100 : Math.round((ansCount / totalQ) * 100);
           const isOn = activeView === "form" && i === cur;
           const statusSub = ansCount > 0
-            ? `${ansCount}/${totalQ} terjawab · ${m.pts} poin/soal`
+            ? `${ansCount}/${totalQ} terjawab · ${esc(m.pts)} poin/soal`
             : submitted
             ? `Terkirim ✓ · Skor ${Number(submitted.avg).toFixed(2)}`
-            : `0/${totalQ} terjawab · ${m.pts} poin/soal`;
+            : `0/${totalQ} terjawab · ${esc(m.pts)} poin/soal`;
           const statusPill = ansCount === totalQ
             ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 badge-ok">Lengkap</span>`
             : submitted && ansCount === 0
@@ -5939,7 +5939,7 @@ select.inp option {
     $("badge-category").textContent = m.badge;
     $("form-title").textContent = m.title;
     $("hero-desc").textContent = m.desc;
-    $("hero-chips").innerHTML = [`1 TC Day`, `${m.questions.length} Soal`, `${m.pts} Poin/Soal`, "KKM ≥ 3.50"].map(t => `<span class="chip">${esc(t)}</span>`).join("");
+    $("hero-chips").innerHTML = [`1 TC Day`, `${m.questions.length} Soal`, `${esc(m.pts)} Poin/Soal`, "KKM ≥ 3.50"].map(t => `<span class="chip">${esc(t)}</span>`).join("");
     $("vstepper").innerHTML = [1, 2].filter(v => v === 1 || isSuperAdmin()).map(v => `<button type="button" onclick="App.selectValidasi(${v})" class="vpill ${v === m.validasi ? "on" : ""}"><b>Validasi Ke-${v}</b><small>${esc(VMETA[v])}</small></button>`).join("");
     const sibs = MODULES.map((x, i) => [x, i]).filter(a => a[0].validasi === m.validasi);
     const activeDoneMap = getActiveCrewDoneMap();
@@ -6002,6 +6002,8 @@ select.inp option {
     if (idBackup.outlet && OUTLETS.includes(idBackup.outlet)) {
       setSelectedOutlet(idBackup.outlet);
     }
+
+    lockValidatorFields();
 
     $("identity-fields").querySelectorAll("input,select").forEach(el => {
       if (el.id === "outlet-combo-input") return;
@@ -6068,7 +6070,7 @@ select.inp option {
       <div class="q-card ${i === 0 ? "focused" : ""}" id="qc_${i}" onclick="App.setFocusedQuestion(${i})">
         <div class="flex justify-between items-start gap-2.5 mb-3">
           <p class="font-semibold tx-main text-[13.5px] sm:text-base leading-relaxed"><span class="text-[var(--a)] font-extrabold mr-1">${i + 1}.</span>${esc(strip(q))} <span class="text-[var(--bad)]">*</span></p>
-          <span class="ptag">${m.pts}p</span>
+          <span class="ptag">${esc(m.pts)}p</span>
         </div>
 
         <div class="lr-grid" role="radiogroup" aria-label="Soal ${i + 1}">
@@ -6309,6 +6311,7 @@ select.inp option {
       const item = snapshot[i];
       if (networkDown) break;
       if (!manual && (item.fails || 0) >= MAX_ITEM_FAILS) continue;
+      if (item.payload?.owner && item.payload.owner !== adminSession?.username) continue;
       try {
         await postToSheetVerified(item.payload);
         sentIds.add(item.id);
@@ -6471,7 +6474,8 @@ select.inp option {
       total_score: total,
       avg_score: avg,
       predikat: pred,
-      scores
+      scores,
+      owner: adminSession?.username || ""
     };
 
     // Simpan cache lokal TC Day agar langsung muncul di Kartu Profil Crew
@@ -6782,7 +6786,11 @@ ${scores.map((v, i) => `Soal ${i + 1}: Level ${v}/5`).join("\n")}`;
     if (activeView === "dashboard" && !recs.length) renderDashboardSkeleton();
 
     try {
-      const res = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=list&admin_token=${encodeURIComponent(adminSession?.token || "")}&t=${Date.now()}`, {}, 45000);
+      const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "list", admin_token: adminSession?.token || "" })
+      }, 45000);
       const d = await res.json();
       if (d && d.status === "success" && Array.isArray(d.records)) {
         recs = d.records.map(r => ({ ...r, training_date: cleanDate(r && r.training_date) || String((r && r.training_date) || "") }));
@@ -8238,10 +8246,31 @@ ${modLines}`;
   function prefillValidatorFromSession() {
     if (!isAuthenticated()) return;
     const u = String(adminSession.username || "").trim();
-    if (!idBackup.validator_email && u.includes("@")) idBackup.validator_email = u;
-    if (!idBackup.validator_name && adminSession.name) idBackup.validator_name = adminSession.name;
+    // Ganti akun di perangkat yang sama: buang identitas validator sebelumnya
+    if (idBackup._owner !== u) {
+      idBackup.validator_email = "";
+      idBackup.validator_name = "";
+      idBackup.validator_role = "";
+      idBackup._owner = u;
+    }
+    if (u.includes("@")) idBackup.validator_email = u;
+    if (adminSession.name) idBackup.validator_name = adminSession.name;
     if (!idBackup.validator_role && adminSession.role === "TRAINER") idBackup.validator_role = "TRAINER";
     try { localStorage.setItem(STORAGE_KEYS.idDraft, JSON.stringify(idBackup)); } catch (e) {}
+  }
+
+  function lockValidatorFields() {
+    const f = $("validation-form");
+    if (!f || !adminSession) return;
+    const u = String(adminSession.username || "").trim();
+    const values = { validator_email: u.includes("@") ? u : "", validator_name: adminSession.name || "" };
+    Object.entries(values).forEach(([n, v]) => {
+      const e = f.elements[n];
+      if (!e) return;
+      if (v) e.value = v;
+      e.readOnly = Boolean(v);
+      e.style.opacity = v ? "0.75" : "";
+    });
   }
 
   function togglePassVisibility(inputId, btn) {
@@ -8690,9 +8719,19 @@ ${modLines}`;
 
   async function syncConfigFromSheet() {
     try {
-      const res = await fetchWithTimeout(`${APPS_SCRIPT_URL}?action=config&t=${Date.now()}`);
+      const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "config", admin_token: adminSession?.token || "" })
+      });
       const d = await res.json();
+      if (d && d.status === "error" && /sesi/i.test(d.message || "")) { logoutAdmin(); return; }
       if (!d || d.status !== "success") return;
+      if (d.me && adminSession) {
+        saveAuthSession({ ...adminSession, name: d.me.name || "" });
+        prefillValidatorFromSession();
+        lockValidatorFields();
+      }
       let changed = false;
       if (Array.isArray(d.modules) && d.modules.length) {
         MODULES = normalizeModulesConfig(d.modules);
